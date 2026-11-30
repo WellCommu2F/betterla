@@ -6,15 +6,21 @@ import { runSearch } from "../../src/js/search.js";
 import { buildModel, resolveId } from "../../src/js/model.js";
 import { CONTENT } from "./helpers.mjs";
 
-const content = loadPackage(CONTENT).content;
-const index = buildSearchIndex(content, { release: 4 });
+const pkg = loadPackage(CONTENT);
+const content = pkg.content;
+const index = buildSearchIndex(content, { release: pkg.manifest.release_version });
 const model = buildModel(content);
 
-test("搜索：最大无关组命中列空间基单元", () => {
+test("搜索：最大无关组命中同名单元", () => {
   const r = runSearch(index, "最大无关组");
   assert.ok(r.units.length > 0);
-  assert.equal(model.unitMap.get(r.units[0].unit_id).unit_id, "la.unit.column-basis");
-  assert.ok(r.units.length <= 10);
+  // 2026-11-30 内容导入后，《求最大无关组》正文重写，标题直接含这个说法，
+  // 因此排在第一的是 rank-groups，而不是旧版排第一的 column-basis。
+  assert.equal(model.unitMap.get(r.units[0].unit_id).unit_id, "la.unit.rank-groups");
+  const ids = r.units.map((x) => x.unit_id);
+  assert.ok(ids.includes("la.unit.column-basis"), ids.slice(0, 5).join(","));
+  // 上限只是防「全站命中」的护栏；正文扩写后相关篇目会变多，不要把数字压得太死。
+  assert.ok(r.units.length <= 20, `命中 ${r.units.length} 篇`);
 });
 
 test("搜索：nullspace 经同义词命中零空间", () => {

@@ -11,15 +11,21 @@ import {
 import { validateSvg } from "../../scripts/lib/svg.mjs";
 import { copyContent, makeNextPackage, tempDir, writePackage, CONTENT } from "./helpers.mjs";
 
-test("正式快照通过校验：94 单元 / 376 任务 / 604 目标", () => {
+test("正式快照通过校验：数量与清单一致", () => {
   const pkg = loadPackage(CONTENT);
   const report = validatePackage(pkg);
   assert.equal(report.ok, true, JSON.stringify(report.errors.slice(0, 3)));
-  assert.equal(report.stats.units, 94);
-  assert.equal(report.stats.tasks, 376);
-  assert.equal(report.stats.objectives, 604);
-  assert.equal(report.stats.drafts.units, 85);
-  assert.equal(report.stats.package_id, "la.web.build.004");
+  // 数量断言跟随清单，不再写死具体数字：内容包每导入一批新正文，任务和目标
+  // 数都会变，写死会让「内容更新」被误判成「代码回归」。
+  assert.equal(report.stats.units, pkg.manifest.counts.units);
+  assert.equal(report.stats.tasks, pkg.manifest.counts.tasks);
+  assert.equal(report.stats.objectives, pkg.manifest.counts.objectives);
+  // 同时保留下限，防止空包或大面积丢内容也能通过。
+  assert.ok(report.stats.units >= 94, `单元数 ${report.stats.units}`);
+  assert.ok(report.stats.tasks >= 300, `任务数 ${report.stats.tasks}`);
+  assert.ok(report.stats.objectives >= 400, `目标数 ${report.stats.objectives}`);
+  assert.ok(report.stats.drafts.units > 0 && report.stats.drafts.units < report.stats.units);
+  assert.equal(report.stats.package_id, pkg.manifest.package_id);
 });
 
 test("内容 SHA 被篡改时拒绝", () => {

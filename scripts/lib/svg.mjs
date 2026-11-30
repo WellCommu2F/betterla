@@ -24,6 +24,10 @@ const ALLOWED_TAGS = new Set([
   "pattern",
   "use",
   "symbol",
+  // Author figures style themselves with a single <style> block. The site
+  // serves them through <img>, where the document is isolated, so CSS cannot
+  // reach the page; the block is still scanned for external references below.
+  "style",
 ]);
 
 const DANGEROUS_PATTERNS = [
@@ -55,6 +59,25 @@ export function validateSvg(text, name = "svg") {
   for (const p of DANGEROUS_PATTERNS) {
     if (p.re.test(text)) errors.push({ code: p.code, msg: `${name}: ${p.msg}` });
   }
+
+  // The tag loop below cannot see inside <style>, so scan CSS separately.
+  const styleRe = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
+  let sm;
+  while ((sm = styleRe.exec(text))) {
+    const css = sm[1];
+    if (/@import/i.test(css)) errors.push({ code: "E_SVG_CSS_IMPORT", msg: `${name}: CSS 禁止 @import` });
+    if (/@font-face/i.test(css)) errors.push({ code: "E_SVG_CSS_FONT", msg: `${name}: CSS 禁止 @font-face` });
+    if (/expression\s*\(|javascript\s*:|behavior\s*:|-moz-binding/i.test(css)) {
+      errors.push({ code: "E_SVG_CSS", msg: `${name}: CSS 含危险表达式` });
+    }
+    const urlRe = /url\s*\(\s*(['"]?)([^)'"]*)\1\s*\)/gi;
+    let um;
+    while ((um = urlRe.exec(css))) {
+      if (!um[2].trim().startsWith("#")) {
+        errors.push({ code: "E_SVG_CSS_URL", msg: `${name}: CSS 引用外部资源 ${um[2].trim().slice(0, 60)}` });
+      }
+    }
+  }
   const root = text.match(/<svg\b([^>]*)>/i);
   if (!root) {
     errors.push({ code: "E_SVG_ROOT", msg: `${name}: 缺少 <svg> 根元素` });
@@ -66,8 +89,10 @@ export function validateSvg(text, name = "svg") {
   while ((m = tagRe.exec(text))) {
     const tag = m[1];
     const attrs = m[2] || "";
+    const isClosing = m[0].startsWith("</");
     if (!ALLOWED_TAGS.has(tag)) {
-      errors.push({ code: "E_SVG_TAG", msg: `${name}: 不允许的元素 <${tag}>` });
+      if (!isClosing) errors.push({ code: "E_SVG_TAG", msg: `${name}: 不允许的元素 <${tag}>` });
+      continue;
     }
     const attrRe = /([a-zA-Z_:][-\w:.]*)\s*=\s*("[^"]*"|'[^']*')/g;
     let a;

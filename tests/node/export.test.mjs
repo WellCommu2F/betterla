@@ -33,10 +33,10 @@ function selectEvent(task, id = "e1", base = null) {
 }
 
 test("默认无选择：0 个任务，不会产生复习项", () => {
-  const { model } = setup();
+  const { content, model } = setup();
   const merged = mergeEvents([]);
   assert.equal(selectionSummary(model, merged, []).selected, 0);
-  assert.equal(selectionSummary(model, merged, []).unselected, 376);
+  assert.equal(selectionSummary(model, merged, []).unselected, content.tasks.length);
   const out = buildSelectionExport({ model, merged });
   assert.equal(out.ok, true);
   assert.deepEqual(out.data.selected_task_ids, []);

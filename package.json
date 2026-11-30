@@ -10,6 +10,7 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "import": "node scripts/import.mjs",
+    "import:bundle": "node scripts/import-bundle.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
     "approve": "node scripts/approve.mjs",

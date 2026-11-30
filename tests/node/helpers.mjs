@@ -105,8 +105,11 @@ export function makeNextPackage() {
   content.units.push(unit);
   content.objectives.push(objective);
   content.tasks.push(task);
-  manifest.package_id = "la.web.build.005";
-  manifest.release_version = 5;
+  // 版本号跟着当前快照走：之前写死 5，内容包升到 release 5 之后
+  // 这个夹具就不再是「更高版本」，导入会被判成冲突而失败。
+  const nextRelease = (manifest.release_version || 0) + 1;
+  manifest.release_version = nextRelease;
+  manifest.package_id = `la.web.build.${String(nextRelease).padStart(3, "0")}`;
 
   const written = writePackage(dir, manifest, content);
   return { dir, content, manifest, sha: written.sha, task, unit };

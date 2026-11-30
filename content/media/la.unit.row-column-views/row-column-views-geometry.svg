@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 760 350"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">同一方程组的行图像与列图像</title>
+  <desc id="desc">
+    方程组2x-y=0，-x+2y=3的唯一解为x=1、y=2。
+    左图两条方程直线交于输入点(1,2)。
+    右图列向量(2,-1)与两倍列向量(-1,2)
+    通过向量加法得到目标向量(0,3)。
+    两图分别位于输入空间和输出空间。
+  </desc>
+
+  <defs>
+    <marker id="blue" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="green" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#059669"/>
+    </marker>
+    <marker id="dark" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#334155"/>
+    </marker>
+
+    <pattern id="grid-left" x="120" y="235"
+             width="36" height="36"
+             patternUnits="userSpaceOnUse">
+      <path d="M36 0 H0 V36"
+            fill="none" stroke="#e2e8f0"/>
+    </pattern>
+
+    <pattern id="grid-right" x="535" y="205"
+             width="36" height="36"
+             patternUnits="userSpaceOnUse">
+      <path d="M36 0 H0 V36"
+            fill="none" stroke="#e2e8f0"/>
+    </pattern>
+
+    <clipPath id="left">
+      <rect x="30" y="64" width="320" height="208"/>
+    </clipPath>
+
+    <clipPath id="right">
+      <rect x="410" y="64" width="320" height="208"/>
+    </clipPath>
+
+    <style>
+      text {
+        font-family: system-ui, "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        font-size: 12px;
+      }
+      .heading { font-size: 16px; font-weight: 650; }
+      .note { font-size: 12px; fill: #64748b; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .blue { fill: #2563eb; }
+      .green { fill: #047857; }
+    </style>
+  </defs>
+
+  <rect width="760" height="350" rx="10" fill="#fff"/>
+
+  <text x="380" y="22" text-anchor="middle" class="heading">
+    同一个方程组，两种几何解释
+  </text>
+
+  <!-- Row picture: origin (120,235), scale 36 -->
+  <rect x="15" y="36" width="350" height="286"
+        rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <text x="190" y="55" text-anchor="middle" class="heading">
+    行图像：输入空间
+  </text>
+
+  <g clip-path="url(#left)">
+    <rect x="30" y="64" width="320" height="208"
+          fill="url(#grid-left)"/>
+
+    <path d="M30 235 H350 M120 64 V272" class="axis"/>
+
+    <!-- y=2x -->
+    <path d="M84 307 L228 19"
+          stroke="#2563eb" stroke-width="2.6" fill="none"/>
+
+    <!-- y=x/2+3/2 -->
+    <path d="M30 226 L350 66"
+          stroke="#059669" stroke-width="2.6" fill="none"/>
+
+    <!-- Intersection (1,2) = (156,163) -->
+    <path d="M120 163 H156 V235"
+          stroke="#94a3b8" stroke-dasharray="4 4"
+          fill="none"/>
+
+    <circle cx="156" cy="163" r="5"
+            fill="#334155" stroke="#fff" stroke-width="1.5"/>
+  </g>
+
+  <text x="126" y="248">0</text>
+  <text x="153" y="250">1</text>
+  <text x="105" y="167">2</text>
+  <text x="338" y="229">x</text>
+  <text x="127" y="77">y</text>
+
+  <text x="190" y="106" class="blue">2x − y = 0</text>
+  <text x="232" y="135" class="green">−x + 2y = 3</text>
+  <text x="166" y="183" font-weight="600">(1,2)</text>
+
+  <text x="190" y="291" text-anchor="middle">
+    两个方程的公共交点
+  </text>
+  <text x="190" y="308" text-anchor="middle" class="note">
+    解是输入向量 (1,2)
+  </text>
+
+  <!-- Column picture: origin (535,205), scale 36 -->
+  <rect x="395" y="36" width="350" height="286"
+        rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <text x="570" y="55" text-anchor="middle" class="heading">
+    列图像：输出空间
+  </text>
+
+  <g clip-path="url(#right)">
+    <rect x="410" y="64" width="320" height="208"
+          fill="url(#grid-right)"/>
+
+    <path d="M410 205 H730 M535 64 V272" class="axis"/>
+
+    <!-- a1=(2,-1) -->
+    <path d="M535 205 L607 241"
+          stroke="#2563eb" stroke-width="3"
+          fill="none" marker-end="url(#blue)"/>
+
+    <!-- a2=(-1,2) -->
+    <path d="M535 205 L499 133"
+          stroke="#059669" stroke-width="2"
+          fill="none" marker-end="url(#green)"/>
+
+    <!-- 2a2=(-2,4), placed at a1 -->
+    <path d="M607 241 L535 97"
+          stroke="#059669" stroke-width="3"
+          fill="none" marker-end="url(#green)"/>
+
+    <!-- b=(0,3) -->
+    <path d="M535 205 L535 97"
+          stroke="#334155" stroke-width="3.2"
+          fill="none" marker-end="url(#dark)"/>
+
+    <circle cx="535" cy="97" r="4.5" fill="#334155"/>
+    <circle cx="535" cy="205" r="3" fill="#334155"/>
+  </g>
+
+  <text x="520" y="219">0</text>
+  <text x="608" y="201">2</text>
+  <text x="519" y="101">3</text>
+
+  <text x="712" y="199">b₁</text>
+  <text x="542" y="77">b₂</text>
+
+  <text x="614" y="251" class="blue">a₁=(2,−1)</text>
+  <text x="420" y="125" class="green">a₂=(−1,2)</text>
+  <text x="592" y="157" class="green">2a₂</text>
+  <text x="550" y="91" font-weight="600">b=(0,3)</text>
+
+  <text x="570" y="291" text-anchor="middle">
+    1·a₁ + 2·a₂ = b
+  </text>
+  <text x="570" y="308" text-anchor="middle" class="note">
+    目标是输出向量 (0,3)
+  </text>
+
+  <text x="380" y="340" text-anchor="middle" class="note">
+    左图寻找满足限制的输入；右图展示这个输入如何组合列向量。
+  </text>
+</svg>

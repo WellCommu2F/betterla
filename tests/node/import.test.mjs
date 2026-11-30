@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { zipSync } from "fflate";
 import { loadPackage } from "../../scripts/lib/validate.mjs";
-import { copyContent, makeNextPackage, ROOT, tempDir, zipPackage } from "./helpers.mjs";
+import { copyContent, makeNextPackage, readCurrent, ROOT, tempDir, zipPackage } from "./helpers.mjs";
 
 function runImport(args, env) {
   return spawnSync(process.execPath, [path.join(ROOT, "scripts/import.mjs"), ...args], {
@@ -40,31 +40,35 @@ test("dry-run 列出新增/修订但不写内容", () => {
 
 test("--apply --yes 原子应用并保留备份与历史", () => {
   const root = prepareRoot();
+  const base = readCurrent();
+  const nextRelease = base.manifest.release_version + 1;
+  const nextId = `la.web.build.${String(nextRelease).padStart(3, "0")}`;
   const pkg = makeNextPackage();
   const zip = zipPackage(pkg.dir, path.join(tempDir(), "next.zip"));
   const out = runImport([zip, "--apply", "--yes"], { BETTERLA_ROOT: root });
   assert.equal(out.status, 0, out.stderr);
   const installed = loadPackage(path.join(root, "content"));
-  assert.equal(installed.manifest.release_version, 5);
-  assert.equal(installed.content.units.length, 95);
-  assert.equal(installed.content.tasks.length, 377);
+  assert.equal(installed.manifest.release_version, nextRelease);
+  assert.equal(installed.content.units.length, base.content.units.length + 1);
+  assert.equal(installed.content.tasks.length, base.content.tasks.length + 1);
   assert.ok(installed.content.units.some((u) => u.unit_id === "la.unit.independence"));
   const history = JSON.parse(fs.readFileSync(path.join(root, "imports", "history.json"), "utf8"));
   assert.equal(history.length, 1);
-  assert.equal(history[0].release_version, 5);
+  assert.equal(history[0].release_version, nextRelease);
   assert.ok(fs.existsSync(path.join(root, history[0].backup)));
-  assert.ok(fs.existsSync(path.join(root, "imports", "packages", "la.web.build.005-r5.zip")));
+  assert.ok(fs.existsSync(path.join(root, "imports", "packages", `${nextId}-r${nextRelease}.zip`)));
 });
 
 test("重复导入同一快照不产生重复对象", () => {
   const root = prepareRoot();
+  const base = readCurrent();
   const pkg = makeNextPackage();
   const zip = zipPackage(pkg.dir, path.join(tempDir(), "next.zip"));
   assert.equal(runImport([zip, "--apply", "--yes"], { BETTERLA_ROOT: root }).status, 0);
   const out = runImport([zip, "--apply", "--yes"], { BETTERLA_ROOT: root });
   assert.equal(out.status, 0, out.stderr);
   assert.match(out.stdout, /重复导入/);
-  assert.equal(loadPackage(path.join(root, "content")).content.tasks.length, 377);
+  assert.equal(loadPackage(path.join(root, "content")).content.tasks.length, base.content.tasks.length + 1);
 });
 
 test("损坏 SHA 的包被拒绝且不改内容", () => {

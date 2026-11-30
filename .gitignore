@@ -14,6 +14,9 @@ playwright-report/
 # 导入时的临时与备份
 imports/backups/
 imports/tmp/
+# 导入暂存区：写入前在这里拼装并校验，成功后重命名为 content/
+content.stage-*/
+content.previous-*/
 
 # Anki 插件打包产物（由 npm run pack:anki 生成）
 dist-anki/

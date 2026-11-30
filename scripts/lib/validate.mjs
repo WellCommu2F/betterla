@@ -276,10 +276,21 @@ export function validatePackage(pkg, options = {}) {
         if (!isStr(sec.body) || !sec.body.trim()) {
           pushError(errors, "E_SECTION", sw, "正文为空", unit.unit_id);
         } else {
-          const opensInline = (sec.body.match(/\\\(/g) || []).length;
-          const closesInline = (sec.body.match(/\\\)/g) || []).length;
-          const opensDisplay = (sec.body.match(/\\\[/g) || []).length;
-          const closesDisplay = (sec.body.match(/\\\]/g) || []).length;
+          // LaTeX 里的换行加间距写法 `\\[4pt]` 会被朴素正则误认成 `\[` 定界符，
+          // 所以这里手工数：只认「前面不是反斜杠」的那个反斜杠。
+          const countDelim = (text, next) => {
+            let n = 0;
+            for (let i = 0; i < text.length - 1; i++) {
+              if (text[i] !== "\\") continue;
+              if (i > 0 && text[i - 1] === "\\") continue;
+              if (text[i + 1] === next) n++;
+            }
+            return n;
+          };
+          const opensInline = countDelim(sec.body, "(");
+          const closesInline = countDelim(sec.body, ")");
+          const opensDisplay = countDelim(sec.body, "[");
+          const closesDisplay = countDelim(sec.body, "]");
           if (opensInline !== closesInline || opensDisplay !== closesDisplay) {
             warnings.push({
               code: "W_TEX_UNBALANCED",

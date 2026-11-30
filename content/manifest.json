@@ -1,8 +1,8 @@
 {
   "format": "betterla-web-content",
   "schema_version": 1,
-  "package_id": "la.web.build.004",
-  "release_version": 4,
+  "package_id": "la.web.build.005",
+  "release_version": 5,
   "mode": "snapshot",
   "default_selection": "unselected",
   "content_file": "knowledge.json",
@@ -10,13 +10,213 @@
     {
       "path": "media/fundamental-spaces.svg",
       "sha256": "2540c29c636a02ae86b23233942d662383fd5db705567f14d289c36868ad8bfd"
+    },
+    {
+      "path": "media/la.unit.basis-change/basis-change-directions.svg",
+      "sha256": "d309e947a702b28ac18bce6b68cb6612ddc65f3d4b73277f76f2306ecbfffdfd"
+    },
+    {
+      "path": "media/la.unit.basis-change/basis-change-geometry.svg",
+      "sha256": "0643112ed02b56b3b19e7ec6bca7244820670e698fce31499970891adde5c5e7"
+    },
+    {
+      "path": "media/la.unit.block-outer/block-outer-compatible.svg",
+      "sha256": "26dc32e85ced8eba54599410c2abf5e6f90c18651123f5401c7056e7f5989615"
+    },
+    {
+      "path": "media/la.unit.column-basis/column-basis-selection.svg",
+      "sha256": "cab76649d8a755d18e991ec95986ff872bcbf7dfee3553acc549e462c5ac2558"
+    },
+    {
+      "path": "media/la.unit.column-basis/column-basis-spaces.svg",
+      "sha256": "07c442c1aad2b11dd7cd5e34f4e6b047d55d163a9eb45da35414f1cd87d691cd"
+    },
+    {
+      "path": "media/la.unit.column-space/column-space-plane.svg",
+      "sha256": "0e3e78713e60a4e657df48d502ed0aac3285386f1a50da7acec261ff2e6adc60"
+    },
+    {
+      "path": "media/la.unit.cr/cr-construction.svg",
+      "sha256": "92e33e89ba1f962d789c3aeeddabadc3262909732888826d4f750468a37984b2"
+    },
+    {
+      "path": "media/la.unit.det-expansion/det-expansion-branches.svg",
+      "sha256": "ef1934e2893f7bf85fd64c5d1fbe348b31e4415c87ceeff196a259d6409a1e6e"
+    },
+    {
+      "path": "media/la.unit.det-product-geometry/det-product-volume.svg",
+      "sha256": "736dbeca947d35a755c88850bd5108f12125c8b6cbbe485c5f2ae88820010e43"
+    },
+    {
+      "path": "media/la.unit.dimension-basis/dimension-basis-sum.svg",
+      "sha256": "51e5ce42a372f90b51c6f4921cbf2057c84ab35e58807155f438e5f270ebef6c"
+    },
+    {
+      "path": "media/la.unit.eigen-definition/eigen-definition-directions.svg",
+      "sha256": "aaa8871239c6289cd7289ad53aaddca6be7f2abd79fa39bfb545dd9ba5567d5d"
+    },
+    {
+      "path": "media/la.unit.eigen-diagonalization/eigen-diagonalization-flow.svg",
+      "sha256": "1a19edc4df712a2971456a6631ee9ee1f926a9637e2b76dbd74402bbd83a2904"
+    },
+    {
+      "path": "media/la.unit.eigen-operations/eigen-operations-disks.svg",
+      "sha256": "5983c313ac582a8ba6d4be91033ab51bd783780044e2fb3373405e1d42479957"
+    },
+    {
+      "path": "media/la.unit.eigen-operations/eigen-operations-geometry.svg",
+      "sha256": "8d91eb5f1aeb7c6ee3d0dcb013ba015d99bbe1786f45b550f1eb9e6a1b5d51ad"
+    },
+    {
+      "path": "media/la.unit.eigen-powers/eigen-powers-fibonacci.svg",
+      "sha256": "e1a803bcf2c418c7d4be185da79c98080d4cc96f468b7a21aaf1cd67e946bfee"
+    },
+    {
+      "path": "media/la.unit.elementary-matrices/elementary-standard-form-steps.svg",
+      "sha256": "ec4467d4893da065858c64468154df73932b0108df42f9a6476bc527c340e534"
+    },
+    {
+      "path": "media/la.unit.elimination/elimination-column-spaces.svg",
+      "sha256": "242e6eb9f7f6da09feff13cb9336f8b361a85ddf2c23dff690507a37d936ff67"
+    },
+    {
+      "path": "media/la.unit.equation-solutions/equation-solutions-affine.svg",
+      "sha256": "979fa2508fd215649d22258ebb3bf84342410b017cf3717f8e8f62fd100358ff"
+    },
+    {
+      "path": "media/la.unit.four-spaces/four-spaces-structure.svg",
+      "sha256": "3f2ad0d3e1b3e0bf6e5483fbe34b65135c7ec1d6ac84881ce4fdc81aac28e1ea"
+    },
+    {
+      "path": "media/la.unit.gram-schmidt/gram-schmidt-projection.svg",
+      "sha256": "9b4754a67b5fe8dc312c677d7a0420b0b299b75290e1e89f1c13b663c5258477"
+    },
+    {
+      "path": "media/la.unit.group-equivalence/axes.svg",
+      "sha256": "270739ce4e250df245b96cd3fb985b4b02de9bd7a0faf031f9846429c7c636e0"
+    },
+    {
+      "path": "media/la.unit.group-equivalence/span.svg",
+      "sha256": "a54cc067b6c25c8dbcedd45518f406f552ebb802aeecbeff63819e67696c3551"
+    },
+    {
+      "path": "media/la.unit.independence/independence-directions.svg",
+      "sha256": "a5a238afe1a545709c19401a4f025f5865380e1164f29149e3fa022d1daea673"
+    },
+    {
+      "path": "media/la.unit.inner-product/inner-product-angle.svg",
+      "sha256": "097057db334dc8fcc9b96e716117795fd83168686c92fc82194509de16055867"
+    },
+    {
+      "path": "media/la.unit.inner-product/inner-product-normal-plane.svg",
+      "sha256": "1f577f33feac8ad9d6e09fd5cb0f8fd335466cd912539518e8386ee969409ca9"
+    },
+    {
+      "path": "media/la.unit.kernel-basis/kernel-basis-construction.svg",
+      "sha256": "4c0a081ee94d195fe63efffef07f08cb053bf9cc153d7bbbaf12716e59ad5cec"
+    },
+    {
+      "path": "media/la.unit.left-multiplication/left-multiplication.svg",
+      "sha256": "075d7bc546fe3ae7922ead2af422642682c122e60dea6b7680808bf0cb78aa26"
+    },
+    {
+      "path": "media/la.unit.linear-combinations/linear-combinations-span.svg",
+      "sha256": "73011c0dde95f32f600052fa0594887876026ba44d0a66e9b4c4c408c58c950d"
+    },
+    {
+      "path": "media/la.unit.lu/lu-rank-one.svg",
+      "sha256": "233b9db137a6ff740e20d3e688cbf0f40d6af2b39b2145abf910016986c8670d"
+    },
+    {
+      "path": "media/la.unit.matrix-basics/matrix-basics-row-column.svg",
+      "sha256": "3881613b0a1225ab292a89ad66c8459691df7b65cf3a08ea76a917eca131092d"
+    },
+    {
+      "path": "media/la.unit.matrix-product/columns.svg",
+      "sha256": "1f2b8dd31a0c3b853115faa70a741688559c4c32a8d2a3a4c9cb4ef2fd2c1c62"
+    },
+    {
+      "path": "media/la.unit.matrix-product/composition.svg",
+      "sha256": "a48ed8a5448b9a4623d5b95838ad5306c26ab709e3e411f6ec8968ee8682897d"
+    },
+    {
+      "path": "media/la.unit.nullspace/nullspace-special-solutions.svg",
+      "sha256": "51da5e9c1951b7b42280bf5d4e040eabfdd5d16c0b6ea0aa29a14d191bf230a9"
+    },
+    {
+      "path": "media/la.unit.orthogonal-matrices/orthogonal-matrices-projection.svg",
+      "sha256": "ecd2498e5a460441eb516173cfb262ae0e37ae0eab47b0863fb486c6b5a92c7f"
+    },
+    {
+      "path": "media/la.unit.positive-definite/positive-definite-geometry.svg",
+      "sha256": "4c7252fe76311cc64a4f5a40eb9ca4aae796439811be697b9192d7b6d0dc7334"
+    },
+    {
+      "path": "media/la.unit.projection/projection-line.svg",
+      "sha256": "924e818c80e4ccd587dd7b9a0d118bfa27a1f291802cccec8ea4a9471a977e8b"
+    },
+    {
+      "path": "media/la.unit.quadratic-forms/quadratic-forms-axes.svg",
+      "sha256": "a687e2b0eba0acdb71831326c6906a4f73f3efcc951b762932d291d7ee1f6ea3"
+    },
+    {
+      "path": "media/la.unit.rank-inequalities/rank-inequalities-loss.svg",
+      "sha256": "36f6157447e8a7e4dc4d01e957b7442dab4faaad830ff4d056af1be28378c063"
+    },
+    {
+      "path": "media/la.unit.rank-minors/minor-rank-selection.svg",
+      "sha256": "4649bf22ba5fed19cae076a1df631a8b80874a0fbe98c010b351572dfd5db27c"
+    },
+    {
+      "path": "media/la.unit.rank/rank-cr-factorization.svg",
+      "sha256": "92c89f3091e98275f81053af7376d0931fc3c3b30498c3330a8ba8777e425ffe"
+    },
+    {
+      "path": "media/la.unit.real-spectral/real-spectral-eigenspaces.svg",
+      "sha256": "cb1fa49fb83c66ace4cb827cd30af31bf872a54e417dd1917f57960a466ec312"
+    },
+    {
+      "path": "media/la.unit.row-column-views/row-column-views-geometry.svg",
+      "sha256": "672853f51165890af6bef73851baf15672a706b350042f9eda7221bd216e8786"
+    },
+    {
+      "path": "media/la.unit.row-left-spaces/row-left-spaces-stacked.svg",
+      "sha256": "9df3613c41225c7726dc12aff2e9226743c10e83b3b18b3b01a3264728e53af2"
+    },
+    {
+      "path": "media/la.unit.space-correspondence/space-correspondence-min-norm.svg",
+      "sha256": "6d0d0ac6dc8763b05d055f1584f68d3ca862c509f1c3dedc16ad113f2ea397d8"
+    },
+    {
+      "path": "media/la.unit.span-basis/span-basis-generation.svg",
+      "sha256": "a4d36d409b6a6ec7b9f7edad5e6bf896e14a449453111ed0eb2082ec5bbe0a07"
+    },
+    {
+      "path": "media/la.unit.transpose-symmetry/transpose-symmetry-adjoint.svg",
+      "sha256": "5b502fef7f6d722bbf7fd510f258b9b69324e25fb3c96c49385c5894b363de94"
+    },
+    {
+      "path": "media/la.unit.transpose-symmetry/transpose-symmetry-index.svg",
+      "sha256": "41ade483a6fc709cc016825c8c4a0d9178e21b86ccb556ec0ae241a2e7aba9b2"
+    },
+    {
+      "path": "media/la.unit.vector-spaces/vector-spaces-operations.svg",
+      "sha256": "3378e80d9d915de415557efc09d2ae6113f5902751c61db4db597f31ac1cf53c"
+    },
+    {
+      "path": "media/la.unit.vectors/vectors-combinations.svg",
+      "sha256": "db60d0ffc00199d7ab573854775ffdbb667f5c2ed65c1fa83ae575e8d3f7d3fe"
+    },
+    {
+      "path": "media/la.unit.vectors/vectors-linear-operations.svg",
+      "sha256": "4e45d8e80d24557e37507cdd6a6c8c57b561d77d39058a74664df6fee90731c3"
     }
   ],
-  "content_sha256": "5b33f842e929659992920452167ab78e97c2b26a520859a08f1b5143a654f480",
-  "review_policy": "All new content draft; preview allowed, formal export requires explicit approval bound to content hash and revision. Previous content unchanged, no new approval.",
+  "content_sha256": "caba5c91a26e333c99aa334eb6f8de65485c2c898c78fd8aaabd67db15875bc2",
+  "review_policy": "Bundle import: replaced units are marked math_checked (author verification record, not a release approval). Formal export still requires approval bound to task content hash and revision.",
   "counts": {
     "units": 94,
-    "tasks": 376,
-    "objectives": 604
+    "tasks": 459,
+    "objectives": 514
   }
 }
