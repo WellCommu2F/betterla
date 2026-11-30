@@ -1,0 +1,6 @@
+{
+  "format": "betterla-approvals",
+  "schema_version": 1,
+  "note": "正式导出审批清单。每条审批绑定 task_id + revision + task_content_sha256；正文/题面/答案/评分点/提示变化会使旧审批失效。空清单表示没有任何任务获准正式导出。",
+  "approvals": []
+}

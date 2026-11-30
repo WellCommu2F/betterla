@@ -1,0 +1,22 @@
+{
+  "format": "betterla-web-content",
+  "schema_version": 1,
+  "package_id": "la.web.build.004",
+  "release_version": 4,
+  "mode": "snapshot",
+  "default_selection": "unselected",
+  "content_file": "knowledge.json",
+  "assets": [
+    {
+      "path": "media/fundamental-spaces.svg",
+      "sha256": "2540c29c636a02ae86b23233942d662383fd5db705567f14d289c36868ad8bfd"
+    }
+  ],
+  "content_sha256": "5b33f842e929659992920452167ab78e97c2b26a520859a08f1b5143a654f480",
+  "review_policy": "All new content draft; preview allowed, formal export requires explicit approval bound to content hash and revision. Previous content unchanged, no new approval.",
+  "counts": {
+    "units": 94,
+    "tasks": 376,
+    "objectives": 604
+  }
+}

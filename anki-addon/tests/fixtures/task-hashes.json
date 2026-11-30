@@ -1,0 +1,55 @@
+{
+  "format": "betterla-task-hash-vectors",
+  "generator": "scripts/lib/validate.mjs taskContentHash",
+  "content_sha256": "5b33f842e929659992920452167ab78e97c2b26a520859a08f1b5143a654f480",
+  "vectors": [
+    {
+      "task_id": "la.task.independence.01",
+      "revision": 1,
+      "why": "first-task",
+      "content_sha256": "740a45acc9b3b36401e853642a036a15f12225b1b7e18bb10738530104dd3716"
+    },
+    {
+      "task_id": "la.task.affine-graphics.04",
+      "revision": 1,
+      "why": "last-task",
+      "content_sha256": "07c8d73b3e7dc032e82c98fff8ac985bd366105555481140fb527bb7265e8dfe"
+    },
+    {
+      "task_id": "la.task.column-basis.02",
+      "revision": 1,
+      "why": "object-hints",
+      "content_sha256": "884ed107a5217b1ea2dc639a1b6ff5919455473c0fe4c5b375adbc084b364abf"
+    },
+    {
+      "task_id": "la.task.kernel-basis.07",
+      "revision": 1,
+      "why": "four-grading-points",
+      "content_sha256": "b37f9abd9e640fd5e7f510ada998dc0010dbe189f99b4c90b9c4bf2efb00f26e"
+    },
+    {
+      "task_id": "la.task.independence.03",
+      "revision": 1,
+      "why": "proof-depth-p2",
+      "content_sha256": "a651221fd36e2cddc37c8735ded15c7ded635cd5a58fb1e831a9e061429165fc"
+    },
+    {
+      "task_id": "la.task.kernel-basis.04",
+      "revision": 1,
+      "why": "kind-construct",
+      "content_sha256": "646d73a9ce9d232db09f8870f386029be7c1b08c47c4c355a37fc14e9d221c05"
+    },
+    {
+      "task_id": "la.task.vectors.01",
+      "revision": 1,
+      "why": "long-assessment-key",
+      "content_sha256": "3a3e81be04c2f8fd9925599ced1c44723898f28e84a6d73bacabf7ea1106d4e4"
+    },
+    {
+      "task_id": "la.task.independence.02",
+      "revision": 1,
+      "why": "answer-with-tex",
+      "content_sha256": "5df0a126fb2f3ac06f32a3c9a8468cfbbb5a98d2c868c58dce4e3999239ec57f"
+    }
+  ]
+}

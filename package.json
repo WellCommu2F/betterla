@@ -1,0 +1,30 @@
+{
+  "name": "betterla-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "双教材线性代数在线知识库（BetterLA Web V1）",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "import": "node scripts/import.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "approve": "node scripts/approve.mjs",
+    "test": "node --test \"tests/node/*.test.mjs\"",
+    "test:node": "node --test \"tests/node/*.test.mjs\"",
+    "test:anki": "node scripts/test-anki.mjs",
+    "pack:anki": "node scripts/pack-anki.mjs",
+    "install:anki": "node scripts/install-anki.mjs",
+    "test:browser": "npm run build && playwright test",
+    "test:all": "npm run test:node && npm run test:anki && npm run test:browser",
+    "verify": "npm run validate && npm run build && npm run test:node"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "fflate": "^0.8.2",
+    "mathjax": "3.2.2"
+  }
+}

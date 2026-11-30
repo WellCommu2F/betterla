@@ -1,0 +1,64 @@
+name: pages
+
+# 只在 main 分支手动或推送时发布；PR 不部署。
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/**"
+      - "content/**"
+      - "approvals/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: 校验内容包
+        run: npm run validate
+      - name: 单元与集成测试
+        run: npm run test:node
+      - name: 构建静态站点
+        run: npm run build
+      - name: 记录构建摘要
+        run: |
+          {
+            echo "### BetterLA 构建"
+            echo ""
+            echo '```json'
+            cat dist/data/build.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
