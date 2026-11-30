@@ -14,16 +14,35 @@ tests/            test_importer.py（A01–A05）、test_gui_smoke.py（Qt offsc
 
 ## 1. 安装
 
+### 方式 A：一条命令（推荐）
+
+```bash
+npm run install:anki            # 装到本机 addons21/2026113015，保留已有配置
+npm run install:anki -- --id 1234567890   # 换一个目录名，避免与将来的 AnkiWeb 插件撞号
+node scripts/install-anki.mjs --print      # 只打印安装路径，先看清楚再装
+```
+
+脚本只会写 `addons21/<id>/` 这一个子目录：覆盖 4 个代码文件，保留你已有的 `config.json`（路径、日额度）与启用/禁用状态，不碰其它插件目录。设置 `ANKI_ADDONS=/path/to/addons21` 可以指定非默认位置。
+
+### 方式 B：双击 `.ankiaddon`
+
+```bash
+npm run pack:anki               # 产出 dist-anki/betterla-importer.ankiaddon
+```
+
+在文件管理器里双击该文件，Anki 会询问是否安装。包内是扁平结构（`__init__.py` 在压缩包根目录），Anki 才能识别。
+
+### 方式 C：手工复制
+
 1. 打开 Anki → **工具 → 插件 → 查看文件**（会打开 `addons21` 目录）。
-2. 把整个 `betterla_importer` 文件夹复制进去，得到：
-
-   ```
-   <profile>/addons21/betterla_importer/__init__.py
-   ```
-
+2. 把整个 `betterla_importer` 文件夹复制进去，得到 `<profile>/addons21/betterla_importer/__init__.py`。
 3. 重启 Anki。菜单出现 **工具 → BetterLA 选择导入…** 即安装成功。
 
+> 三种方式的差别只在目录名：`addons21/<目录名>/` 就是 Anki 眼里的「插件包名」，相对导入与 `addonManager.getConfig()` 都按这个名字走，所以**升级时不要改目录名**，否则配置与注册表会读不到。
+
 > 升级插件时不要删除同目录下的 `registry.json`——它记录 TaskID ↔ note/card 身份，丢了会触发「注册表丢失恢复」路径（能靠 TaskID 认领回已有卡片，但会多一次全文扫描）。
+
+> 若集合里已存在同名模板 `BetterLA 任务` 但字段对不上（例如你自己建过同名模板），插件会报 `notetype_field_mismatch` 并停下，而不是就地改字段。改 `model_name` 换个名字即可。
 
 **首次使用前请备份集合**（Anki → 文件 → 导出 → 包含调度信息的 `.colpkg`）。插件不会删除任何笔记，但备份是唯一可靠的后悔药。
 

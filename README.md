@@ -55,7 +55,9 @@ node scripts/serve.mjs --dir dist --port 4173 --base betterla-web
 | `npm run approve -- --task <id> --confirm-hash <sha> --yes` | 写入审批（绑定 revision + 内容哈希） |
 | `npm run approve -- --list` / `--revoke --task <id> --yes` | 查看 / 撤销审批 |
 | `npm run test:node` | Node 单元与集成测试（68 项） |
-| `npm run test:anki` | Anki 适配器测试（26 项，使用真实临时集合） |
+| `npm run test:anki` | Anki 适配器测试（31 项，使用真实临时集合 + 安装形态校验） |
+| `npm run pack:anki` | 打包 `dist-anki/betterla-importer.ankiaddon`（可双击安装） |
+| `npm run install:anki` | 装进本机 `addons21/2026113015`，保留已有配置，不碰其它插件 |
 | `npm run test:browser` | 先构建再跑 Playwright 端到端（桌面 + 移动端） |
 | `npm run test:all` | 以上三套全跑 |
 | `npm run verify` | 校验 → 构建 → Node 测试（提交前最小检查） |
