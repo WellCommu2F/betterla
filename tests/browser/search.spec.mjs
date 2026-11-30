@@ -50,7 +50,9 @@ test.describe("全文检索", () => {
     expect(count).toBeGreaterThan(0);
     expect(count, "带定理编号的查询应被收紧，而不是全文泛匹配").toBeLessThanOrEqual(12);
     const first = await results(page).first().innerText();
-    expect(first).toMatch(/定理|秩|无关|极大/);
+    // 「同济定理7」对应基础解系/解的结构，内容重写后该单元标题里不再出现“定理”二字，
+    // 所以断言它落在解系这一族说法上，而不是死磕标题字面。
+    expect(first).toMatch(/基础解系|解系|定理|秩|无关|极大/);
     await errors.assertClean();
   });
 

@@ -25,9 +25,14 @@ export function unitById(id) {
   return unit;
 }
 
-/** 第一个带图示的单元（用于图片断言）。 */
+/** 第一个带图示的单元（用于图片断言）。
+ *  旧单元把图放在 section.figure，新正文把图作为 img 块放在 section.blocks 里，两种都算。 */
 export function unitWithFigure() {
-  const found = content().units.find((u) => (u.sections || []).some((s) => s.figure));
+  const found = content().units.find((u) =>
+    (u.sections || []).some(
+      (s) => s.figure || (s.blocks || []).some((b) => b.t === "img")
+    )
+  );
   if (!found) throw new Error("内容中没有图示单元");
   return found;
 }

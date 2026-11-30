@@ -252,6 +252,21 @@ html[data-theme="dark"] .icon-sun { display: none; }
 .section-link .section-count { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--faint); }
 .section-link .unwritten-dot { margin-left: auto; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
 .section-link.unwritten { color: var(--faint); }
+
+/* 小节下直接铺开篇名：从目录点一次就进正文，不再先进小节页 */
+.section-group { margin-bottom: 2px; }
+.unit-list { padding: 0 0 4px 0; }
+.unit-link {
+  display: block; padding: 4px 8px 4px 26px; margin: 0 0 1px;
+  border-radius: 6px; border-left: 2px solid transparent;
+  font-size: 12.5px; line-height: 1.5; color: var(--muted); text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.unit-link:hover { background: var(--surface-2); color: var(--ink); }
+.unit-link.active {
+  background: var(--accent-soft); color: var(--accent-ink);
+  border-left-color: var(--accent); font-weight: 600;
+}
 .side-footer { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 2px; }
 .side-footer a {
   display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px;
@@ -358,6 +373,127 @@ mjx-container[jax="SVG"][display="true"] { min-width: 0; }
 }
 .figure img { display: block; width: 100%; max-width: 820px; height: auto; margin: 0 auto; }
 .figcaption { font-family: var(--font-ui); font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+/* 篇内导航：长文第一屏就能看见上一篇/下一篇与本页目录 */
+.top-pager {
+  display: flex; align-items: center; gap: 12px;
+  margin: 14px 0 0; padding: 8px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.top-pager-link {
+  font-family: var(--font-ui); font-size: 12.5px; color: var(--muted);
+  text-decoration: none; padding: 3px 6px; border-radius: 5px;
+  max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.top-pager-link:hover { background: var(--surface-2); color: var(--accent-ink); }
+.top-pager-link.next { margin-left: auto; text-align: right; }
+.top-pager-link.disabled { flex: 1; visibility: hidden; }
+
+.page-toc { margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.page-toc > summary {
+  padding: 9px 13px; cursor: pointer; list-style: none;
+  font-family: var(--font-ui); font-size: 12.5px; color: var(--muted); font-weight: 600;
+}
+.page-toc > summary::-webkit-details-marker { display: none; }
+.page-toc > summary::before {
+  content: "▸"; display: inline-block; margin-right: 8px; color: var(--faint); transition: transform 0.15s;
+}
+.page-toc[open] > summary::before { transform: rotate(90deg); }
+.page-toc[open] > summary { border-bottom: 1px solid var(--line); }
+.page-toc-list { margin: 0; padding: 6px 0 8px; list-style: none; }
+.page-toc-item {
+  display: flex; align-items: baseline; gap: 9px; width: 100%;
+  padding: 6px 14px; background: none; border: 0; text-align: left; cursor: pointer;
+  font-family: var(--font-ui); font-size: 13px; line-height: 1.6; color: var(--ink-2);
+}
+.page-toc-item:hover { background: var(--surface-2); color: var(--accent-ink); }
+.page-toc-num { font-family: var(--font-mono); font-size: 11px; color: var(--faint); min-width: 14px; }
+
+/* ---------- 结构化正文块（content.md 解析结果） ---------- */
+/* 旧正文是一整段纯文本，读长文没有落点；这里把段落、列表、表格分开成块，
+   并给段间留出真实间距。 */
+.block-p { margin: 0 0 1.15em; }
+.block-p:last-child { margin-bottom: 0; }
+
+.block-h { font-family: var(--font-serif); color: var(--ink); text-wrap: balance; margin: 1.7em 0 0.7em; line-height: 1.45; }
+.block-h3 { font-size: 18px; font-weight: 650; }
+.block-h4 { font-size: 16.5px; font-weight: 650; color: var(--ink-2); }
+.block-h5 { font-size: 15.5px; font-weight: 650; color: var(--muted); letter-spacing: 0.01em; }
+
+.block-list { margin: 0.2em 0 1.15em; padding-left: 1.35em; }
+.block-list li { margin: 0.42em 0; line-height: 1.86; }
+.block-list li::marker { color: var(--faint); }
+
+.block-table-wrap {
+  margin: 1.1em 0 1.35em;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+.block-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--font-ui); font-size: 14.5px; line-height: 1.65;
+}
+.block-table th, .block-table td {
+  padding: 9px 13px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.block-table thead th {
+  background: var(--surface-3); color: var(--ink);
+  font-weight: 650; white-space: nowrap;
+  position: sticky; top: 0;
+}
+.block-table tbody tr:last-child td { border-bottom: 0; }
+.block-table tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+
+.block-figure { margin: 1.4em 0; }
+.block-figure-plate {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; overflow-x: auto;
+}
+.block-figure-img {
+  display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; cursor: zoom-in;
+}
+.block-figure-cap { font-family: var(--font-ui); font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+.block-figure.is-missing .block-figure-plate::before {
+  content: "此图未随内容包提供，暂不可显示。";
+  display: block; padding: 22px 0; text-align: center;
+  font-family: var(--font-ui); font-size: 13px; color: var(--muted);
+}
+
+.block-quote {
+  margin: 1.2em 0; padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface); border-radius: 0 7px 7px 0;
+  color: var(--ink-2);
+}
+.block-code {
+  margin: 1.1em 0; padding: 12px 14px; overflow-x: auto;
+  background: var(--surface-3); border: 1px solid var(--line); border-radius: 8px;
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 1.7; color: var(--ink-2);
+}
+.block-hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.code-inline { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; }
+
+/* 全屏看图 */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(12, 14, 18, 0.86); padding: 24px; cursor: zoom-out;
+}
+.lightbox-img {
+  max-width: 100%; max-height: 100%; background: #fff;
+  border-radius: 8px; padding: 14px; cursor: default;
+}
+.lightbox-close {
+  position: absolute; top: 16px; right: 18px;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12);
+  color: #fff; font-size: 21px; line-height: 1; cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.24); }
 
 /* ---------- 任务 ---------- */
 .task-section { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -702,8 +838,13 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   .rail { display: none; }
   /* 触屏上小按钮需要至少 34px 的点击高度，否则很容易点错。 */
   .btn-small { height: 34px; padding: 0 12px; font-size: 12.5px; }
-  .math-block .math-copy { height: 30px; }
+  .math-block .math-copy { height: 34px; }
   .chip, .quick-tag { min-height: 30px; display: inline-flex; align-items: center; }
+  /* 篇内目录和目录里的篇名是触屏主要入口，按 40px 起做。 */
+  .page-toc-item { min-height: 42px; padding-top: 9px; padding-bottom: 9px; }
+  .page-toc > summary { min-height: 44px; display: flex; align-items: center; }
+  .unit-link { padding-top: 9px; padding-bottom: 9px; font-size: 13px; }
+  .top-pager-link { min-height: 40px; display: inline-flex; align-items: center; }
 }
 @media (max-width: 480px) {
   .brand-text { display: none; }

@@ -85,7 +85,12 @@ test.describe("阅读路径", () => {
     const unit = unitWithFigure();
     await openUnit(page, unit.unit_id);
 
-    const img = page.locator("figure .plate img").first();
+    // 新正文用 .block-figure 渲染 content.md 里的插图，旧单元仍用 figure .plate，
+    // 两种形态都要能加载出真实图片。图示可能落在默认收起的「例子/证明」节里，
+    // 先展开所有折叠节再断言。
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+    const img = page.locator(".block-figure-img, figure .plate img").first();
+    await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
     const loaded = await img.evaluate((el) => el.complete && el.naturalWidth > 0);
     expect(loaded, "图示文件应能加载").toBe(true);

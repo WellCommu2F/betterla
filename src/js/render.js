@@ -13,6 +13,7 @@ import {
   taskSelectionState,
 } from "./export.js";
 import { stateFor } from "./merge.js";
+import { hasBlocks, renderBlocks } from "./render-blocks.js";
 import { plainText } from "./search-core.js";
 import {
   copyText,
@@ -163,6 +164,9 @@ export function renderSidebar(model, route, ui, ctx) {
   );
 }
 
+/* 目录行：章节下的小节分组。
+   原先这里只显示「1.1 3」，想读某一篇得先进小节页再点一次。
+   现在小节展开时直接把篇名铺出来，任意一篇从目录点一次就能进。 */
 function sectionRow(book, locator, label, units, active, activeUnitId) {
   const href = `#/book/${encodeURIComponent(book)}/${encodeURIComponent(locator)}`;
   const isActive = active || units.some((u) => u.unit_id === activeUnitId);
@@ -172,7 +176,21 @@ function sectionRow(book, locator, label, units, active, activeUnitId) {
     row.lastChild.classList.add("unwritten-dot");
     row.lastChild.textContent = "";
   }
-  return row;
+  const group = h("div", { class: "section-group" }, row);
+  if (units.length) {
+    const list = h("div", { class: "unit-list" });
+    for (const unit of units) {
+      list.append(
+        link(
+          `#/unit/${encodeURIComponent(unit.unit_id)}`,
+          unit.title,
+          `unit-link${unit.unit_id === activeUnitId ? " active" : ""}`
+        )
+      );
+    }
+    group.append(list);
+  }
+  return group;
 }
 
 function navLink(href, icon, text, active) {
@@ -427,7 +445,8 @@ export function renderUnit(model, unit, route, ctx) {
       "§"
     );
     const body = h("div");
-    renderRichText(body, sec.body);
+    if (hasBlocks(sec)) renderBlocks(body, sec.blocks);
+    else renderRichText(body, sec.body);
     if (sec.figure) {
       const fig = h(
         "figure",
@@ -525,8 +544,49 @@ export function renderUnit(model, unit, route, ctx) {
       : h("span", { class: "pager-link disabled" })
   );
 
+  // 长文第一屏就能看到「上一篇/下一篇」和篇内目录，不用滚到页底才发现有导航。
+  const topPager = h(
+    "div",
+    { class: "top-pager" },
+    nav.prev
+      ? link(`#/unit/${encodeURIComponent(nav.prev.unit_id)}`, `← ${nav.prev.title}`, "top-pager-link")
+      : h("span", { class: "top-pager-link disabled" }),
+    nav.next
+      ? link(`#/unit/${encodeURIComponent(nav.next.unit_id)}`, `${nav.next.title} →`, "top-pager-link next")
+      : h("span", { class: "top-pager-link disabled next" })
+  );
+
+  const pageToc =
+    unit.sections.length > 4
+      ? h(
+          "details",
+          { class: "page-toc" },
+          h("summary", {}, `本页目录 · ${unit.sections.length} 节`),
+          h(
+            "ol",
+            { class: "page-toc-list" },
+            ...unit.sections.map((sec, i) =>
+              h(
+                "li",
+                {},
+                h(
+                  "button",
+                  {
+                    class: "page-toc-item",
+                    type: "button",
+                    onclick: () => document.getElementById(`sec-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                  },
+                  h("span", { class: "page-toc-num" }, `${i + 1}`),
+                  sec.heading
+                )
+              )
+            )
+          )
+        )
+      : null;
+
   setTitle(unit.title);
-  return pageWrap(head, actions, findBar, draftNotice, article, relations, taskSection, pager);
+  return pageWrap(head, actions, topPager, pageToc, findBar, draftNotice, article, relations, taskSection, pager);
 }
 
 function isFoldable(heading) {
