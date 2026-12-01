@@ -754,5 +754,19 @@
       "stale": 0,
       "none": 649
     }
+  },
+  {
+    "build_id": "r30-20261201145555",
+    "built_at": "2026-12-01T14:55:55.998Z",
+    "release": 30,
+    "content_sha256": "73636adcc7b076ee1381797141c6a80feedeb2069a3a1aeaaa3f26bdefc9af87",
+    "dist_sha256": "b93b81720635962c829fde18b1fda0bb708e5b31a915772e253b2ca82d4a6f75",
+    "files": 106,
+    "bytes": 16668482,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
   }
 ]

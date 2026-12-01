@@ -77883,7 +77883,7 @@
         },
         {
           "heading": "Hessian 特征值怎样决定梯度下降的收敛？",
-          "body": "对上述二次函数采用固定步长 \\(\\alpha\\)：\n\n\\[x_{k+1}=x_k-\\alpha(Ax_k-b).\\]\n\n定义误差向量\n\n\\[e_k=x_k-x^*.\\]\n\n利用 \\(Ax^*=b\\)，得到\n\n\\[\\boxed{e_{k+1}=(I-\\alpha A)e_k}.\\]\n\n反复迭代可得\n\n\\[e_k=(I-\\alpha A)^ke_0.\\]\n\n矩阵 \\(I-\\alpha A\\) 称为该迭代的迭代矩阵。其特征向量与 \\(A\\) 相同，特征值为\n\n\\[1-\\alpha\\lambda_i.\\]\n\n因此，在特征向量坐标系下，各误差分量独立演化：\n\n\\[z_{i,k+1}=(1-\\alpha\\lambda_i)z_{i,k}.\\]\n\n这一步将多元优化问题分解为若干个一维收敛问题。\n\n要保证任意初始误差都趋于零，必须且只须\n\n\\[$|1-\\alpha\\lambda_i|<1$\n\\qquad(i=1,\\ldots,n).\\]\n\n由于全部特征值为正，固定步长的收敛条件为\n\n\\[\\boxed{0<\\alpha<\\frac{2}{\\lambda_{\\max}}}.\\]\n\n不同特征分量可能表现出不同的收敛行为：\n\n迭代因子 | 误差分量的变化\n$0<1-\\alpha\\lambda_i<1$ | 保持符号，逐渐缩小\n$1-\\alpha\\lambda_i=0$ | 一步消除\n$-1<1-\\alpha\\lambda_i<0$ | 交替变号，逐渐缩小\n$|$1-\\alpha\\lambda_i$|\\geq1$ | 非零分量不能趋于零\n\n最大的特征值限制了允许使用的步长，而较小的特征值往往对应最难消除的误差分量。\n\n对于一般函数，若梯度满足 Lipschitz 条件\n\n\\[\\|\\nabla f(x)-\\nabla f(y)\\|\n\\leq L\\|x-y\\|,\\]\n\n则有下降引理\n\n\\[f(x-\\alpha g)\n\\leq f(x)-\\alpha\\left(1-\\frac{L\\alpha}{2}\\right)\\|g\\|^2,\n\\qquad g=\\nabla f(x).\\]\n\n因此，\\(0<\\alpha<2/L\\) 可以保证非驻点处的函数值下降。但函数值下降并不自动保证收敛到全局最优解，还需要凸性等条件。",
+          "body": "对上述二次函数采用固定步长 \\(\\alpha\\)：\n\n\\[x_{k+1}=x_k-\\alpha(Ax_k-b).\\]\n\n定义误差向量\n\n\\[e_k=x_k-x^*.\\]\n\n利用 \\(Ax^*=b\\)，得到\n\n\\[\\boxed{e_{k+1}=(I-\\alpha A)e_k}.\\]\n\n反复迭代可得\n\n\\[e_k=(I-\\alpha A)^ke_0.\\]\n\n矩阵 \\(I-\\alpha A\\) 称为该迭代的迭代矩阵。其特征向量与 \\(A\\) 相同，特征值为\n\n\\[1-\\alpha\\lambda_i.\\]\n\n因此，在特征向量坐标系下，各误差分量独立演化：\n\n\\[z_{i,k+1}=(1-\\alpha\\lambda_i)z_{i,k}.\\]\n\n这一步将多元优化问题分解为若干个一维收敛问题。\n\n要保证任意初始误差都趋于零，必须且只须\n\n\\[|1-\\alpha\\lambda_i|<1\n\\qquad(i=1,\\ldots,n).\\]\n\n由于全部特征值为正，固定步长的收敛条件为\n\n\\[\\boxed{0<\\alpha<\\frac{2}{\\lambda_{\\max}}}.\\]\n\n不同特征分量可能表现出不同的收敛行为：\n\n迭代因子 | 误差分量的变化\n$0<1-\\alpha\\lambda_i<1$ | 保持符号，逐渐缩小\n$1-\\alpha\\lambda_i=0$ | 一步消除\n$-1<1-\\alpha\\lambda_i<0$ | 交替变号，逐渐缩小\n$|$1-\\alpha\\lambda_i$|\\geq1$ | 非零分量不能趋于零\n\n最大的特征值限制了允许使用的步长，而较小的特征值往往对应最难消除的误差分量。\n\n对于一般函数，若梯度满足 Lipschitz 条件\n\n\\[\\|\\nabla f(x)-\\nabla f(y)\\|\n\\leq L\\|x-y\\|,\\]\n\n则有下降引理\n\n\\[f(x-\\alpha g)\n\\leq f(x)-\\alpha\\left(1-\\frac{L\\alpha}{2}\\right)\\|g\\|^2,\n\\qquad g=\\nabla f(x).\\]\n\n因此，\\(0<\\alpha<2/L\\) 可以保证非驻点处的函数值下降。但函数值下降并不自动保证收敛到全局最优解，还需要凸性等条件。",
           "blocks": [
             {
               "t": "p",
@@ -77943,7 +77943,7 @@
             },
             {
               "t": "math",
-              "tex": "$|1-\\alpha\\lambda_i|<1$\n\\qquad(i=1,\\ldots,n)."
+              "tex": "|1-\\alpha\\lambda_i|<1\n\\qquad(i=1,\\ldots,n)."
             },
             {
               "t": "p",
@@ -78534,10 +78534,10 @@
         }
       ],
       "priority": "B",
-      "revision": 9,
+      "revision": 10,
       "verification_state": "math_checked",
       "default_scope": "pending",
-      "content_md_sha256": "9e452adfef7eed9e1e8c7c23d249a41f3b69c0c2d3fcf0daeb81b9f77bd6df98",
+      "content_md_sha256": "c257e9cd20560314f325d2a22b383c02c134d87bf0a4e3c374feeadaa0d98361",
       "content_origin": "网页导入_2026-12-01"
     },
     {
