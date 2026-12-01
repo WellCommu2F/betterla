@@ -1,0 +1,109 @@
+unit_or_task	field	text
+la.task.abstract-structure.04	answer	零多项式属于V，任意两个常数项为零的多项式的线性组合仍然没有常数项，因此V是全体实系数多项式空间的子空间。若V存在有限生成向量组，这些生成多项式的次数具有一个共同上界d，那么它们的
+la.task.basis-change.01	answer	P的第j列是新基第j个向量b_j在旧基A下的坐标。因为A是一组基，每个b_j都能由A唯一表示，因此每一列系数存在且唯一，整个P也存在且唯一。将两组基按列组成矩阵A和B，得到B=AP
+la.task.basis-change.03	answer	设新坐标为z，则v=Ay=Bz，此处A、B表示有序基向量组。由B=AP得到Ay=APz。因为A是一组基，坐标唯一，所以y=Pz。由于P可逆，得到z=P^{-1}y。P的每一列记录新
+la.task.basis-change.04	answer	基矩阵为A=[[2,1],[0,1]]，B=[[1,3],[1,1]]。求解AP=B得到P=[[0,1],[1,1]]。其逆为[[-1,1],[1,0]]。新坐标为P^{-1}(2
+la.task.basis-change.05	answer	由B=AP、C=BQ可得C=A(PQ)，因此从A直接到C的过渡矩阵是PQ。坐标先从A转换至B需左乘P^{-1}，再从B转换至C需左乘Q^{-1}，所以直接转换矩阵为Q^{-1}P^
+la.task.basis-change.06	answer	说法错误。A与B虽然都是3×2矩阵，不能直接使用普通逆矩阵A^{-1}，但它们各自的列均构成同一个二维空间的基。每个新基向量都能由旧基唯一表示，所以存在唯一的2×2过渡矩阵。由b_
+la.task.column-space.04	answer	C(AQ)=C(A)，因为AQ的各列是A的列的线性组合，而A=(AQ)Q^{-1}，故二者互相包含。C(PA)={Pb:b∈C(A)}，一般不等于C(A)。例如A=(1,0)^T，
+la.task.complex-linear.01	answer	z=2e^{2πi/3}，共轭为2e^{−2πi/3}，逆为(1/2)e^{−2πi/3}。乘以z相当于将长度放大2倍并逆时针旋转120度。对应实矩阵为[−1,−√3;√3,−1]
+la.task.complex-linear.03	answer	例如非零向量x=(1,i)^T满足x^T x=0，违反长度正定性。正确的标准复内积为⟨x,y⟩=x* y，第一变量共轭线性，第二变量线性，且x*x=Σ|x_i|²。对于A∈C^{m
+la.task.complex-linear.08	answer	正规性为A*A=AA*。若A正规，利用Schur分解A=QTQ*，得到T*T=TT*。T为上三角，比较两个乘积的第一个对角元素得Σ_{j>1}|t_1j|²=0，所以第一行非对角元
+la.task.continuous-systems.03	answer	定义e^(tA)=Σ_{k≥0}t^k A^k/k!。选择次乘性矩阵范数，各项范数由|t|^k||A||^k/k!控制，因此级数绝对收敛，且在有界时间区间上可以逐项求导。求导得到(
+la.task.continuous-systems.05	answer	若AB=BA，则矩阵二项式展开成立：(A+B)^k=Σ_{j=0}^k C(k,j)A^jB^(k−j)。将其代入指数级数，并利用绝对收敛允许重新组织求和，得到e^(A+B)=Σ_
+la.task.continuous-systems.06	answer	因为N^s=0，所有次数不小于s的幂均为零，所以e^(tN)=Σ_{k=0}^{s−1}t^k N^k/k!。因为P²=P，所以对所有k≥1均有P^k=P，由级数得到e^(tP)=
+la.task.cr.03	answer	令Q为将主元列按原有次序移到前面、非主元列放到后面的列置换矩阵，则RQ=[I_r F]。令P=Q的逆，则R=[I_r F]P。求解Ax=0时令x=Qy，并把y分成主元变量y_p与自
+la.task.det-definition.05	answer	唯一可能非零的乘积对应完全逆序排列(n,n-1,…,1)。任意两个位置均构成逆序，因此逆序数为n(n-1)/2。行列式等于(-1)^{n(n-1)/2}∏i b_i。当n模4余0或
+la.task.det-expansion.04	answer	沿第i行展开，有det A(t)=t A_ij+Σ_{k≠j} a_ik A_ik。该行的所有代数余子式在计算时均删除第i行，因此不依赖t；其余行元素固定，其他展开项也都是常数。所
+la.task.det-product-geometry.04	answer	范德蒙德矩阵第i行、第j列为x_j^(i−1)，其行列式等于∏_{i<j}(x_j−x_i)。二阶公式直接成立。归纳时从第n行至第2行依次实施R_k减x_1R_{k−1}，自下而上
+la.task.det-product-geometry.05	answer	令多项式为p(x)=Σ_{k=0}^{n−1}c_k x^k。将p(x_i)=y_i写成关于系数c_k的线性方程组，其系数矩阵的第i行是(1,x_i,…,x_i^(n−1))，即范
+la.task.det-product-geometry.06	answer	沿第k行展开，主对角元a_k对应余子式D_{k−1}，次对角元c_{k−1}对应负的位置符号。其余子式沿最后一列的单非零元展开后等于b_{k−1}D_{k−2}，所以D_k=a_k
+la.task.dimension-basis.07	answer	若Σc_iAv_i=0，左乘A^{-1}得到Σc_iv_i=0，由原基线性无关可知全部c_i=0。因此像向量组有n个线性无关向量，由基判据构成R^n的一组基。若A不可逆，则其列空间
+la.task.eigen-definition.07	answer	由于tI−A^T=(tI−A)^T，由行列式转置不变性得p_{A^T}(t)=p_A(t)，故转置保持特征多项式。初等行变换不一定保持特征多项式，例如I_2的第一行乘2得到diag
+la.task.eigen-diagonalization.01	answer	对特征向量个数s归纳。s=1时由特征向量非零得到结论。假设s−1个不同特征值对应的特征向量无关。若Σ_i c_i v_i=0，两侧作用A后减去原等式的λ_s倍，得到Σ_{i<s} 
+la.task.eigen-powers.01	question	设A具有一组由特征向量组成的基。推导离散系统x_{k+1}=Ax_k的完整特征展开，并证明该条件下A的幂趋于零的充要条件。谱半径等于1时，矩阵幂是否一定有界或收敛？
+la.task.eigen-powers.02	question	设数列满足u₀=0、u₁=1、u_{k+2}=3u_{k+1}−2u_k。将其转换为一阶矩阵递推，利用特征向量展开推导通项公式，并确定长期占主导地位的特征模态。
+la.task.eigen-powers.02	answer	令xₖ=(u_{k+1},uₖ)ᵀ，则x_{k+1}=Axₖ，其中A的两行为(3,−2)、(1,0)。特征多项式为t²−3t+2，两个特征值为2与1，对应特征向量可取v₁=(2,1
+la.task.eigen-powers.03	answer	将状态取为(F_{k+1},Fₖ)ᵀ，递推矩阵为两行(1,1)、(1,0)组成的方阵。其特征方程为λ²−λ−1=0，根为φ=(1+√5)/2、ψ=(1−√5)/2，对应特征向量分别
+la.task.eigen-powers.06	answer	设p_A(t)=det(tI−A)，定理断言p_A(A)=0。由伴随矩阵恒等式，(tI−A)adj(tI−A)=p_A(t)I。写adj(tI−A)=ΣtʲBⱼ，则左侧为Σ(t^{
+la.task.eigen-powers.07	answer	由Cayley–Hamilton定理，(A−3I)²=0。令N=A−3I，则N²=0。由于I与N可交换，使用二项式公式得Aᵏ=(3I+N)ᵏ=3ᵏI+k3^{k−1}N。因此Aᵏ=
+la.task.fourier.01	question	设P为n阶循环置换矩阵，规定(Px)_j=x_{j−1 mod n}。求其全部特征值，并构造相应特征向量。解释这些特征向量为什么能够保持循环移位前后的内部结构。
+la.task.fourier.02	question	设ω为本原n次单位根，计算Σ_{j=0}^{n−1}ω^(jk)。利用结果证明傅里叶矩阵F=(ω^(jk))的列向量相互正交，并求F的逆矩阵。
+la.task.fourier.02	answer	当k为n的整数倍时，各项均为1，求和为n；否则ω^k不等于1，有限几何级数给出(1−ω^(nk))/(1−ω^k)=0。傅里叶矩阵第k列与第ℓ列的复内积为Σ_j conjugate
+la.task.fourier.04	answer	四次单位根为1、i、−1、−i。直接计算负指数DFT得到x̂=(6,0,−2,0)^T。因此未归一化傅里叶基下的坐标为x̂/4=(3/2,0,−1/2,0)^T，而标准正交傅里叶基
+la.task.fourier.05	answer	将原输入分成偶数下标序列a_j=x_{2j}和奇数下标序列b_j=x_{2j+1}。利用ω_n²=ω_m，将DFT求和拆成x̂_k=â_k+ω_n^(−k)b̂_k。再利用ω_n
+la.task.fourier.06	answer	循环卷积定义为(c*x)_j=Σ_r c_r x_{(j−r) mod n}。由循环置换矩阵的移位定义，(P^r x)_j=x_{(j−r) mod n}，故c*x=Σ_r c_r
+la.task.fourier.07	answer	卷积矩阵为C=(I+P)/2。对第k个傅里叶模式f_k，其作用因子为λ_k=(1+ω^(−k))/2。常量序列对应k=0，因此λ_0=1，保持不变。正负交替序列对应k=n/2，此时
+la.task.fourier.08	answer	因为Pf_k=ω^(−k)f_k，所以Df_k=(1−ω^(−k))f_k。又P*=P^{-1}，所以L=2I−P−P^{-1}，对应特征值为2−ω^(−k)−ω^k=4sin²(
+la.task.gram-schmidt.03	answer	采用联合归纳。k=1时b1=a1非零，结论成立。假设前k−1个新向量非零、两两正交且与原前缀张成同一空间W。由b_k=a_k−Σ_{j<k}(b_j^T a_k)/(b_j^T b
+la.task.independence.02	answer	若向量组相关，则存在不全为零的系数λ_j使Σ_j λ_j a_j=0。选取一个λ_k≠0，移项并除以λ_k，得到a_k=−Σ_{j≠k}(λ_j/λ_k)a_j，因此至少一个向量可
+la.task.inequality-constraints.06	answer	对任意固定的 x、y，有 min_{y'}f(x,y')≤f(x,y)≤max_{x'}f(x',y)。因此 max_x min_y f(x,y)≤min_y max_x f(x,
+la.task.inverse-solving.01	answer	将全部初等行变换对应的左乘矩阵记为P，则增广矩阵变为[PA|P]。若PA=I，由方阵逆矩阵的唯一性可知P=A^{-1}，因此右块就是逆矩阵。若初始右块为B，相同操作产生[PA|PB
+la.task.inverse-solving.02	answer	先得到AXB=D−C，再左乘A^{-1}、右乘B^{-1}，故X=A^{-1}(D−C)B^{-1}。计算时可先令Y=XB，通过增广消元求解AY=D−C，得到Y。再将XB=Y转置为
+la.task.inverse-solving.04	answer	若所有对角块可逆，取X=diag(A_1^{-1},…,A_s^{-1})。由分块乘法，DX=XD=I，故X为逆矩阵。反过来，若存在不可逆块A_i，则可取非零向量v使A_i v=0
+la.task.inverse-solving.05	answer	令S=I+N+…+N^{k−1}，则(I−N)S=I−N^k=I，且S与I−N均为N的多项式，可以交换，故S=(I−N)^{-1}。将N换为−N即可得到(I+N)^{-1}=I−N
+la.task.inverse-solving.06	answer	记R=uv^T，c=v^T u，则R^2=cR。设候选逆为I+αR，计算(I−R)(I+αR)=I+(α−1−αc)R。当c≠1时可取α=1/(1−c)，得到逆矩阵I+uv^T/(
+la.task.inverse-solving.07	answer	若r(A)=n，则A*=(det A)A^{-1}，所以r(A*)=n。若r(A)=n−1，则存在非零n−1阶子式，故A*非零，秩至少为1；又AA*=0，由零乘积秩不等式r(A)+
+la.task.jordan.01	answer	若非零向量v满足(A−λI)^kv=0对某个正整数k成立，则v是对应λ的广义特征向量。令N=A−λI，Jordan链(v₁,…,vₛ)满足Nv₁=0、Nvⱼ=vⱼ₋₁且v₁≠0。若
+la.task.jordan.07	question	设J=Jₛ(λ)，推导J的任意非负整数次幂与矩阵指数e^{tJ}。解释为什么不可对角化矩阵的演化过程可能出现普通指数之外的多项式因子。
+la.task.jordan.07	answer	写J=λI+N，其中Nˢ=0，且λI与N可交换。由二项式公式，Jᵏ=Σ_{j=0}^{min(k,s−1)} binom(k,j)λ^{k−j}Nʲ。对于矩阵指数，由可交换矩阵的指
+la.task.jordan.08	answer	必要性：若Aᵏ→0，则对任意复特征向量v≠0，有Aᵏv=λᵏv→0，所以每个特征值的模均小于1。充分性：在复数域上取Jordan标准形A=SJS⁻¹。对任意非零特征值对应的Jord
+la.task.learning-derivatives.01	answer	Jacobian的第(i,j)个元素为第i个输出分量对第j个输入分量的偏导数。由分量链式法则，∂y_i/∂x_j=Σ_k(∂y_i/∂u_k)(∂u_k/∂x_j)，这正是J_G 
+la.task.least-squares.05	answer	模型为y=Σ_{j=0}^k c_j t^j，设计矩阵第i行是(1,t_i,…,t_i^k)，未知向量由全部c_j构成。虽然模型关于t可能非线性，但对待求参数线性，因此可以使用正规
+la.task.linear-maps.07	answer	复合映射S∘T保持线性组合，因为可依次调用T和S的线性性。若T可逆，令x_i=T^{-1}(y_i)，则T(αx₁+βx₂)=αy₁+βy₂，由原像唯一性得到T^{-1}(αy₁+
+la.task.linear-maps.08	question	固定m×n实矩阵A，定义L_A:M_{n×p}→M_{m×p}，L_A(X)=AX。证明L_A线性，并求它的秩与零度。进一步考虑方阵空间上的映射S(X)=(X−X^T)/2，确定S
+la.task.linear-programming.03	answer	令 d=B^{-1}a_j，则 x_B(θ)=B^{-1}b-dθ。为保持 x_B≥0，要求 θ≤x_Bi/d_i（对所有 d_i>0 的分量成立），因此取最小非负比值确定离开基变
+la.task.linear-programming.03	grading1	正确识别 d=B^{-1}a_j
+la.task.low-rank.06	answer	设B的秩至多为k，P是到C(B)的正交投影。将A−B分解为(I−P)A与PA−B，两部分对应列彼此正交，因此||A−B||_F²≥||(I−P)A||_F²。由SVD，右侧等于Σσ
+la.task.lu.01	answer	第k轮消元可以写成E_k=I−g_k e_k^T，其中g_k的前k个分量为零，其余分量为对应消元乘数。因为e_k^T g_k=0，所以E_k的逆为I+g_k e_k^T。由U=E_
+la.task.lu.03	answer	设Δ_k为左上角k阶主子矩阵的行列式，Δ_0=1。充要条件是所有Δ_k均非零。必要性：若A=LU且全部主元非零，则左上角子矩阵满足A_k=L_k U_k，所以Δ_k=p_1…p_k
+la.task.lu.08	answer	第k轮稠密消元主要更新约(n−k)×(n−k)个元素，每个元素需要一次乘法及一次减法。因此分解主要算术量为2Σ_{k=1}^{n−1}(n−k)^2，约为2n^3/3。分解完成后，
+la.task.map-examples.05	answer	定义ℓᵢ(x)=∏_{j≠i}(x−tⱼ)/(tᵢ−tⱼ)。因为节点两两不同，公式有意义，且ℓᵢ(tⱼ)=δᵢⱼ。若Σcᵢℓᵢ恒为零，依次代入各节点即得全部cᵢ=0，所以n+1个ℓ
+la.task.map-matrices.03	answer	记两组基为B、D。由D=BP可得Y=XP，所以按同济约定的过渡矩阵P=X^{-1}Y。对同一个向量有[v]_B=P[v]_D，因此从第一组基坐标转换成第二组基坐标的矩阵为P^{-1
+la.task.map-matrices.04	answer	由坐标转换关系，[v]_B=P[v]_{B'}，以及[T(v)]_{D'}=Q^{-1}[T(v)]_D。将原坐标作用公式[T(v)]_D=M[v]_B代入，得到[T(v)]_{D
+la.task.map-matrices.05	answer	经过T后得到的坐标为[T(v)]_D=M[v]_B。S要求的输入坐标应为[T(v)]_{D'}=Q^{-1}[T(v)]_D。因此复合后的输出坐标为NQ^{-1}M[v]_B，复合
+la.task.matrix-product.01	answer	若 A 为 m×n、B 为 n×p，则 AB 为 m×p，且 (AB)_{ij}=Σ_k a_{ik}b_{kj}。
+la.task.matrix-product.02	answer	(AB)_{:j}=Σ_k B_{kj}A_{:k}，所以 C(AB)⊆C(A)，进而 r(AB)≤r(A)。
+la.task.matrix-product.04	answer	AB=Σ_k A_{:k}B_{k:}；每项是外积，各列都是同一向量的倍数，故秩至多为 1。
+la.task.norms.05	question	设ρ≥0。将||x||_1≤ρ、||x||_2≤ρ和||x||_∞≤ρ分别改写为具体不等式。进一步将min_{Ax=b}||x||_1改写成只含线性目标与线性约束的问题，并证明等价
+la.task.orthogonal-complement.04	answer	设 dim V=r，取 V 的一组基构成矩阵 B∈R^{n×r}。由正交补定义，V^⊥=N(B^T)。因为 rank(B^T)=rank(B)=r，由秩－零度定理得到 dim V^
+la.task.orthogonal-complement.05	question	设 A∈R^{m×n}，rank(A)=r。证明行空间与零空间互为正交补、列空间与左零空间互为正交补，并写出四个基本子空间所在的环境空间及其维数。
+la.task.orthogonal-matrices.02	answer	Q^T Q=I_k说明Q的列标准正交，因此r(Q)=k且m≥k。当m=k时，Q为可逆方阵，Q^T=Q^{-1}，于是QQ^T=I_m。当m>k时，r(QQ^T)≤k<m，不可能等于
+la.task.orthogonal-matrices.03	question	设Q、S为同阶正交矩阵。证明Q的行向量也标准正交，Q^{-1}与QS仍为正交矩阵，并确定det Q的可能取值。
+la.task.orthogonal-matrices.03	answer	由Q^T Q=I知Q^{-1}=Q^T，故QQ^T=I，说明Q的行向量也标准正交。因为(Q^{-1})^T Q^{-1}=QQ^T=I，所以Q^{-1}正交。又(QS)^T(QS)
+la.task.orthogonal-matrices.08	answer	Hadamard矩阵满足各元素为±1且H^T H=nI_n。令Q=H/√n，则Q^T Q=I_n，因此Q正交。构造K=[H H;H −H]，其元素仍全部为±1。分块计算K^T K得
+la.task.probability-statistics.04	answer	令z=(x-μ)/σ，则归一化条件变为CσI=1，其中I=∫_R exp(-z²/2)dz。将I平方写成二重积分∬_R² exp(-(x²+y²)/2)dxdy。换成极坐标后得到I
+la.task.probability-statistics.08	answer	Stirling公式为n!~√(2πn)(n/e)^n。公平硬币投掷2n次恰好出现n次正面的概率为(2n)!/[(n!)²4ⁿ]。代入Stirling公式，得到该概率渐近等于[√(
+la.task.pseudoinverse-definition.02	answer	若行空间中的向量x满足Ax=0，则x同时属于行空间和零空间，而二者正交且交集为零，故x=0，得到单射。任取b∈C(A)，选取原像x使Ax=b，将x正交分解为行空间分量x_r与零空间
+la.task.pseudoinverse-definition.05	answer	若A满列秩，则A^T A可逆，令L=(A^T A)^{-1}A^T。它满足LA=I，并将N(A^T)送到零，因此符合空间定义，L=A+。若A满行秩，则AA^T可逆，令R=A^T(A
+la.task.pseudoinverse-properties.01	answer	C满列秩、R满行秩，因此C^+=(C^TC)^{-1}C^T，R^+=R^T(RR^T)^{-1}，且C^+C=RR^+=I_r。令X=R^+C^+，则AX=CC^+、XA=R^+
+la.task.pseudoinverse-properties.02	question	若B为可逆方阵、D为同阶奇异矩阵，是否必有(BD)^+=D^+B^{-1}？证明或举反例，并说明如果B改为正交矩阵，结论如何变化。
+la.task.pseudoinverse-properties.02	answer	一般不成立。取B=[[1,2],[0,1]]，D=diag(1,0)。则BD=D，所以(BD)^+=D；但D^+B^{-1}=[[1,−2],[0,0]]，不等于D。若B正交，则结
+la.task.pseudoinverse-properties.08	answer	设A=U_rΣ_rV_r^T。取H=V_rΣ_rV_r^T，W=U_rV_r^T，则H对称半正定，WH=A，且N(W)=N(A)。有W^TW=V_rV_r^T、WW^T=U_rU_
+la.task.qr.01	answer	对A的各列依次实施Gram–Schmidt正交化，得到标准正交向量q_1,…,q_n，且前j个原列向量与前j个正交向量张成相同空间。因此每个a_j可以写成Σ_{i≤j}r_ij q
+la.task.qr.05	answer	经典方法在处理原第j列时，使用原向量a_j计算全部投影系数r_ij=q_i^T a_j，再扣除此前所有投影。改进方法首先令v_j=a_j，每建立一个正交方向q_i，就立即更新所有尚
+la.task.qr-eigensolver.01	question	设A_k=Q_kR_k，其中Q_k为正交矩阵，定义A_{k+1}=R_kQ_k。证明A_{k+1}与A_k相似，并说明QR迭代为什么保持特征值不变。
+la.task.qr-eigensolver.01	answer	由A_k=Q_kR_k及Q_k^{-1}=Q_k^T，得到A_{k+1}=R_kQ_k=Q_k^TA_kQ_k，因此A_{k+1}与A_k正交相似，具有相同特征多项式和特征值。
+la.task.qr-eigensolver.01	grading1	正确利用Q_k^{-1}=Q_k^T
+la.task.qr-eigensolver.01	grading2	推导出A_{k+1}=Q_k^TA_kQ_k
+la.task.qr-eigensolver.02	answer	上Hessenberg矩阵满足h_{ij}=0（i>j+1），即主对角线下方仅允许第一条次对角线非零。其稀疏结构能够利用Givens旋转等方法进行高效QR分解，使每次迭代的计算量由
+la.task.qr-eigensolver.03	answer	实对称矩阵满足a_{ij}=a_{ji}，而上Hessenberg矩阵满足i>j+1时a_{ij}=0。结合对称性可知i<j-1时也有a_{ij}=0，因此仅主对角线及其相邻两条对
+la.task.qr-eigensolver.04	question	设A_k-μ_kI=Q_kR_k，定义A_{k+1}=R_kQ_k+μ_kI。证明位移QR迭代仍保持矩阵特征值不变。
+la.task.qr-eigensolver.04	answer	由R_k=Q_k^T(A_k-μ_kI)，得到A_{k+1}=Q_k^T(A_k-μ_kI)Q_k+μ_kI。利用Q_k^TIQ_k=I，化简为A_{k+1}=Q_k^TA_kQ_
+la.task.quadratic-forms.02	answer	代入得到f(Cy)=y^T C^T ACy，因此新矩阵B=C^T AC。由A对称可得B^T=C^T A^T C=B；由C及C^T可逆可得r(B)=r(A)。一般合同变换不保持特征值
+la.task.quadratic-forms.07	answer	必要性直接来自惯性定理。充分性：由于两个矩阵同阶，正负惯性指数相同也意味着零系数数量相同。由规范形存在性，可分别取可逆矩阵C、D使C^T AC=D^T BD=J，其中J为同一个规范
+la.task.quadratic-forms.08	answer	矩阵等价为B=PAQ，P、Q可逆，研究输入输出两侧可分别变换的矩阵结构，同型矩阵的完全分类由秩决定。相似为B=C^{-1}AC，研究同一线性作用在不同基下的表示，保持特征值与特征多
+la.task.semidefinite-programming.04	answer	由 Rayleigh 商，λ_max(S)=max_{v≠0}(v^TSv)/(v^Tv)。因此 λ_max(S)≤t 等价于对所有 v 有 v^T(tI-S)v≥0，按照半正定定
+la.task.semidefinite-programming.05	answer	引入 t，得到 min_{x,t} t，约束为 tI-S_0-Σx_iS_i⪰0。由最大特征值上界等价关系，t 必须不小于矩阵最大特征值，最小化 t 后得到原问题的最优值。
+la.task.singular-values.09	answer	将A写成Σ_i σ_i u_i v_i^T，则tr(Z^T A)=Σ_i σ_i u_i^T Zv_i。由于u_i、v_i为单位向量且||Z||₂≤1，每个内积均不超过1，所以该迹
+la.task.space-correspondence.01	answer	取N(A^T)的一组基y_1,…,y_{m−r}，则Ax=b有解当且仅当所有y_i^T b=0。因为C(A)=N(A^T)^⊥，与基中所有向量正交等价于与整个左零空间正交。左零空间
+la.task.stochastic-optimization.05	answer	迭代公式为θ_{k+1}=θ_k-α(θ_k-a)，即θ_{k+1}-a=(1-α)(θ_k-a)。当0<α<2时，迭代误差趋于零；当α过大时可能发生振荡或发散。
+la.task.svd.07	answer	由A=U_rΣ_rV_r^T构造A^+=V_rΣ_r^{-1}U_r^T。利用U_r^T U_r=V_r^T V_r=I_r，得到AA^+=U_rU_r^T，为到列空间的正交投影；
+la.task.svd.08	answer	由A=UΣV^T得A^T=VΣ^T U^T，所以奇异值不变，左右奇异向量交换。若Q正交，则Q^T Q=I，所有奇异值为1；反之，若实方阵全部奇异值为1，则Q=UV^T，为正交矩阵。
+la.task.system-stability.01	answer	前向差分为(u_{k+1}−u_k)/h，后向差分为(u_k−u_{k−1})/h，中心差分为(u_{k+1}−u_{k−1})/(2h)。前后向差分为一阶，中心差分为二阶。前向E
+la.task.system-stability.02	question	分别陈述连续系统u'=Au与离散系统u_{k+1}=Gu_k的渐近稳定性谱判据。为什么这些判据对于不可对角化矩阵也成立？谱位于稳定区域边界时是否仍能保证有界？
+la.task.system-stability.04	answer	中心差分产生u_{k+1}=2hλu_k+u_{k−1}。设u_k=ξ^k，得到ξ²−2hλξ−1=0，所以两个根的乘积为−1，模之积为1。二者不可能同时严格位于单位圆内。令λ<0
+la.task.system-stability.06	question	设K为实反对称矩阵。证明精确推进矩阵e^{hK}与梯形法推进矩阵都是正交矩阵。对于非零频率的二维旋转系统，前向和后向Euler法为什么不能保持这一性质？
+la.task.system-stability.06	answer	由K^T=−K得(e^{hK})^T=e^{−hK}，与e^{hK}相乘为I，因此矩阵指数正交。令B=hK/2，则梯形法推进矩阵G=(I−B)^{-1}(I+B)。反对称性保证I±
+la.task.system-stability.07	answer	对u'=λu使用梯形法，得到(1−hλ/2)u_{k+1}=(1+hλ/2)u_k。令z=hλ，放大因子为g(z)=(1+z/2)/(1−z/2)。因为|1−z/2|²−|1+z/
+la.task.system-stability.08	answer	D=(Δx)^{-2}tridiag(1,−2,1)。补上零边界分量后，有x^T Dx=−(Δx)^{-2}Σ(x_{j+1}−x_j)²，对非零x严格为负，因此D实对称负定。若D
