@@ -49179,14 +49179,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -52854,36 +52846,6 @@
         }
       ],
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -92454,17 +92416,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -126129,36 +126080,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked"
@@ -126188,36 +126109,6 @@
       ],
       "reason": "",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -126275,36 +126166,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked"
@@ -126347,36 +126208,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked"
@@ -126405,36 +126236,6 @@
       ],
       "reason": "",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -126531,14 +126332,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -126623,14 +126416,6 @@
             216
           ],
           "evidence": "exercise"
-        },
-        {
-          "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
         },
         {
           "source": "Strang",
@@ -126720,14 +126505,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -126814,14 +126591,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -126905,14 +126674,6 @@
             216
           ],
           "evidence": "exercise"
-        },
-        {
-          "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
         },
         {
           "source": "Strang",
@@ -133208,17 +132969,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -133248,17 +132998,6 @@
       ],
       "reason": "",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
@@ -133311,17 +133050,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -133362,17 +133090,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -133401,17 +133118,6 @@
       ],
       "reason": "",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
@@ -185525,36 +185231,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked",
@@ -185603,36 +185279,6 @@
       "accepted_variants": "数学等价、成立条件正确且覆盖所有必要评分点；允许等价证明路径。",
       "priority": "B",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -185709,36 +185355,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked",
@@ -185787,36 +185403,6 @@
       "accepted_variants": "数学上等价且满足各核心点的表达或论证。",
       "priority": "A",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -185899,36 +185485,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked",
@@ -185983,36 +185539,6 @@
       "accepted_variants": "数学上等价且满足各核心点的表达或论证。",
       "priority": "A",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -186095,36 +185621,6 @@
             223
           ],
           "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
         }
       ],
       "verification_state": "math_checked",
@@ -186181,36 +185677,6 @@
       "accepted_variants": "数学上等价且满足各核心点的表达或论证。",
       "priority": "A",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
-          "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
-          "pdf_pages": [
-            216,
-            217,
-            218,
-            219,
-            220,
-            221,
-            222,
-            223
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §4.5，印刷页 192–199（PDF 216–223）：单边逆总表、伪逆与最短最小二乘解。子审核对：此前写成 193–200 系台账带出的整体偏移 +1",
@@ -186342,14 +185808,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -186461,14 +185919,6 @@
             216
           ],
           "evidence": "exercise"
-        },
-        {
-          "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
         },
         {
           "source": "Strang",
@@ -186586,14 +186036,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -186705,14 +186147,6 @@
             216
           ],
           "evidence": "exercise"
-        },
-        {
-          "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
         },
         {
           "source": "Strang",
@@ -186830,14 +186264,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -186952,14 +186378,6 @@
         },
         {
           "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
-        },
-        {
-          "source": "Strang",
           "locator": "第六版中文版§4.4习题19，印刷页190，QR与Gram矩阵分解的关联练习；具体题面待核",
           "pdf_pages": [
             214
@@ -187071,14 +186489,6 @@
             216
           ],
           "evidence": "exercise"
-        },
-        {
-          "source": "Strang",
-          "locator": "第六版中文版§4.4.3，印刷页185，QR分解与Gram矩阵的关系",
-          "pdf_pages": [
-            209
-          ],
-          "evidence": "section"
         },
         {
           "source": "Strang",
@@ -199254,17 +198664,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -199317,17 +198716,6 @@
       "accepted_variants": "数学等价、成立条件正确且覆盖所有必要评分点；允许等价证明路径。",
       "priority": "B",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
@@ -199404,17 +198792,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -199467,17 +198844,6 @@
       "accepted_variants": "数学上等价且满足各核心点的表达或论证。",
       "priority": "A",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
@@ -199554,17 +198920,6 @@
           "evidence": "section"
         },
         {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
-        {
           "source": "同济",
           "locator": "待核：本单元卷积网络、池化、Softmax 与交叉熵内容未确认对应教材章节",
           "pdf_pages": [],
@@ -199623,17 +198978,6 @@
       "accepted_variants": "数学上等价且满足各核心点的表达或论证。",
       "priority": "A",
       "source_refs": [
-        {
-          "source": "Strang",
-          "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
-          "pdf_pages": [
-            400,
-            401,
-            402,
-            403
-          ],
-          "evidence": "section"
-        },
         {
           "source": "Strang",
           "locator": "Strang §10.1–§10.2，印刷页 376–379（PDF 400–403）；结构化输出与卷积网络的对应为本篇整理",
