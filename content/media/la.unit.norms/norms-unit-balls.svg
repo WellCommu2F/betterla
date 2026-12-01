@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="820" height="490" viewBox="0 0 820 490"
+     role="img" aria-labelledby="title desc">
+  <title id="title">不同范数的单位球</title>
+  <desc id="desc">
+    四个坐标系使用相同的长度尺度。
+    l1单位球为菱形，l2单位球为圆盘，
+    无穷范数单位球为正方形。
+    p等于二分之一的单位球为非凸区域，
+    第一象限的两个轴端点之间的中点不属于该区域。
+  </desc>
+
+  <defs>
+    <g id="axes">
+      <path d="M-96 0H96 M0-96V96"
+            fill="none" stroke="#94a3b8"/>
+      <g stroke="#94a3b8">
+        <path d="M-72-3v6 M72-3v6 M-3-72h6 M-3 72h6"/>
+      </g>
+      <g font-size="12" fill="#64748b">
+        <text x="72" y="15" text-anchor="middle">1</text>
+        <text x="-72" y="15" text-anchor="middle">−1</text>
+        <text x="8" y="-72">1</text>
+        <text x="8" y="76">−1</text>
+        <text x="100" y="4">x₁</text>
+        <text x="7" y="-97">x₂</text>
+      </g>
+    </g>
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        fill:#334155;
+      }
+      .title {font-size:21px;font-weight:600;text-anchor:middle}
+      .heading {font-size:17px;font-weight:600;text-anchor:middle}
+      .caption {font-size:14px;text-anchor:middle}
+      .ball {
+        fill:#dbeafe;fill-opacity:.72;
+        stroke:#2563eb;stroke-width:2
+      }
+    </style>
+  </defs>
+
+  <rect width="820" height="490" rx="10" fill="#fff"/>
+  <text x="410" y="30" class="title">不同长度定义对应不同单位球</text>
+
+  <!-- Common scale: 72 pixels per coordinate unit. -->
+
+  <g transform="translate(205,156)">
+    <text y="-106" class="heading">ℓ₁：菱形</text>
+    <polygon points="72,0 0,-72 -72,0 0,72" class="ball"/>
+    <use href="#axes"/>
+    <text y="116" class="caption">|x₁| + |x₂| ≤ 1</text>
+  </g>
+
+  <g transform="translate(615,156)">
+    <text y="-106" class="heading">ℓ₂：圆盘</text>
+    <circle r="72" class="ball"/>
+    <use href="#axes"/>
+    <text y="116" class="caption">x₁² + x₂² ≤ 1</text>
+  </g>
+
+  <g transform="translate(205,365)">
+    <text y="-85" class="heading">ℓ∞：正方形</text>
+    <rect x="-72" y="-72" width="144" height="144"
+          class="ball"/>
+    <use href="#axes"/>
+    <text y="116" class="caption">max(|x₁|, |x₂|) ≤ 1</text>
+  </g>
+
+  <g transform="translate(615,365)">
+    <text y="-85" class="heading">p = 1/2：非凸区域</text>
+
+    <!-- Exact quadratic parametrization of each quadrant.
+         x=t², y=(1-t)², 0≤t≤1. -->
+
+    <path d="M72 0
+             Q0 0 0 -72
+             Q0 0 -72 0
+             Q0 0 0 72
+             Q0 0 72 0Z"
+          fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+
+    <use href="#axes"/>
+
+    <line x1="72" y1="0" x2="0" y2="-72"
+          stroke="#64748b" stroke-dasharray="5 4"/>
+
+    <circle cx="72" cy="0" r="3.5" fill="#ea580c"/>
+    <circle cx="0" cy="-72" r="3.5" fill="#ea580c"/>
+    <circle cx="36" cy="-36" r="4.5" fill="#dc2626"/>
+
+    <path d="M40-40L91-61"
+          fill="none" stroke="#dc2626"/>
+    <text x="94" y="-64" font-size="13" fill="#b91c1c">
+      中点在球外
+    </text>
+
+    <text y="116" class="caption">
+      √|x₁| + √|x₂| ≤ 1
+    </text>
+  </g>
+</svg>
