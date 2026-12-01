@@ -614,5 +614,145 @@
       "stale": 0,
       "none": 649
     }
+  },
+  {
+    "build_id": "r19-20261201112322",
+    "built_at": "2026-12-01T11:23:22.012Z",
+    "release": 19,
+    "content_sha256": "5875a51339c18cdeac8ed9896648f3b251fcff5431c93852d8c6aa723fb7e88f",
+    "dist_sha256": "42c4af0d8ccec99fe4ebfccf1e6d051237ec2131eed84f7064b785ca715ca240",
+    "files": 106,
+    "bytes": 16671254,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r20-20261201115622",
+    "built_at": "2026-12-01T11:56:22.199Z",
+    "release": 20,
+    "content_sha256": "21103226a0912e6594de8a51bdeb79f96043a27a24d4b381f719a33d03045d2d",
+    "dist_sha256": "3043cfaa042f1e71177d4bd6b6810e50899af9fda68aeb8ca0adf9419a06074b",
+    "files": 106,
+    "bytes": 16671380,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r21-20261201124609",
+    "built_at": "2026-12-01T12:46:09.825Z",
+    "release": 21,
+    "content_sha256": "3f9584aada59bc7a99c0b46c2ace892f23f14878064d95e0e403de6c3c56cfbe",
+    "dist_sha256": "840cb9b21de4b661ad0e7d9670d8b59429d2b922b820f2730108c76b24619aad",
+    "files": 106,
+    "bytes": 16674164,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r22-20261201130616",
+    "built_at": "2026-12-01T13:06:16.994Z",
+    "release": 22,
+    "content_sha256": "6c6fdab0ede8fbba80484ed499b757cf5fae0adb66586a1031ec3bb246be5734",
+    "dist_sha256": "7246f9adfcbe698a3eadb74d80b9a56c8754f67f378c13ea7b4bc491070c6dad",
+    "files": 106,
+    "bytes": 16679853,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r23-20261201131918",
+    "built_at": "2026-12-01T13:19:18.466Z",
+    "release": 23,
+    "content_sha256": "9b637b36e901ece4d523be8cf177b67b1e8f964930712151a68974cb07fbb28c",
+    "dist_sha256": "913c8fe793a2c6a825b3203c555b479418975c199e2246299fac7b6018ab5d76",
+    "files": 106,
+    "bytes": 16678353,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r24-20261201132836",
+    "built_at": "2026-12-01T13:28:36.279Z",
+    "release": 24,
+    "content_sha256": "12d1a6be01ccfc6567dddcee043a7ad3b5965f6bf8ef20bca1ce5c2d84f99c56",
+    "dist_sha256": "8013a3b7e2ddd0dce219d811a9d98f71da41b476c3db0ddc52f852dc0174439f",
+    "files": 106,
+    "bytes": 16672794,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r25-20261201140348",
+    "built_at": "2026-12-01T14:03:48.271Z",
+    "release": 25,
+    "content_sha256": "2784a128990bd32cf6d6c82ba7f96a0da65e00d3c18846aad62f403ba9b457e6",
+    "dist_sha256": "10ffd8096127978a62914a5fcb2650cc64b40950401cfe6776d9c5c7571e96f7",
+    "files": 106,
+    "bytes": 16670787,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r26-20261201141725",
+    "built_at": "2026-12-01T14:17:25.501Z",
+    "release": 26,
+    "content_sha256": "1fc99808013d2c037281adcea93b5151d20f389b3e7f7366008a707b2c8549e0",
+    "dist_sha256": "f87419e7b60365c54983210b0c2dcf8c0ffdd0abea6a7c104f643d50a6efcac8",
+    "files": 106,
+    "bytes": 16673591,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r27-20261201143248",
+    "built_at": "2026-12-01T14:32:48.833Z",
+    "release": 27,
+    "content_sha256": "83cf8241cd3839e1a6b011e9b7e4daa08af98ee2655ab02883c67f7b832fee5a",
+    "dist_sha256": "4a5952819bdcf418501d49d7dc3d80ffafcc39edd92bd0c4909e462b60c77ce5",
+    "files": 106,
+    "bytes": 16667198,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
+  },
+  {
+    "build_id": "r28-20261201144942",
+    "built_at": "2026-12-01T14:49:42.063Z",
+    "release": 28,
+    "content_sha256": "82b242521e58c4d6d29bd5c0818eae6ba3574c8824d099a8cb8d1b4cf7d2494e",
+    "dist_sha256": "cbba63fba3ebf77101d5aaf57a476de2f02b8d017a3ff854248bcd04cf35c0f5",
+    "files": 106,
+    "bytes": 16668485,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 649
+    }
   }
 ]
