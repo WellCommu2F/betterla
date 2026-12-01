@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 740 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">线性同构不一定保持内积</title>
+  <desc id="desc">
+    映射T(x,y)=(2x,y)将两个正交向量(1,1)和(1,-1)
+    变换为(2,1)和(2,-1)。
+    映射保持线性组合，但改变长度与夹角。
+  </desc>
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text {
+        font-family: system-ui, "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        font-size: 13px;
+      }
+      .heading { font-size: 16px; font-weight: 650; }
+      .note { font-size: 12px; fill: #64748b; }
+      .axis { stroke: #94a3b8; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="740" height="300" rx="10" fill="#ffffff"/>
+  <text x="370" y="24" text-anchor="middle" class="heading">
+    保持线性结构 ≠ 保持内积结构
+  </text>
+
+  <!-- Left: origin (100,150), scale 55 -->
+  <rect x="15" y="42" width="285" height="220"
+        rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="157" y="62" text-anchor="middle">原空间</text>
+  <path d="M30 150 H285 M100 75 V225"
+        class="axis" fill="none"/>
+
+  <path d="M100 150 L155 95"
+        stroke="#2563eb" stroke-width="3"
+        fill="none" marker-end="url(#blue)"/>
+  <path d="M100 150 L155 205"
+        stroke="#059669" stroke-width="3"
+        fill="none" marker-end="url(#green)"/>
+
+  <!-- Right-angle marker -->
+  <path d="M111 139 L122 150 L111 161"
+        fill="none" stroke="#64748b" stroke-width="1.5"/>
+
+  <circle cx="100" cy="150" r="3" fill="#334155"/>
+  <text x="84" y="166">0</text>
+  <text x="167" y="91" style="fill:#2563eb">u=(1,1)</text>
+  <text x="167" y="216" style="fill:#047857">v=(1,−1)</text>
+  <text x="157" y="247" text-anchor="middle">
+    u·v=0，夹角为90°
+  </text>
+
+  <!-- Mapping -->
+  <path d="M310 150 H430"
+        stroke="#64748b" stroke-width="1.8"
+        fill="none" marker-end="url(#arrow)"/>
+  <text x="370" y="132" text-anchor="middle">
+    T(x,y)=(2x,y)
+  </text>
+  <text x="370" y="173" text-anchor="middle" class="note">
+    线性双射
+  </text>
+
+  <!-- Right: origin (495,150), same scale 55 -->
+  <rect x="440" y="42" width="285" height="220"
+        rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="582" y="62" text-anchor="middle">变换后的空间</text>
+  <path d="M455 150 H710 M495 75 V225"
+        class="axis" fill="none"/>
+
+  <path d="M495 150 L605 95"
+        stroke="#2563eb" stroke-width="3"
+        fill="none" marker-end="url(#blue)"/>
+  <path d="M495 150 L605 205"
+        stroke="#059669" stroke-width="3"
+        fill="none" marker-end="url(#green)"/>
+
+  <path d="M521.83 136.58 A30 30 0 0 1 521.83 163.42"
+        fill="none" stroke="#64748b" stroke-width="1.5"/>
+
+  <circle cx="495" cy="150" r="3" fill="#334155"/>
+  <text x="479" y="166">0</text>
+  <text x="612" y="91" style="fill:#2563eb">T(u)=(2,1)</text>
+  <text x="612" y="216" style="fill:#047857">T(v)=(2,−1)</text>
+  <text x="582" y="247" text-anchor="middle">
+    T(u)·T(v)=3，不再正交
+  </text>
+
+  <text x="370" y="285" text-anchor="middle" class="note">
+    两图采用相同坐标比例。映射沿水平方向伸长，保持线性组合，但改变长度和夹角。
+  </text>
+</svg>

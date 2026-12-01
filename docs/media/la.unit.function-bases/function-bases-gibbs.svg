@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="410"
+     viewBox="0 0 900 410"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">傅里叶部分和与Gibbs现象</title>
+  <desc id="desc">
+    方波在原点从负一跳跃至正一。
+    三幅图分别显示最高频率为5、21、81的傅里叶部分和。
+    随着截断阶数增加，跳跃附近的振荡区域逐渐缩窄，
+    但过冲高度不趋于零。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Noto Sans SC","Microsoft YaHei",sans-serif;
+        fill: #334155;
+        font-size: 14px;
+      }
+      .title {
+        font-size: 21px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .heading {
+        font-size: 16px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .axis {
+        stroke: #94a3b8;
+        stroke-width: 1;
+      }
+      .grid {
+        stroke: #e2e8f0;
+        stroke-width: 1;
+      }
+      .target {
+        stroke: #64748b;
+        stroke-width: 1.6;
+        stroke-dasharray: 5 4;
+        fill: none;
+      }
+      .series {
+        stroke: #2563eb;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      .limit {
+        stroke: #d97706;
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+      }
+      .small {
+        font-size: 12px;
+        fill: #64748b;
+      }
+      .caption {
+        font-size: 13px;
+        text-anchor: middle;
+      }
+    </style>
+
+    <clipPath id="plotClip">
+      <rect x="0" y="0" width="240" height="220"/>
+    </clipPath>
+
+    <g id="plot-frame">
+      <rect x="0" y="0" width="240" height="220"
+            fill="#ffffff" stroke="#e2e8f0"/>
+
+      <path d="M0 30 H240 M0 110 H240 M0 190 H240"
+            class="grid" fill="none"/>
+
+      <line x1="120" y1="0" x2="120" y2="220"
+            class="axis"/>
+
+      <line x1="0" y1="15.68" x2="240" y2="15.68"
+            class="limit"/>
+
+      <path d="M0 190 H120 M120 30 H240"
+            class="target"/>
+
+      <text x="-7" y="34" text-anchor="end"
+            class="small">1</text>
+
+      <text x="-7" y="114" text-anchor="end"
+            class="small">0</text>
+
+      <text x="-7" y="194" text-anchor="end"
+            class="small">−1</text>
+
+      <text x="0" y="240" text-anchor="middle"
+            class="small">−π/2</text>
+
+      <text x="120" y="240" text-anchor="middle"
+            class="small">0</text>
+
+      <text x="240" y="240" text-anchor="middle"
+            class="small">π/2</text>
+    </g>
+  </defs>
+
+  <rect width="900" height="410" rx="10" fill="#ffffff"/>
+
+  <text x="450" y="29" class="title">
+    Gibbs 现象：过冲区域缩窄，但高度不消失
+  </text>
+
+  <g transform="translate(40 90)">
+    <text x="120" y="-20" class="heading">N = 5</text>
+    <use href="#plot-frame"/>
+    <g clip-path="url(#plotClip)">
+      <path id="series5" class="series"/>
+    </g>
+  </g>
+
+  <g transform="translate(330 90)">
+    <text x="120" y="-20" class="heading">N = 21</text>
+    <use href="#plot-frame"/>
+    <g clip-path="url(#plotClip)">
+      <path id="series21" class="series"/>
+    </g>
+  </g>
+
+  <g transform="translate(620 90)">
+    <text x="120" y="-20" class="heading">N = 81</text>
+    <use href="#plot-frame"/>
+    <g clip-path="url(#plotClip)">
+      <path id="series81" class="series"/>
+    </g>
+  </g>
+
+  <line x1="150" y1="356" x2="185" y2="356"
+        class="target"/>
+  <text x="195" y="361">目标方波</text>
+
+  <line x1="360" y1="356" x2="395" y2="356"
+        class="series"/>
+  <text x="405" y="361">傅里叶部分和</text>
+
+  <line x1="610" y1="356" x2="645" y2="356"
+        class="limit"/>
+  <text x="655" y="361">极限过冲高度</text>
+
+  <text x="450" y="392" class="caption">
+    过冲约为跳跃幅度的8.949%；平方积分误差仍可趋于零。
+  </text>
+
+  
+</svg>

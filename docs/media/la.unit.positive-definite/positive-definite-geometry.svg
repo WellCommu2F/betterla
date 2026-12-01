@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="960" height="420" viewBox="0 0 960 420"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">正定、半正定与不定二次型</title>
+  <desc id="desc">
+    左图为正定二次型x平方加2倍y平方，正等值线为椭圆。
+    中图为半正定二次型x平方，等值线为平行直线，
+    y轴上的非零向量也能使二次型取零。
+    右图为不定二次型x平方减y平方，
+    正负等值线分别为横向和纵向双曲线。
+  </desc>
+
+  <defs>
+    <marker id="axis" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#94a3b8"/>
+    </marker>
+
+    <clipPath id="plot">
+      <rect x="-120" y="-120" width="240" height="240"/>
+    </clipPath>
+
+    <g id="axes">
+      <line x1="-125" y1="0" x2="125" y2="0"
+            stroke="#94a3b8" marker-end="url(#axis)"/>
+      <line x1="0" y1="125" x2="0" y2="-125"
+            stroke="#94a3b8" marker-end="url(#axis)"/>
+      <text x="132" y="5" class="small">x</text>
+      <text x="8" y="-124" class="small">y</text>
+    </g>
+
+    <style>
+      text {
+        font-family: "Noto Sans SC","Microsoft YaHei",sans-serif;
+        fill: #334155;
+        font-size: 14px;
+      }
+      .title {
+        font-size: 22px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+      .heading {
+        font-size: 18px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .formula {
+        font-family: "Cambria Math",serif;
+        font-size: 20px;
+        text-anchor: middle;
+      }
+      .small {
+        font-size: 12px;
+        fill: #64748b;
+      }
+      .positive {
+        stroke: #2563eb;
+        stroke-width: 2.2;
+        fill: none;
+      }
+      .negative {
+        stroke: #ea580c;
+        stroke-width: 2.2;
+        fill: none;
+      }
+      .zero {
+        stroke: #64748b;
+        stroke-width: 1.6;
+        stroke-dasharray: 5 4;
+        fill: none;
+      }
+      .blue { fill: #1d4ed8; }
+      .orange { fill: #c2410c; }
+      .caption {
+        text-anchor: middle;
+        font-size: 14px;
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="420" rx="10" fill="#ffffff"/>
+
+  <text x="480" y="29" class="title">
+    二次型的符号取决于方向
+  </text>
+
+  <!-- Panel 1: positive definite -->
+  <g transform="translate(160 220)">
+
+    <text x="0" y="-158" class="heading">
+      正定
+    </text>
+    <text x="0" y="-132" class="formula">
+      q = x² + 2y²
+    </text>
+
+    <use href="#axes"/>
+
+    <!--
+      Scale: 40 pixels per coordinate unit.
+      Levels q=1,4,8.
+      Ellipse semiaxes: 40 sqrt(q), 40 sqrt(q/2).
+    -->
+    <ellipse cx="0" cy="0" rx="40" ry="28.284"
+             class="positive"/>
+    <ellipse cx="0" cy="0" rx="80" ry="56.569"
+             class="positive"/>
+    <ellipse cx="0" cy="0" rx="113.137" ry="80"
+             class="positive"/>
+
+    <circle cx="0" cy="0" r="3.5" fill="#334155"/>
+
+    <text x="31" y="-18" class="small blue">1</text>
+    <text x="65" y="-39" class="small blue">4</text>
+    <text x="92" y="-59" class="small blue">8</text>
+
+    <text x="0" y="155" class="caption">
+      只有原点取零
+    </text>
+    <text x="0" y="176" class="caption blue">
+      所有非零方向均为正
+    </text>
+  </g>
+
+  <line x1="320" y1="55" x2="320" y2="399"
+        stroke="#e2e8f0"/>
+
+  <!-- Panel 2: positive semidefinite -->
+  <g transform="translate(480 220)">
+
+    <text x="0" y="-158" class="heading">
+      半正定但不正定
+    </text>
+    <text x="0" y="-132" class="formula">
+      q = x²
+    </text>
+
+    <use href="#axes"/>
+
+    <!-- q=1 -->
+    <line x1="-40" y1="-115" x2="-40" y2="115"
+          class="positive"/>
+    <line x1="40" y1="-115" x2="40" y2="115"
+          class="positive"/>
+
+    <!-- q=4 -->
+    <line x1="-80" y1="-115" x2="-80" y2="115"
+          class="positive"/>
+    <line x1="80" y1="-115" x2="80" y2="115"
+          class="positive"/>
+
+    <!-- q=0 -->
+    <line x1="0" y1="-115" x2="0" y2="115"
+          class="zero" stroke-width="3"/>
+
+    <text x="6" y="-92" class="small">q=0</text>
+    <text x="45" y="-92" class="small blue">1</text>
+    <text x="85" y="-92" class="small blue">4</text>
+
+    <circle cx="0" cy="-60" r="4" fill="#64748b"/>
+    <circle cx="0" cy="60" r="4" fill="#64748b"/>
+
+    <text x="0" y="155" class="caption">
+      整条 y 轴均取零
+    </text>
+    <text x="0" y="176" class="caption">
+      没有负值，但存在零值方向
+    </text>
+  </g>
+
+  <line x1="640" y1="55" x2="640" y2="399"
+        stroke="#e2e8f0"/>
+
+  <!-- Panel 3: indefinite -->
+  <g transform="translate(800 220)">
+
+    <text x="0" y="-158" class="heading">
+      不定
+    </text>
+    <text x="0" y="-132" class="formula">
+      q = x² − y²
+    </text>
+
+    <use href="#axes"/>
+
+    <g clip-path="url(#plot)">
+
+      <!-- Zero level: y=±x -->
+      <path d="M-120 -120 L120 120"
+            class="zero"/>
+      <path d="M-120 120 L120 -120"
+            class="zero"/>
+
+      <!--
+        Scale: 40 pixels per coordinate unit.
+        Positive level q=1:
+        X²-Y²=1600.
+        Sampled at Y=0,±20,±40,±60,
+        ±80,±100,±120.
+      -->
+      <path d="M126.491 -120
+               L107.703 -100
+               L89.443 -80
+               L72.111 -60
+               L56.569 -40
+               L44.721 -20
+               L40 0
+               L44.721 20
+               L56.569 40
+               L72.111 60
+               L89.443 80
+               L107.703 100
+               L126.491 120"
+            class="positive"
+            stroke-linejoin="round"/>
+
+      <path d="M-126.491 -120
+               L-107.703 -100
+               L-89.443 -80
+               L-72.111 -60
+               L-56.569 -40
+               L-44.721 -20
+               L-40 0
+               L-44.721 20
+               L-56.569 40
+               L-72.111 60
+               L-89.443 80
+               L-107.703 100
+               L-126.491 120"
+            class="positive"
+            stroke-linejoin="round"/>
+
+      <!-- Negative level q=-1: rotate by 90 degrees -->
+      <g transform="rotate(90)">
+        <path d="M126.491 -120
+                 L107.703 -100
+                 L89.443 -80
+                 L72.111 -60
+                 L56.569 -40
+                 L44.721 -20
+                 L40 0
+                 L44.721 20
+                 L56.569 40
+                 L72.111 60
+                 L89.443 80
+                 L107.703 100
+                 L126.491 120"
+              class="negative"
+              stroke-linejoin="round"/>
+
+        <path d="M-126.491 -120
+                 L-107.703 -100
+                 L-89.443 -80
+                 L-72.111 -60
+                 L-56.569 -40
+                 L-44.721 -20
+                 L-40 0
+                 L-44.721 20
+                 L-56.569 40
+                 L-72.111 60
+                 L-89.443 80
+                 L-107.703 100
+                 L-126.491 120"
+              class="negative"
+              stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <text x="58" y="-12" class="small blue">q=1</text>
+    <text x="12" y="-52" class="small orange">q=−1</text>
+    <text x="82" y="-91" class="small">q=0</text>
+
+    <text x="0" y="155" class="caption">
+      两条相交直线取零
+    </text>
+    <text x="0" y="176" class="caption">
+      不同方向分别取正值与负值
+    </text>
+  </g>
+</svg>

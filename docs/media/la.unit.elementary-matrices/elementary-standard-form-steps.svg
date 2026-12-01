@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="360" viewBox="0 0 1180 360" role="img" aria-labelledby="title desc">
+  <title id="title">标准形的四步构造</title>
+  <desc id="desc">同一个三行四列矩阵在四个状态下的样子：行阶梯形、行最简形、非主元列清零、主元列左移得到标准形。</desc>
+  <style>
+    .title { font: 700 20px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+    .subtitle { font: 600 16px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #334155; }
+    .label { font: 500 14px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+    .small { font: 13px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #64748b; }
+    .matrixText { font: 600 22px "Times New Roman", serif; fill: #111827; }
+    .matrixNum { font: 600 22px "Times New Roman", serif; fill: #111827; text-anchor: middle; dominant-baseline: middle; }
+    .note { font: 14px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #0f766e; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+    .pivot { fill: #dbeafe; stroke: #60a5fa; stroke-width: 1; }
+    .free { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1; }
+    .zero { fill: #ecfeff; stroke: #22c55e; stroke-width: 1; }
+    .arrow { stroke: #64748b; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+    .brace { stroke: #94a3b8; stroke-width: 2; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <text x="590" y="32" text-anchor="middle" class="title">标准形的四步构造</text>
+  <text x="590" y="56" text-anchor="middle" class="small">同一个 3×4 矩阵在“阶梯形 → RREF → 非主元列清零 → 主元列左移”四个状态下的样子</text>
+
+  <!-- Panel 1 -->
+  <rect x="25" y="78" width="250" height="240" class="box"/>
+  <text x="150" y="104" text-anchor="middle" class="subtitle">① 行阶梯形</text>
+  <text x="150" y="126" text-anchor="middle" class="small">主元列：第 1、3 列</text>
+
+  <!-- Matrix 1 -->
+  <text x="48" y="205" class="matrixText">(</text>
+  <text x="235" y="205" class="matrixText">)</text>
+
+  <!-- highlights -->
+  <rect x="78" y="143" width="32" height="28" class="pivot"/>
+  <rect x="142" y="143" width="32" height="28" class="free"/>
+  <rect x="174" y="143" width="32" height="28" class="pivot"/>
+  <rect x="206" y="143" width="32" height="28" class="free"/>
+
+  <rect x="78" y="177" width="32" height="28" fill="none"/>
+  <rect x="142" y="177" width="32" height="28" fill="none"/>
+  <rect x="174" y="177" width="32" height="28" class="pivot"/>
+  <rect x="206" y="177" width="32" height="28" class="free"/>
+
+  <rect x="78" y="211" width="32" height="28" class="zero"/>
+  <rect x="142" y="211" width="32" height="28" class="zero"/>
+  <rect x="174" y="211" width="32" height="28" class="zero"/>
+  <rect x="206" y="211" width="32" height="28" class="zero"/>
+
+  <text x="94"  y="157" class="matrixNum">1</text>
+  <text x="158" y="157" class="matrixNum">2</text>
+  <text x="190" y="157" class="matrixNum">3</text>
+  <text x="222" y="157" class="matrixNum">4</text>
+
+  <text x="94"  y="191" class="matrixNum">0</text>
+  <text x="158" y="191" class="matrixNum">0</text>
+  <text x="190" y="191" class="matrixNum">1</text>
+  <text x="222" y="191" class="matrixNum">5</text>
+
+  <text x="94"  y="225" class="matrixNum">0</text>
+  <text x="158" y="225" class="matrixNum">0</text>
+  <text x="190" y="225" class="matrixNum">0</text>
+  <text x="222" y="225" class="matrixNum">0</text>
+
+  <text x="150" y="274" text-anchor="middle" class="note">第 3 列上方还没有清零</text>
+
+  <!-- Arrow 1 -->
+  <line x1="276" y1="190" x2="317" y2="190" class="arrow"/>
+  <text x="296.5" y="174" text-anchor="middle" class="label">行变换</text>
+  <text x="296.5" y="212" text-anchor="middle" class="small">R₁ ← R₁ − 3R₂</text>
+
+  <!-- Panel 2 -->
+  <rect x="325" y="78" width="250" height="240" class="box"/>
+  <text x="450" y="104" text-anchor="middle" class="subtitle">② 行最简形（RREF）</text>
+  <text x="450" y="126" text-anchor="middle" class="small">主元列已成单位坐标列</text>
+
+  <text x="348" y="205" class="matrixText">(</text>
+  <text x="535" y="205" class="matrixText">)</text>
+
+  <rect x="378" y="143" width="32" height="28" class="pivot"/>
+  <rect x="410" y="143" width="32" height="28" class="free"/>
+  <rect x="442" y="143" width="32" height="28" class="zero"/>
+  <rect x="474" y="143" width="32" height="28" class="free"/>
+
+  <rect x="378" y="177" width="32" height="28" fill="none"/>
+  <rect x="410" y="177" width="32" height="28" fill="none"/>
+  <rect x="442" y="177" width="32" height="28" class="pivot"/>
+  <rect x="474" y="177" width="32" height="28" class="free"/>
+
+  <rect x="378" y="211" width="32" height="28" class="zero"/>
+  <rect x="410" y="211" width="32" height="28" class="zero"/>
+  <rect x="442" y="211" width="32" height="28" class="zero"/>
+  <rect x="474" y="211" width="32" height="28" class="zero"/>
+
+  <text x="394" y="157" class="matrixNum">1</text>
+  <text x="426" y="157" class="matrixNum">2</text>
+  <text x="458" y="157" class="matrixNum">0</text>
+  <text x="490" y="157" class="matrixNum">−11</text>
+
+  <text x="394" y="191" class="matrixNum">0</text>
+  <text x="426" y="191" class="matrixNum">0</text>
+  <text x="458" y="191" class="matrixNum">1</text>
+  <text x="490" y="191" class="matrixNum">5</text>
+
+  <text x="394" y="225" class="matrixNum">0</text>
+  <text x="426" y="225" class="matrixNum">0</text>
+  <text x="458" y="225" class="matrixNum">0</text>
+  <text x="490" y="225" class="matrixNum">0</text>
+
+  <text x="450" y="274" text-anchor="middle" class="note">非主元列仍保留表示系数</text>
+
+  <!-- Arrow 2 -->
+  <line x1="576" y1="190" x2="617" y2="190" class="arrow"/>
+  <text x="596.5" y="174" text-anchor="middle" class="label">列变换</text>
+  <text x="596.5" y="208" text-anchor="middle" class="small">C₂ ← C₂ − 2C₁</text>
+  <text x="596.5" y="226" text-anchor="middle" class="small">C₄ ← C₄ + 11C₁ − 5C₃</text>
+
+  <!-- Panel 3 -->
+  <rect x="625" y="78" width="250" height="240" class="box"/>
+  <text x="750" y="104" text-anchor="middle" class="subtitle">③ 非主元列清零</text>
+  <text x="750" y="126" text-anchor="middle" class="small">只剩主元列与零列</text>
+
+  <text x="648" y="205" class="matrixText">(</text>
+  <text x="835" y="205" class="matrixText">)</text>
+
+  <rect x="678" y="143" width="32" height="28" class="pivot"/>
+  <rect x="710" y="143" width="32" height="28" class="zero"/>
+  <rect x="742" y="143" width="32" height="28" class="zero"/>
+  <rect x="774" y="143" width="32" height="28" class="zero"/>
+
+  <rect x="678" y="177" width="32" height="28" fill="none"/>
+  <rect x="710" y="177" width="32" height="28" fill="none"/>
+  <rect x="742" y="177" width="32" height="28" class="pivot"/>
+  <rect x="774" y="177" width="32" height="28" class="zero"/>
+
+  <rect x="678" y="211" width="32" height="28" class="zero"/>
+  <rect x="710" y="211" width="32" height="28" class="zero"/>
+  <rect x="742" y="211" width="32" height="28" class="zero"/>
+  <rect x="774" y="211" width="32" height="28" class="zero"/>
+
+  <text x="694" y="157" class="matrixNum">1</text>
+  <text x="726" y="157" class="matrixNum">0</text>
+  <text x="758" y="157" class="matrixNum">0</text>
+  <text x="790" y="157" class="matrixNum">0</text>
+
+  <text x="694" y="191" class="matrixNum">0</text>
+  <text x="726" y="191" class="matrixNum">0</text>
+  <text x="758" y="191" class="matrixNum">1</text>
+  <text x="790" y="191" class="matrixNum">0</text>
+
+  <text x="694" y="225" class="matrixNum">0</text>
+  <text x="726" y="225" class="matrixNum">0</text>
+  <text x="758" y="225" class="matrixNum">0</text>
+  <text x="790" y="225" class="matrixNum">0</text>
+
+  <text x="750" y="274" text-anchor="middle" class="note">主元列还没排到最左侧</text>
+
+  <!-- Arrow 3 -->
+  <line x1="876" y1="190" x2="917" y2="190" class="arrow"/>
+  <text x="896.5" y="174" text-anchor="middle" class="label">列交换</text>
+  <text x="896.5" y="212" text-anchor="middle" class="small">交换第 2、3 列</text>
+
+  <!-- Panel 4 -->
+  <rect x="925" y="78" width="230" height="240" class="box"/>
+  <text x="1040" y="104" text-anchor="middle" class="subtitle">④ 标准形</text>
+  <text x="1040" y="126" text-anchor="middle" class="small">F₂：左上角为 I₂，其余全为 0</text>
+
+  <text x="948" y="205" class="matrixText">(</text>
+  <text x="1119" y="205" class="matrixText">)</text>
+
+  <rect x="978" y="143" width="32" height="28" class="pivot"/>
+  <rect x="1010" y="143" width="32" height="28" class="pivot"/>
+  <rect x="1042" y="143" width="32" height="28" class="zero"/>
+  <rect x="1074" y="143" width="32" height="28" class="zero"/>
+
+  <rect x="978" y="177" width="32" height="28" fill="none"/>
+  <rect x="1010" y="177" width="32" height="28" fill="none"/>
+  <rect x="1042" y="177" width="32" height="28" class="zero"/>
+  <rect x="1074" y="177" width="32" height="28" class="zero"/>
+
+  <rect x="978" y="211" width="32" height="28" class="zero"/>
+  <rect x="1010" y="211" width="32" height="28" class="zero"/>
+  <rect x="1042" y="211" width="32" height="28" class="zero"/>
+  <rect x="1074" y="211" width="32" height="28" class="zero"/>
+
+  <text x="994" y="157" class="matrixNum">1</text>
+  <text x="1026" y="157" class="matrixNum">0</text>
+  <text x="1058" y="157" class="matrixNum">0</text>
+  <text x="1090" y="157" class="matrixNum">0</text>
+
+  <text x="994" y="191" class="matrixNum">0</text>
+  <text x="1026" y="191" class="matrixNum">1</text>
+  <text x="1058" y="191" class="matrixNum">0</text>
+  <text x="1090" y="191" class="matrixNum">0</text>
+
+  <text x="994" y="225" class="matrixNum">0</text>
+  <text x="1026" y="225" class="matrixNum">0</text>
+  <text x="1058" y="225" class="matrixNum">0</text>
+  <text x="1090" y="225" class="matrixNum">0</text>
+
+  <text x="1040" y="274" text-anchor="middle" class="note">只保留主元个数 r = 2</text>
+
+  <!-- bottom summary -->
+  <path d="M70 330 H1110" class="brace"/>
+  <text x="590" y="350" text-anchor="middle" class="label">
+    RREF 中多出来的信息，就是非主元列对主元列的表示系数；标准形把这些信息全部抹去，只保留主元个数
+  </text>
+</svg>

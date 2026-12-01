@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="350" viewBox="0 0 800 350"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">基变换与坐标变换的方向</title>
+  <desc id="desc">
+    按照同济约定，B=AP。
+    过渡矩阵P将新基B下的坐标转换为旧基A下的坐标，
+    P的逆将旧基A下的坐标转换为新基B下的坐标。
+    两组坐标分别乘对应的基矩阵后得到同一个向量v。
+  </desc>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#d97706"/>
+    </marker>
+
+    <marker id="arrowGray" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        font-size:15px;
+        text-anchor:middle;
+        fill:#334155;
+      }
+      .title {
+        font-size:20px;
+        font-weight:600;
+      }
+      .math {
+        font-family:"Cambria Math","Times New Roman",serif;
+        font-size:23px;
+      }
+      .small {
+        font-size:13px;
+      }
+      .blue {
+        fill:#1d4ed8;
+      }
+      .orange {
+        fill:#b45309;
+      }
+      .line {
+        fill:none;
+        stroke-width:2;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="350" rx="10" fill="#ffffff"/>
+
+  <text x="400" y="30" class="title">
+    过渡矩阵的名称与坐标转换方向
+  </text>
+
+  <rect x="45" y="55" width="710" height="50"
+        rx="7" fill="#f1f5f9"/>
+
+  <text x="175" y="85">旧基 A</text>
+  <text x="625" y="85">新基 B</text>
+
+  <path d="M245 80 H555" class="line"
+        stroke="#2563eb" marker-end="url(#arrowBlue)"/>
+
+  <rect x="337" y="63" width="126" height="34"
+        rx="4" fill="#f1f5f9"/>
+
+  <text x="400" y="86" class="math blue">B = AP</text>
+
+  <!-- Coordinate spaces -->
+
+  <rect x="45" y="135" width="240" height="75"
+        rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+
+  <text x="165" y="160" class="blue">旧基下的坐标</text>
+  <text x="165" y="190" class="math blue">y = [v]ₐ</text>
+
+  <rect x="515" y="135" width="240" height="75"
+        rx="7" fill="#fff7ed" stroke="#fdba74"/>
+
+  <text x="635" y="160" class="orange">新基下的坐标</text>
+  <text x="635" y="190" class="math orange">z = [v]ᵦ</text>
+
+  <!-- P maps new coordinates to old coordinates. -->
+
+  <path d="M505 155 H295" class="line"
+        stroke="#2563eb" marker-end="url(#arrowBlue)"/>
+  <text x="400" y="143" class="blue">P：新坐标 → 旧坐标</text>
+
+  <!-- Inverse P maps old coordinates to new coordinates. -->
+
+  <path d="M295 190 H505" class="line"
+        stroke="#d97706" marker-end="url(#arrowOrange)"/>
+  <text x="400" y="212" class="orange">P⁻¹：旧坐标 → 新坐标</text>
+
+  <!-- Both coordinate descriptions reconstruct the same vector. -->
+
+  <path d="M165 220 L340 274"
+        class="line" stroke="#64748b"
+        marker-end="url(#arrowGray)"/>
+
+  <path d="M635 220 L460 274"
+        class="line" stroke="#64748b"
+        marker-end="url(#arrowGray)"/>
+
+  <text x="220" y="237" class="math">A</text>
+  <text x="580" y="237" class="math">B</text>
+
+  <rect x="290" y="280" width="220" height="44"
+        rx="6" fill="#f0fdf4" stroke="#86efac"/>
+
+  <text x="400" y="309" class="math"
+        fill="#047857">v = Ay = Bz</text>
+
+  <text x="400" y="342" class="small">
+    坐标发生变化，被表示的向量保持不变。
+  </text>
+</svg>

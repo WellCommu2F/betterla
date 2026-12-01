@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="390" viewBox="0 0 1000 390"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">奇异值分解的三个几何步骤</title>
+  <desc id="desc">
+    二维矩阵A等于30度旋转矩阵乘以对角矩阵diag(2,1)，
+    再乘以负45度旋转矩阵。
+    第一步将右奇异方向旋转到标准坐标轴；
+    第二步沿两个坐标轴分别伸缩2倍和1倍；
+    第三步将椭圆旋转30度至最终位置。
+  </desc>
+
+  <defs>
+    <marker id="blue" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="orange" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#c2410c"/>
+    </marker>
+
+    <marker id="gray" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        fill:#334155;
+        font-size:14px;
+      }
+      .title {
+        font-size:21px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .heading {
+        font-size:16px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .math {
+        font-family:"Cambria Math","Times New Roman",serif;
+        font-size:19px;
+        text-anchor:middle;
+      }
+      .small {
+        font-size:12px;
+        fill:#64748b;
+        text-anchor:middle;
+      }
+      .axis {
+        stroke:#cbd5e1;
+        stroke-width:1;
+      }
+      .shape {
+        fill:#eff6ff;
+        stroke:#93c5fd;
+        stroke-width:1.5;
+      }
+      .major {
+        stroke:#2563eb;
+        stroke-width:3;
+        marker-end:url(#blue);
+      }
+      .minor {
+        stroke:#c2410c;
+        stroke-width:3;
+        marker-end:url(#orange);
+      }
+      .arrow {
+        stroke:#64748b;
+        stroke-width:1.5;
+        marker-end:url(#gray);
+      }
+    </style>
+
+    <g id="axes">
+      <line x1="-103" y1="0" x2="103" y2="0" class="axis"/>
+      <line x1="0" y1="-103" x2="0" y2="103" class="axis"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="390" rx="10" fill="#ffffff"/>
+
+  <text x="500" y="29" class="title">
+    奇异值分解：将复杂作用拆成三个简单操作
+  </text>
+
+  <text x="500" y="57" class="math">
+    A = U Σ Vᵀ
+  </text>
+
+  <!-- Stage 1: original input -->
+
+  <text x="125" y="98" class="heading">原始输入</text>
+
+  <g transform="translate(125,210)">
+    <use href="#axes"/>
+
+    <circle r="45" class="shape"/>
+
+    <line x1="0" y1="0" x2="31.82" y2="-31.82"
+          class="major"/>
+
+    <line x1="0" y1="0" x2="-31.82" y2="-31.82"
+          class="minor"/>
+
+    <text x="36" y="-38" fill="#2563eb">v₁</text>
+    <text x="-52" y="-38" fill="#c2410c">v₂</text>
+
+    <circle r="3" fill="#334155"/>
+  </g>
+
+  <text x="125" y="331" class="heading">单位圆</text>
+  <text x="125" y="351" class="small">
+    标出右奇异方向
+  </text>
+
+  <!-- Stage 1 to stage 2 -->
+
+  <line x1="193" y1="145" x2="305" y2="145" class="arrow"/>
+  <text x="249" y="127" class="math">Vᵀ</text>
+  <text x="249" y="165" class="small">旋转 −45°</text>
+
+  <!-- Stage 2: input coordinate change -->
+
+  <text x="375" y="98" class="heading">输入换基</text>
+
+  <g transform="translate(375,210)">
+    <use href="#axes"/>
+
+    <circle r="45" class="shape"/>
+
+    <line x1="0" y1="0" x2="45" y2="0"
+          class="major"/>
+
+    <line x1="0" y1="0" x2="0" y2="-45"
+          class="minor"/>
+
+    <text x="51" y="18" fill="#2563eb">e₁</text>
+    <text x="9" y="-50" fill="#c2410c">e₂</text>
+
+    <circle r="3" fill="#334155"/>
+  </g>
+
+  <text x="375" y="331" class="heading">长度保持</text>
+  <text x="375" y="351" class="small">
+    奇异方向对齐坐标轴
+  </text>
+
+  <!-- Stage 2 to stage 3 -->
+
+  <line x1="443" y1="145" x2="555" y2="145" class="arrow"/>
+  <text x="499" y="127" class="math">Σ</text>
+  <text x="499" y="165" class="small">独立伸缩</text>
+
+  <!-- Stage 3: diagonal scaling -->
+
+  <text x="625" y="98" class="heading">沿轴伸缩</text>
+
+  <g transform="translate(625,210)">
+    <use href="#axes"/>
+
+    <ellipse rx="90" ry="45" class="shape"/>
+
+    <line x1="0" y1="0" x2="90" y2="0"
+          class="major"/>
+
+    <line x1="0" y1="0" x2="0" y2="-45"
+          class="minor"/>
+
+    <text x="78" y="20" fill="#2563eb">2</text>
+    <text x="8" y="-50" fill="#c2410c">1</text>
+
+    <circle r="3" fill="#334155"/>
+  </g>
+
+  <text x="625" y="331" class="heading">单位圆变成椭圆</text>
+  <text x="625" y="351" class="small">
+    半轴长度 σ₁ = 2，σ₂ = 1
+  </text>
+
+  <!-- Stage 3 to stage 4 -->
+
+  <line x1="693" y1="115" x2="805" y2="115" class="arrow"/>
+  <text x="749" y="98" class="math">U</text>
+  <text x="749" y="135" class="small">旋转 30°</text>
+
+  <!-- Stage 4: output orientation -->
+
+  <text x="875" y="98" class="heading">最终输出</text>
+
+  <g transform="translate(875,210)">
+    <use href="#axes"/>
+
+    <g transform="rotate(-30)">
+      <ellipse rx="90" ry="45" class="shape"/>
+
+      <line x1="0" y1="0" x2="90" y2="0"
+            class="major"/>
+
+      <line x1="0" y1="0" x2="0" y2="-45"
+            class="minor"/>
+    </g>
+
+    <text x="77" y="-51" fill="#2563eb">σ₁u₁</text>
+    <text x="-51" y="-48" fill="#c2410c">σ₂u₂</text>
+
+    <circle r="3" fill="#334155"/>
+  </g>
+
+  <text x="875" y="331" class="heading">重新定向</text>
+  <text x="875" y="351" class="small">
+    半轴长度不再改变
+  </text>
+
+  <line x1="25" y1="365" x2="975" y2="365"
+        stroke="#e2e8f0"/>
+
+  <text x="500" y="383" class="small">
+    辅助二维例子：A = R(30°) diag(2,1) R(−45°)，各图使用相同长度比例。
+  </text>
+
+</svg>
