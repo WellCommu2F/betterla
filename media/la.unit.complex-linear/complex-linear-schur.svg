@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="425" viewBox="0 0 900 425"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">Schur分解与正规矩阵酉对角化</title>
+
+  <desc id="desc">
+    以四阶矩阵为结构示例。
+    首先选取一个单位特征向量并扩充为标准正交基，
+    使第一列的对角线下方变为零。
+    然后对剩余三阶子块重复过程，得到上三角矩阵。
+    若矩阵正规，比较T*T与TT*的对角元素，
+    可进一步证明所有非对角元素为零。
+    星号代表任意复数，并不要求非零。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        font-size:15px;
+        fill:#334155;
+      }
+      .heading {
+        font-size:21px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .subheading {
+        font-size:16px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .entry {
+        font-family:"Cambria Math","Times New Roman",serif;
+        font-size:20px;
+        text-anchor:middle;
+        dominant-baseline:middle;
+      }
+      .math {
+        font-family:"Cambria Math","Times New Roman",serif;
+        font-size:20px;
+        text-anchor:middle;
+      }
+      .small {
+        font-size:12px;
+        fill:#64748b;
+        text-anchor:middle;
+      }
+      .diag {fill:#1d4ed8;}
+      .zero {fill:#94a3b8;}
+      .bracket {
+        fill:none;
+        stroke:#475569;
+        stroke-width:1.8;
+      }
+    </style>
+
+    <g id="matrix-brackets">
+      <path d="M-84 -80 H-94 V80 H-84" class="bracket"/>
+      <path d="M84 -80 H94 V80 H84" class="bracket"/>
+    </g>
+
+    <g id="unknown-row" class="entry">
+      <text x="-60" y="0">∗</text>
+      <text x="-20" y="0">∗</text>
+      <text x="20" y="0">∗</text>
+      <text x="60" y="0">∗</text>
+    </g>
+  </defs>
+
+  <rect width="900" height="425" rx="10" fill="#ffffff"/>
+
+  <text x="450" y="30" class="heading">
+    Schur分解：逐列建立三角结构
+  </text>
+
+  <text x="450" y="55" class="small">
+    四阶复矩阵的结构示例；∗ 表示任意复数
+  </text>
+
+  <!-- Original matrix -->
+
+  <text x="125" y="95" class="subheading">
+    一般矩阵 A
+  </text>
+
+  <g transform="translate(125,200)">
+    <use href="#matrix-brackets"/>
+
+    <use href="#unknown-row" y="-60"/>
+    <use href="#unknown-row" y="-20"/>
+    <use href="#unknown-row" y="20"/>
+    <use href="#unknown-row" y="60"/>
+  </g>
+
+  <!-- First unit eigenvector -->
+
+  <line x1="230" y1="195" x2="345" y2="195"
+        stroke="#64748b" stroke-width="1.5"
+        marker-end="url(#arrow)"/>
+
+  <text x="287" y="171" class="small">
+    选一个单位特征向量
+  </text>
+
+  <text x="287" y="216" class="small">
+    扩充为酉基 Q₁
+  </text>
+
+  <!-- First reduction -->
+
+  <text x="450" y="95" class="subheading">
+    第一列已经处理
+  </text>
+
+  <g transform="translate(450,200)">
+
+    <rect x="-79" y="-79" width="39" height="39"
+          rx="3" fill="#dbeafe"/>
+
+    <rect x="-39" y="-39" width="118" height="118"
+          rx="3" fill="#fff7ed" stroke="#fdba74"/>
+
+    <use href="#matrix-brackets"/>
+
+    <g class="entry">
+      <text x="-60" y="-60" class="diag">λ₁</text>
+      <text x="-20" y="-60">∗</text>
+      <text x="20" y="-60">∗</text>
+      <text x="60" y="-60">∗</text>
+
+      <text x="-60" y="-20" class="zero">0</text>
+      <text x="-20" y="-20">∗</text>
+      <text x="20" y="-20">∗</text>
+      <text x="60" y="-20">∗</text>
+
+      <text x="-60" y="20" class="zero">0</text>
+      <text x="-20" y="20">∗</text>
+      <text x="20" y="20">∗</text>
+      <text x="60" y="20">∗</text>
+
+      <text x="-60" y="60" class="zero">0</text>
+      <text x="-20" y="60">∗</text>
+      <text x="20" y="60">∗</text>
+      <text x="60" y="60">∗</text>
+    </g>
+
+  </g>
+
+  <text x="450" y="304" class="small">
+    橙色子块继续进行低阶归纳
+  </text>
+
+  <!-- Induction -->
+
+  <line x1="555" y1="195" x2="670" y2="195"
+        stroke="#64748b" stroke-width="1.5"
+        marker-end="url(#arrow)"/>
+
+  <text x="612" y="171" class="small">
+    对剩余子块
+  </text>
+
+  <text x="612" y="216" class="small">
+    重复相同过程
+  </text>
+
+  <!-- Upper triangular result -->
+
+  <text x="775" y="95" class="subheading">
+    上三角矩阵 T
+  </text>
+
+  <g transform="translate(775,200)">
+
+    <g fill="#dbeafe">
+      <rect x="-79" y="-79" width="39" height="39" rx="3"/>
+      <rect x="-39" y="-39" width="39" height="39" rx="3"/>
+      <rect x="1" y="1" width="39" height="39" rx="3"/>
+      <rect x="41" y="41" width="39" height="39" rx="3"/>
+    </g>
+
+    <use href="#matrix-brackets"/>
+
+    <g class="entry">
+
+      <text x="-60" y="-60" class="diag">λ₁</text>
+      <text x="-20" y="-60">∗</text>
+      <text x="20" y="-60">∗</text>
+      <text x="60" y="-60">∗</text>
+
+      <text x="-60" y="-20" class="zero">0</text>
+      <text x="-20" y="-20" class="diag">λ₂</text>
+      <text x="20" y="-20">∗</text>
+      <text x="60" y="-20">∗</text>
+
+      <text x="-60" y="20" class="zero">0</text>
+      <text x="-20" y="20" class="zero">0</text>
+      <text x="20" y="20" class="diag">λ₃</text>
+      <text x="60" y="20">∗</text>
+
+      <text x="-60" y="60" class="zero">0</text>
+      <text x="-20" y="60" class="zero">0</text>
+      <text x="20" y="60" class="zero">0</text>
+      <text x="60" y="60" class="diag">λ₄</text>
+
+    </g>
+  </g>
+
+  <text x="775" y="304" class="small">
+    对角线包含全部特征值
+  </text>
+
+  <!-- General conclusion -->
+
+  <line x1="32" y1="324" x2="868" y2="324"
+        stroke="#e2e8f0"/>
+
+  <text x="450" y="352" class="math">
+    任意复方阵：A = QTQ*
+  </text>
+
+  <rect x="70" y="369" width="760" height="42"
+        rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <text x="450" y="395" class="math">
+    若 A*A = AA*，则 T 的非对角元全为零，A = QΛQ*
+  </text>
+
+</svg>

@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="350" viewBox="0 0 900 350"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">从张成到基：生成能力与冗余</title>
+  <desc id="desc">
+    三幅图使用同一个三维空间的平面投影。
+    第一幅图显示v1张成一条直线；
+    第二幅图显示v1和v2张成一个平面；
+    第三幅图加入v3=v1+v2，但张成空间不变。
+    v1和v2构成该平面的一组基。
+  </desc>
+
+  <defs>
+    <marker id="blue-arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="orange-arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#d97706"/>
+    </marker>
+
+    <marker id="gray-arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        font-size: 15px;
+      }
+      .title {
+        font-size: 21px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .heading {
+        font-size: 17px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .caption {
+        font-size: 14px;
+        text-anchor: middle;
+      }
+      .blue {
+        fill: #1d4ed8;
+      }
+      .orange {
+        fill: #b45309;
+      }
+      .muted {
+        fill: #64748b;
+        font-size: 13px;
+      }
+      .vector {
+        stroke: #2563eb;
+        stroke-width: 2.8;
+        fill: none;
+        marker-end: url(#blue-arrow);
+      }
+      .redundant {
+        stroke: #d97706;
+        stroke-width: 2.8;
+        fill: none;
+        marker-end: url(#orange-arrow);
+      }
+      .plane {
+        fill: #dbeafe;
+        fill-opacity: 0.8;
+        stroke: #93c5fd;
+        stroke-width: 1.4;
+      }
+      .grid {
+        stroke: #bfdbfe;
+        stroke-width: 0.9;
+        fill: none;
+      }
+      .dashed {
+        stroke: #94a3b8;
+        stroke-dasharray: 4 4;
+        stroke-width: 1.2;
+        fill: none;
+      }
+    </style>
+
+    <g id="plane">
+      <polygon points="-115,20 35,80 115,-20 -35,-80"
+               class="plane"/>
+
+      <path d="M-77.5,35 L2.5,-65
+               M-40,50 L40,-50
+               M-2.5,65 L77.5,-35"
+            class="grid"/>
+
+      <path d="M-95,-5 L55,55
+               M-75,-30 L75,30
+               M-55,-55 L95,5"
+            class="grid"/>
+    </g>
+
+    <g id="basis-vectors">
+      <line x1="0" y1="0" x2="65" y2="26"
+            class="vector"/>
+      <line x1="0" y1="0" x2="32" y2="-40"
+            class="vector"/>
+
+      <text x="70" y="37" class="blue">v₁</text>
+      <text x="24" y="-48" class="blue">v₂</text>
+
+      <circle cx="0" cy="0" r="3.3" fill="#334155"/>
+      <text x="-14" y="15" class="muted">O</text>
+    </g>
+  </defs>
+
+  <rect width="900" height="350" rx="10" fill="#ffffff"/>
+
+  <text x="450" y="30" class="title">
+    加入向量，什么时候会扩大张成空间？
+  </text>
+
+  <!-- Stage 1: a line -->
+
+  <text x="150" y="70" class="heading">
+    一个向量
+  </text>
+
+  <g transform="translate(150 165)">
+    <line x1="-112" y1="-44.8" x2="112" y2="44.8"
+          stroke="#93c5fd" stroke-width="6"
+          stroke-linecap="round"/>
+
+    <line x1="0" y1="0" x2="65" y2="26"
+          class="vector"/>
+
+    <circle cx="0" cy="0" r="3.3" fill="#334155"/>
+
+    <text x="-14" y="15" class="muted">O</text>
+    <text x="70" y="37" class="blue">v₁</text>
+  </g>
+
+  <text x="150" y="269" class="caption blue">
+    span(v₁)
+  </text>
+
+  <text x="150" y="293" class="caption">
+    一条过原点的直线
+  </text>
+
+  <!-- Stage 2: two independent vectors -->
+
+  <text x="450" y="70" class="heading">
+    加入独立方向 v₂
+  </text>
+
+  <g transform="translate(450 165)">
+    <use href="#plane"/>
+    <use href="#basis-vectors"/>
+  </g>
+
+  <text x="450" y="269" class="caption blue">
+    span(v₁, v₂)
+  </text>
+
+  <text x="450" y="293" class="caption">
+    整个平面 z = x + y
+  </text>
+
+  <!-- Stage 3: a redundant vector -->
+
+  <text x="750" y="70" class="heading">
+    加入冗余向量 v₃
+  </text>
+
+  <g transform="translate(750 165)">
+    <use href="#plane"/>
+
+    <path d="M65,26 L97,-14 L32,-40"
+          class="dashed"/>
+
+    <use href="#basis-vectors"/>
+
+    <line x1="0" y1="0" x2="97" y2="-14"
+          class="redundant"/>
+
+    <text x="65" y="-26" class="orange">v₃</text>
+
+    <text x="-108" y="-87" class="orange"
+          font-size="14">
+      v₃ = v₁ + v₂
+    </text>
+  </g>
+
+  <text x="750" y="269" class="caption blue">
+    span(v₁, v₂, v₃)
+  </text>
+
+  <text x="750" y="293" class="caption">
+    仍然是同一个平面
+  </text>
+
+  <!-- Transitions -->
+
+  <line x1="274" y1="165" x2="322" y2="165"
+        stroke="#64748b" stroke-width="1.6"
+        marker-end="url(#gray-arrow)"/>
+
+  <text x="298" y="148" text-anchor="middle"
+        class="muted">
+    扩大
+  </text>
+
+  <line x1="574" y1="165" x2="622" y2="165"
+        stroke="#64748b" stroke-width="1.6"
+        marker-end="url(#gray-arrow)"/>
+
+  <text x="598" y="148" text-anchor="middle"
+        class="muted">
+    不变
+  </text>
+
+  <line x1="30" y1="311" x2="870" y2="311"
+        stroke="#e2e8f0"/>
+
+  <text x="450" y="335" class="caption">
+    v₁、v₂ 已经能够生成整个平面且线性无关，因此构成一组基。
+  </text>
+
+</svg>

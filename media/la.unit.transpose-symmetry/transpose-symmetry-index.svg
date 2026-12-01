@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="760" height="310" viewBox="0 0 760 310"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">矩阵转置：交换元素的两个下标</title>
+  <desc id="desc">
+    原矩阵A为两行三列，转置矩阵为三行两列。
+    原矩阵第一行第二列的元素2移动到转置矩阵第二行第一列。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text {
+        font-family: "Noto Sans SC","Microsoft YaHei",sans-serif;
+        fill: #334155;
+        font-size: 15px;
+      }
+      .heading {
+        font-size: 19px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .num {
+        font-family: "Cambria Math",serif;
+        font-size: 26px;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .cell {
+        fill: #f1f5f9;
+        stroke: #cbd5e1;
+      }
+      .selected {
+        fill: #dbeafe;
+        stroke: #2563eb;
+        stroke-width: 2;
+      }
+      .bracket {
+        fill: none;
+        stroke: #475569;
+        stroke-width: 2;
+      }
+      .blue { fill: #1d4ed8; }
+      .small { font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect width="760" height="310" rx="10" fill="#ffffff"/>
+
+  <text x="380" y="28" class="heading">
+    转置交换行、列位置
+  </text>
+
+  <text x="190" y="66" class="heading">A：2 × 3</text>
+  <text x="580" y="66" class="heading">Aᵀ：3 × 2</text>
+
+  <!-- Original matrix -->
+
+  <g>
+    <rect x="110" y="100" width="50" height="50" rx="4" class="cell"/>
+    <rect x="165" y="100" width="50" height="50" rx="4" class="selected"/>
+    <rect x="220" y="100" width="50" height="50" rx="4" class="cell"/>
+
+    <rect x="110" y="155" width="50" height="50" rx="4" class="cell"/>
+    <rect x="165" y="155" width="50" height="50" rx="4" class="cell"/>
+    <rect x="220" y="155" width="50" height="50" rx="4" class="cell"/>
+
+    <text x="135" y="126" class="num">1</text>
+    <text x="190" y="126" class="num blue">2</text>
+    <text x="245" y="126" class="num">0</text>
+
+    <text x="135" y="181" class="num">0</text>
+    <text x="190" y="181" class="num">1</text>
+    <text x="245" y="181" class="num">3</text>
+
+    <path d="M105 95 H95 V210 H105" class="bracket"/>
+    <path d="M275 95 H285 V210 H275" class="bracket"/>
+
+    <text x="190" y="236" text-anchor="middle" class="blue">
+      a₁₂ = 2
+    </text>
+    <text x="190" y="256" text-anchor="middle" class="small">
+      第 1 行，第 2 列
+    </text>
+  </g>
+
+  <!-- Transposition arrow -->
+
+  <path d="M315 150 H470"
+        fill="none" stroke="#2563eb" stroke-width="2"
+        marker-end="url(#arrow)"/>
+
+  <text x="392" y="132" text-anchor="middle" class="blue">
+    转置
+  </text>
+  <text x="392" y="177" text-anchor="middle" class="small">
+    (i,j) → (j,i)
+  </text>
+
+  <!-- Transposed matrix -->
+
+  <g>
+    <rect x="525" y="80" width="50" height="50" rx="4" class="cell"/>
+    <rect x="580" y="80" width="50" height="50" rx="4" class="cell"/>
+
+    <rect x="525" y="135" width="50" height="50" rx="4" class="selected"/>
+    <rect x="580" y="135" width="50" height="50" rx="4" class="cell"/>
+
+    <rect x="525" y="190" width="50" height="50" rx="4" class="cell"/>
+    <rect x="580" y="190" width="50" height="50" rx="4" class="cell"/>
+
+    <text x="550" y="106" class="num">1</text>
+    <text x="605" y="106" class="num">0</text>
+
+    <text x="550" y="161" class="num blue">2</text>
+    <text x="605" y="161" class="num">1</text>
+
+    <text x="550" y="216" class="num">0</text>
+    <text x="605" y="216" class="num">3</text>
+
+    <path d="M520 75 H510 V245 H520" class="bracket"/>
+    <path d="M635 75 H645 V245 H635" class="bracket"/>
+
+    <text x="578" y="270" text-anchor="middle" class="blue">
+      (Aᵀ)₂₁ = 2
+    </text>
+    <text x="578" y="290" text-anchor="middle" class="small">
+      第 2 行，第 1 列
+    </text>
+  </g>
+
+  <text x="22" y="295" class="small">
+    元素数值不变，只交换位置。
+  </text>
+</svg>

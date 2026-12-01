@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="360" viewBox="0 0 800 360"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">复数乘法与平面旋转</title>
+  <desc id="desc">
+    在复平面中选择辐角为15度的单位复数z。
+    乘以e的iπ除以3次方后，
+    辐角增加60度成为75度，模保持为1。
+    右侧给出等价的实旋转矩阵表达。
+  </desc>
+
+  <defs>
+    <marker id="blue" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="orange" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#c2410c"/>
+    </marker>
+    <marker id="gray" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        font-size:15px;
+        fill:#334155;
+      }
+      .heading {
+        font-size:21px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .math {
+        font-family:"Cambria Math","Times New Roman",serif;
+        font-size:21px;
+      }
+      .small {
+        font-size:13px;
+        fill:#64748b;
+      }
+      .blue {fill:#1d4ed8;}
+      .orange {fill:#c2410c;}
+    </style>
+  </defs>
+
+  <rect width="800" height="360" rx="10" fill="#ffffff"/>
+
+  <text x="400" y="30" class="heading">
+    乘以单位模复数：长度不变，辐角相加
+  </text>
+
+  <!-- Complex plane -->
+
+  <circle cx="185" cy="193" r="111"
+          fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <line x1="43" y1="193" x2="330" y2="193"
+        stroke="#94a3b8" marker-end="url(#gray)"/>
+
+  <line x1="185" y1="320" x2="185" y2="55"
+        stroke="#94a3b8" marker-end="url(#gray)"/>
+
+  <text x="333" y="211">Re</text>
+  <text x="195" y="62">Im</text>
+
+  <!-- z = exp(i pi/12) -->
+
+  <line x1="185" y1="193"
+        x2="292.2178" y2="164.2711"
+        stroke="#2563eb" stroke-width="3"
+        marker-end="url(#blue)"/>
+
+  <text x="301" y="160" class="math blue">z</text>
+
+  <!-- w = exp(i 5pi/12) -->
+
+  <line x1="185" y1="193"
+        x2="213.7289" y2="85.7822"
+        stroke="#c2410c" stroke-width="3"
+        marker-end="url(#orange)"/>
+
+  <text x="223" y="86" class="math orange">w</text>
+
+  <!-- Rotation arc from 15 to 75 degrees -->
+
+  <path d="M247.785 176.177
+           A65 65 0 0 0 201.823 130.215"
+        fill="none" stroke="#64748b"
+        stroke-width="1.8"
+        marker-end="url(#gray)"/>
+
+  <text x="242" y="134" class="math">60°</text>
+
+  <circle cx="185" cy="193" r="4" fill="#334155"/>
+  <text x="168" y="211">O</text>
+
+  <text x="185" y="340" text-anchor="middle" class="math">
+    |w| = |z| = 1
+  </text>
+
+  <!-- Divider -->
+
+  <line x1="375" y1="55" x2="375" y2="340"
+        stroke="#e2e8f0"/>
+
+  <!-- Equivalent descriptions -->
+
+  <text x="580" y="79" text-anchor="middle"
+        font-size="17" font-weight="600">
+    复数语言
+  </text>
+
+  <text x="580" y="113" text-anchor="middle" class="math">
+    w = eⁱᶿ z
+  </text>
+
+  <text x="580" y="139" text-anchor="middle" class="small">
+    本例 θ = π/3
+  </text>
+
+  <line x1="425" y1="157" x2="735" y2="157"
+        stroke="#e2e8f0"/>
+
+  <text x="580" y="186" text-anchor="middle"
+        font-size="17" font-weight="600">
+    实矩阵语言
+  </text>
+
+  <g class="math">
+    <!-- Rotation matrix -->
+
+    <path d="M434 203 H425 V261 H434"
+          stroke="#475569" stroke-width="1.7" fill="none"/>
+
+    <path d="M617 203 H626 V261 H617"
+          stroke="#475569" stroke-width="1.7" fill="none"/>
+
+    <text x="449" y="222">cos θ</text>
+    <text x="537" y="222">−sin θ</text>
+    <text x="449" y="251">sin θ</text>
+    <text x="542" y="251">cos θ</text>
+
+    <!-- Input column -->
+
+    <path d="M656 203 H647 V261 H656"
+          stroke="#475569" stroke-width="1.7" fill="none"/>
+
+    <text x="666" y="222">x</text>
+    <text x="666" y="251">y</text>
+
+    <path d="M687 203 H696 V261 H687"
+          stroke="#475569" stroke-width="1.7" fill="none"/>
+  </g>
+
+  <text x="580" y="290" text-anchor="middle">
+    z = x + iy
+  </text>
+
+  <text x="580" y="321" text-anchor="middle" class="small">
+    两种表达描述同一个实二维线性变换。
+  </text>
+
+</svg>

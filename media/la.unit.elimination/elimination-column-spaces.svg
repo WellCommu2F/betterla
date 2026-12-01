@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 760 340"
+     width="760" height="340"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">消元前后的列关系与列空间</title>
+  <desc id="desc">
+    左侧为原矩阵的四个列向量，位于平面 z=x+y；
+    右侧为行最简形的四个列向量，位于平面 z=0。
+    两侧列空间不同，但第二列始终为第一列的两倍，
+    第四列始终为第一列与第三列之和。
+  </desc>
+
+  <defs>
+    <marker id="arrow-blue"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#3278b9"/>
+    </marker>
+
+    <marker id="arrow-green"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#329477"/>
+    </marker>
+
+    <marker id="arrow-axis"
+            markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/>
+    </marker>
+
+    <g id="axes"
+       stroke="#64748b"
+       stroke-width="1.1"
+       fill="none"
+       opacity="0.65">
+      <line x1="-33" y1="-12.6"
+            x2="148.5" y2="56.7"
+            marker-end="url(#arrow-axis)"/>
+      <line x1="25.8" y1="-16.2"
+            x2="-116.1" y2="72.9"
+            marker-end="url(#arrow-axis)"/>
+      <line x1="0" y1="25"
+            x2="0" y2="-133"
+            marker-end="url(#arrow-axis)"/>
+    </g>
+
+    <style>
+      text {
+        font-family: "Noto Sans SC", "Microsoft YaHei",
+                     "PingFang SC", sans-serif;
+      }
+      .panel {
+        fill: #64748b;
+        fill-opacity: 0.035;
+        stroke: #64748b;
+        stroke-opacity: 0.25;
+      }
+      .heading {
+        font-size: 16px;
+        font-weight: 600;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .axis-label {
+        font-size: 13px;
+        fill: #64748b;
+      }
+      .vector-label {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .relation {
+        font-size: 15px;
+        text-anchor: middle;
+      }
+      .original-vector {
+        stroke: #3278b9;
+        stroke-width: 2.6;
+        fill: none;
+        marker-end: url(#arrow-blue);
+      }
+      .reduced-vector {
+        stroke: #329477;
+        stroke-width: 2.6;
+        fill: none;
+        marker-end: url(#arrow-green);
+      }
+    </style>
+  </defs>
+
+  <!--
+    两侧使用同一个平行投影：
+    x 轴单位向量映射为 (55,21)；
+    y 轴单位向量映射为 (-43,27)；
+    z 轴单位向量映射为 (0,-50)。
+
+    投影公式：
+    screenX = originX + 55*x - 43*y
+    screenY = originY + 21*x + 27*y - 50*z
+  -->
+
+  <rect class="panel"
+        x="10" y="8" width="358" height="306" rx="10"/>
+  <rect class="panel"
+        x="392" y="8" width="358" height="306" rx="10"/>
+
+  <text class="heading" x="189" y="32">原矩阵 A</text>
+  <text class="heading" x="571" y="32">行最简形 R</text>
+
+  <!-- 左侧平面 z=x+y，原点为 (185,180) -->
+  <path d="M180.2 200.8
+           L334.2 119.6
+           L213.8 55.2
+           L59.8 136.4 Z"
+        fill="#3278b9"
+        fill-opacity="0.15"
+        stroke="#3278b9"
+        stroke-width="1.4"/>
+
+  <!-- 右侧平面 z=0，原点为 (555,180) -->
+  <path d="M550.2 160.8
+           L704.2 219.6
+           L583.8 295.2
+           L429.8 236.4 Z"
+        fill="#329477"
+        fill-opacity="0.15"
+        stroke="#329477"
+        stroke-width="1.4"/>
+
+  <!-- 两侧坐标轴 -->
+  <use href="#axes" transform="translate(185 180)"/>
+  <use href="#axes" transform="translate(555 180)"/>
+
+  <g class="axis-label">
+    <text x="338" y="249">x</text>
+    <text x="58" y="265">y</text>
+    <text x="193" y="50">z</text>
+
+    <text x="708" y="249">x</text>
+    <text x="428" y="265">y</text>
+    <text x="563" y="50">z</text>
+  </g>
+
+  <!--
+    原矩阵：
+    a1 = (0,1,1)
+    a2 = (0,2,2)
+    a3 = (1,1,2)
+    a4 = (1,2,3)
+  -->
+
+  <!-- 先绘制较长的共线向量 a2 -->
+  <g class="original-vector">
+    <line x1="185" y1="180" x2="99" y2="134"/>
+    <line x1="185" y1="180" x2="142" y2="157"/>
+    <line x1="185" y1="180" x2="197" y2="128"/>
+    <line x1="185" y1="180" x2="154" y2="105"/>
+  </g>
+
+  <g fill="#3278b9">
+    <circle cx="99" cy="134" r="3"/>
+    <circle cx="142" cy="157" r="3"/>
+    <circle cx="197" cy="128" r="3"/>
+    <circle cx="154" cy="105" r="3"/>
+  </g>
+
+  <g class="vector-label" fill="#3278b9">
+    <text x="76" y="124">a₂</text>
+    <text x="122" y="175">a₁</text>
+    <text x="205" y="122">a₃</text>
+    <text x="161" y="96">a₄</text>
+    <text x="251" y="87">z = x + y</text>
+  </g>
+
+  <!--
+    行最简形：
+    r1 = (1,0,0)
+    r2 = (2,0,0)
+    r3 = (0,1,0)
+    r4 = (1,1,0)
+  -->
+
+  <!-- 先绘制较长的共线向量 r2 -->
+  <g class="reduced-vector">
+    <line x1="555" y1="180" x2="665" y2="222"/>
+    <line x1="555" y1="180" x2="610" y2="201"/>
+    <line x1="555" y1="180" x2="512" y2="207"/>
+    <line x1="555" y1="180" x2="567" y2="228"/>
+  </g>
+
+  <g fill="#329477">
+    <circle cx="665" cy="222" r="3"/>
+    <circle cx="610" cy="201" r="3"/>
+    <circle cx="512" cy="207" r="3"/>
+    <circle cx="567" cy="228" r="3"/>
+  </g>
+
+  <g class="vector-label" fill="#329477">
+    <text x="671" y="214">r₂</text>
+    <text x="616" y="194">r₁</text>
+    <text x="489" y="220">r₃</text>
+    <text x="573" y="246">r₄</text>
+    <text x="624" y="273">z = 0</text>
+  </g>
+
+  <!-- 原点 -->
+  <g fill="#64748b" font-size="12">
+    <circle cx="185" cy="180" r="3"/>
+    <circle cx="555" cy="180" r="3"/>
+    <text x="188" y="195">O</text>
+    <text x="558" y="171">O</text>
+  </g>
+
+  <!-- 可逆左乘 -->
+  <line x1="348" y1="150" x2="412" y2="150"
+        stroke="#64748b"
+        stroke-width="1.5"
+        marker-end="url(#arrow-axis)"/>
+  <text x="380" y="139"
+        text-anchor="middle"
+        fill="#64748b"
+        font-size="12">S</text>
+
+  <!-- 保持不变的列关系 -->
+  <g class="relation" fill="#3278b9">
+    <text x="189" y="283">a₂ = 2a₁</text>
+    <text x="189" y="302">a₄ = a₁ + a₃</text>
+  </g>
+
+  <g class="relation" fill="#329477">
+    <text x="571" y="283">r₂ = 2r₁</text>
+    <text x="571" y="302">r₄ = r₁ + r₃</text>
+  </g>
+
+  <text x="380" y="333"
+        font-size="14"
+        text-anchor="middle"
+        fill="#64748b">
+    列关系及表示系数保持不变，列空间本身不一定保持不变
+  </text>
+</svg>

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="920" height="330" viewBox="0 0 920 330"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">绕非原点旋转的构造过程</title>
+  <desc id="desc">
+    原旋转中心为(2,1)，待旋转点为(4,1)。
+    先平移负p，使中心位于原点、待旋转点位于(2,0)。
+    再绕原点逆时针旋转90度，使待旋转点位于(0,2)。
+    最后平移p，恢复中心位置，得到旋转结果(2,3)。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#475569"/>
+    </marker>
+
+    <marker id="rotation" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+
+    <g id="axes">
+      <path d="M-25 0 H140 M0 25 V-125"
+            stroke="#94a3b8" stroke-width="1.2"
+            fill="none"/>
+      <text x="-12" y="16" class="small">O</text>
+      <g stroke="#e2e8f0" stroke-width="1">
+        <path d="M30 0 V-120 M60 0 V-120
+                 M90 0 V-120 M120 0 V-120"/>
+        <path d="M0 -30 H120 M0 -60 H120
+                 M0 -90 H120 M0 -120 H120"/>
+      </g>
+    </g>
+
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        font-size:14px;
+        fill:#334155;
+      }
+      .title {
+        font-size:21px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .heading {
+        font-size:15px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .small {
+        font-size:12px;
+      }
+      .center {
+        fill:#d97706;
+      }
+      .point {
+        fill:#2563eb;
+      }
+      .segment {
+        stroke:#2563eb;
+        stroke-width:3;
+        fill:none;
+      }
+      .arrow {
+        stroke:#475569;
+        stroke-width:1.5;
+        fill:none;
+        marker-end:url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="920" height="330" rx="10" fill="#ffffff"/>
+
+  <text x="460" y="28" class="title">
+    绕指定点逆时针旋转90°
+  </text>
+
+  <text x="115" y="65" class="heading">原始位置</text>
+  <text x="345" y="65" class="heading">移向原点</text>
+  <text x="575" y="65" class="heading">绕原点旋转</text>
+  <text x="805" y="65" class="heading">移回原位置</text>
+
+  <!-- All four panels use 30 pixels per unit. -->
+
+  <g transform="translate(35 215)">
+    <use href="#axes"/>
+    <path d="M60 -30 H120" class="segment"/>
+    <circle cx="60" cy="-30" r="5" class="center"/>
+    <circle cx="120" cy="-30" r="5" class="point"/>
+    <text x="40" y="-42">p</text>
+    <text x="108" y="-42">x</text>
+  </g>
+
+  <g transform="translate(265 215)">
+    <use href="#axes"/>
+    <path d="M0 0 H60" class="segment"/>
+    <circle cx="0" cy="0" r="5" class="center"/>
+    <circle cx="60" cy="0" r="5" class="point"/>
+    <text x="38" y="-12">x−p</text>
+  </g>
+
+  <g transform="translate(495 215)">
+    <use href="#axes"/>
+    <path d="M0 0 V-60" class="segment"/>
+    <path d="M0 0 H60"
+          stroke="#94a3b8" stroke-dasharray="5 4"
+          fill="none"/>
+    <path d="M45 0 A45 45 0 0 0 0 -45"
+          stroke="#2563eb" stroke-width="1.6"
+          fill="none" marker-end="url(#rotation)"/>
+    <circle cx="0" cy="0" r="5" class="center"/>
+    <circle cx="0" cy="-60" r="5" class="point"/>
+    <text x="10" y="-70">R(x−p)</text>
+  </g>
+
+  <g transform="translate(725 215)">
+    <use href="#axes"/>
+    <path d="M60 -30 V-90" class="segment"/>
+    <circle cx="60" cy="-30" r="5" class="center"/>
+    <circle cx="60" cy="-90" r="5" class="point"/>
+    <text x="72" y="-25">p</text>
+    <text x="72" y="-95">x′</text>
+  </g>
+
+  <path d="M185 139 H235" class="arrow"/>
+  <path d="M415 139 H465" class="arrow"/>
+  <path d="M645 139 H695" class="arrow"/>
+
+  <text x="210" y="126" text-anchor="middle">T(−p)</text>
+  <text x="440" y="126" text-anchor="middle">R(θ)</text>
+  <text x="670" y="126" text-anchor="middle">T(p)</text>
+
+  <text x="115" y="261" text-anchor="middle">
+    x = (4,1)
+  </text>
+  <text x="345" y="261" text-anchor="middle">
+    x−p = (2,0)
+  </text>
+  <text x="575" y="261" text-anchor="middle">
+    R(x−p) = (0,2)
+  </text>
+  <text x="805" y="261" text-anchor="middle">
+    x′ = (2,3)
+  </text>
+
+  <rect x="220" y="282" width="480" height="32"
+        rx="5" fill="#f1f5f9"/>
+
+  <text x="460" y="304" text-anchor="middle"
+        font-size="17">
+    H = T(p) R(θ) T(−p)
+  </text>
+</svg>

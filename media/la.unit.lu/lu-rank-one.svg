@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="920" height="350"
+     viewBox="0 0 920 350"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">LU分解中的逐个秩一扣除</title>
+  <desc id="desc">
+    原矩阵三行为2、4、2；4、11、7；2、7、9。
+    第一轮提取列向量(1,2,1)与行向量(2,4,2)的外积。
+    从原矩阵减去该外积后，第一行和第一列为零，
+    剩余右下角矩阵的两行为3、3与3、7。
+    后续消元继续对这个二阶矩阵进行秩一扣除。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        text-anchor: middle;
+        fill: #334155;
+      }
+      .title { font-size: 21px; font-weight: 700; }
+      .heading { font-size: 16px; font-weight: 600; }
+      .number {
+        font-family: "Cambria Math", "Times New Roman", serif;
+        font-size: 23px;
+      }
+      .math {
+        font-family: "Cambria Math", "Times New Roman", serif;
+        font-size: 19px;
+      }
+      .note { font-size: 13px; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; }
+      .blue { fill: #dbeafe; stroke: #93c5fd; }
+      .green { fill: #d1fae5; stroke: #6ee7b7; }
+      .neutral { fill: #e2e8f0; }
+      .zero { fill: #94a3b8; }
+      .blue-text { fill: #1d4ed8; }
+      .green-text { fill: #047857; }
+      .bracket {
+        fill: none;
+        stroke: #475569;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+    </style>
+  </defs>
+
+  <text class="title" x="460" y="28">
+    消元的一轮操作：扣除一个秩一矩阵
+  </text>
+
+  <!-- Original matrix -->
+  <g transform="translate(10 0)">
+    <rect class="panel" x="0" y="48"
+          width="220" height="251" rx="10"/>
+
+    <text class="heading" x="110" y="76">原矩阵 A</text>
+
+    <rect class="blue" x="43" y="98"
+          width="135" height="42" rx="4"/>
+    <rect class="blue" x="43" y="140"
+          width="45" height="84" rx="4"/>
+
+    <path class="bracket"
+          d="M38 96 H30 V226 H38
+             M183 96 H191 V226 H183"/>
+
+    <text class="number" x="65" y="127">2</text>
+    <text class="number" x="110" y="127">4</text>
+    <text class="number" x="155" y="127">2</text>
+
+    <text class="number" x="65" y="169">4</text>
+    <text class="number" x="110" y="169">11</text>
+    <text class="number" x="155" y="169">7</text>
+
+    <text class="number" x="65" y="211">2</text>
+    <text class="number" x="110" y="211">7</text>
+    <text class="number" x="155" y="211">9</text>
+
+    <text class="note" x="110" y="252">主元 p₁ = 2</text>
+    <text class="note" x="110" y="275">第一列与第一行确定外积</text>
+  </g>
+
+  <text class="number" x="250" y="172">−</text>
+
+  <!-- Outer product -->
+  <g transform="translate(270 0)">
+    <rect class="panel" x="0" y="48"
+          width="380" height="251" rx="10"/>
+
+    <text class="heading" x="190" y="76">
+      第一轮的秩一贡献
+    </text>
+
+    <!-- Column of L -->
+    <rect class="blue" x="21" y="96"
+          width="42" height="104" rx="4"/>
+
+    <path class="bracket"
+          d="M17 95 H11 V201 H17
+             M67 95 H73 V201 H67"/>
+
+    <text class="number" x="42" y="121">1</text>
+    <text class="number" x="42" y="156">2</text>
+    <text class="number" x="42" y="191">1</text>
+
+    <!-- Row of U -->
+    <rect class="blue" x="91" y="128"
+          width="93" height="39" rx="4"/>
+
+    <path class="bracket"
+          d="M87 126 H81 V169 H87
+             M188 126 H194 V169 H188"/>
+
+    <text class="number" x="107" y="155">2</text>
+    <text class="number" x="138" y="155">4</text>
+    <text class="number" x="169" y="155">2</text>
+
+    <text class="math" x="210" y="155">=</text>
+
+    <!-- Computed outer product -->
+    <rect class="blue" x="228" y="96"
+          width="135" height="126" rx="4"/>
+
+    <path class="bracket"
+          d="M224 94 H218 V224 H224
+             M367 94 H373 V224 H367"/>
+
+    <text class="number" x="250" y="125">2</text>
+    <text class="number" x="295" y="125">4</text>
+    <text class="number" x="340" y="125">2</text>
+
+    <text class="number" x="250" y="167">4</text>
+    <text class="number" x="295" y="167">8</text>
+    <text class="number" x="340" y="167">4</text>
+
+    <text class="number" x="250" y="209">2</text>
+    <text class="number" x="295" y="209">4</text>
+    <text class="number" x="340" y="209">2</text>
+
+    <text class="math blue-text" x="42" y="245">l₁</text>
+    <text class="math blue-text" x="138" y="245">u₁ᵀ</text>
+    <text class="math blue-text" x="295" y="245">l₁u₁ᵀ</text>
+
+    <text class="note" x="190" y="275">
+      L 的第一列 × U 的第一行
+    </text>
+  </g>
+
+  <text class="number" x="670" y="172">=</text>
+
+  <!-- Remaining matrix -->
+  <g transform="translate(690 0)">
+    <rect class="panel" x="0" y="48"
+          width="220" height="251" rx="10"/>
+
+    <text class="heading" x="110" y="76">剩余矩阵</text>
+
+    <rect class="neutral" x="43" y="98"
+          width="135" height="42" rx="4"/>
+    <rect class="neutral" x="43" y="140"
+          width="45" height="84" rx="4"/>
+    <rect class="green" x="88" y="140"
+          width="90" height="84" rx="4"/>
+
+    <path class="bracket"
+          d="M38 96 H30 V226 H38
+             M183 96 H191 V226 H183"/>
+
+    <text class="number zero" x="65" y="127">0</text>
+    <text class="number zero" x="110" y="127">0</text>
+    <text class="number zero" x="155" y="127">0</text>
+
+    <text class="number zero" x="65" y="169">0</text>
+    <text class="number" x="110" y="169">3</text>
+    <text class="number" x="155" y="169">3</text>
+
+    <text class="number zero" x="65" y="211">0</text>
+    <text class="number" x="110" y="211">3</text>
+    <text class="number" x="155" y="211">7</text>
+
+    <text class="note green-text" x="110" y="252">
+      下一轮待消元部分
+    </text>
+    <text class="note" x="110" y="275">
+      对右下角继续进行同类操作
+    </text>
+  </g>
+
+  <text class="math" x="460" y="330">
+    A = l₁u₁ᵀ + l₂u₂ᵀ + l₃u₃ᵀ = LU
+  </text>
+
+</svg>

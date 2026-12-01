@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="双教材线性代数在线知识库：Strang 与同济对照阅读，94 篇作者正文与 376 个候选任务。默认不选择任何复习任务。" />
+    <title>BetterLA · 双教材线性代数知识库</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+    <!-- MathJax 配置必须先于 tex-svg.js 执行：它只负责挂 window.MathJax，
+         体积很小，用同步脚本保证顺序（defer 与 module 的执行次序不可依赖）。 -->
+    <script src="./js/mathjax-config.js"></script>
+    <script type="module" src="./js/main.js"></script>
+    <script defer src="./vendor/mathjax/tex-svg.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+          <span class="burger" aria-hidden="true"></span>
+        </button>
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">LA</span>
+          <span class="brand-text">
+            <strong>BetterLA</strong>
+            <small>双教材线代知识库</small>
+          </span>
+        </a>
+        <form class="searchbar" id="search-form" role="search" autocomplete="off">
+          <svg class="searchbar-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.8 12.8 17 17"></path></svg>
+          <input id="search-input" name="q" type="search" placeholder="搜索知识、术语、定理编号…" aria-label="全站搜索" spellcheck="false" />
+          <kbd class="searchbar-kbd" aria-hidden="true">/</kbd>
+        </form>
+        <div class="top-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"></path></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path></svg>
+          </button>
+          <a class="selection-link" href="#/selection" aria-label="选择与同步">
+            <span class="selection-dot" aria-hidden="true"></span>
+            <span class="selection-label">选择</span>
+            <span class="selection-count" id="selection-count">0</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="scrim" id="scrim" hidden></div>
+        <aside class="sidebar" id="sidebar" aria-label="教材目录"></aside>
+        <main class="main" id="main" tabindex="-1">
+          <noscript>
+            <div class="notice notice-warn">本站需要 JavaScript 才能渲染正文与公式。请启用后重新载入；内容本身是静态 JSON，可直接下载。</div>
+          </noscript>
+        </main>
+        <aside class="rail" id="rail" aria-label="页内索引与关联"></aside>
+      </div>
+
+      <footer class="site-footer">
+        <p>
+          <strong>BetterLA</strong> · 作者草稿快照 · 数学内容由作者维护，开发侧不改写正文。
+        </p>
+        <p class="footer-links">
+          <a href="#/topics">主题索引</a>
+          <a href="#/tools">同济定理工具</a>
+          <a href="#/selection">选择与同步</a>
+          <a href="#/about">状态与说明</a>
+        </p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="help-dialog" id="help-dialog">
+      <form method="dialog" class="help-head">
+        <h2>键盘与阅读</h2>
+        <button class="icon-button" value="close" aria-label="关闭">×</button>
+      </form>
+      <dl class="keymap">
+        <dt><kbd>/</kbd></dt><dd>聚焦全站搜索</dd>
+        <dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>下一篇 / 上一篇</dd>
+        <dt><kbd>T</kbd></dt><dd>切换深浅色</dd>
+        <dt><kbd>Esc</kbd></dt><dd>关闭目录或对话框</dd>
+        <dt><kbd>?</kbd></dt><dd>打开本帮助</dd>
+      </dl>
+      <p class="muted">所有候选任务默认未选。阅读或查阅关联知识不会自动创建复习任务。</p>
+    </dialog>
+  </body>
+</html>

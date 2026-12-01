@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="840" height="330"
+     viewBox="0 0 840 330"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">从元素、行向量与列向量三个角度观察矩阵</title>
+  <desc id="desc">
+    同一个二行三列矩阵，第一行为1、3、2，第二行为2、1、4。
+    左图突出第二行第三列的元素4；
+    中图按照两条行向量组织矩阵；
+    右图按照三个列向量组织矩阵。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .title { font-size: 21px; font-weight: 700; }
+      .heading { font-size: 17px; font-weight: 600; }
+      .number {
+        font-family: "Cambria Math", "Times New Roman", serif;
+        font-size: 25px;
+      }
+      .math {
+        font-family: "Cambria Math", "Times New Roman", sans-serif;
+        font-size: 17px;
+      }
+      .note { font-size: 13px; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; }
+      .bracket {
+        fill: none;
+        stroke: #475569;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .blue { fill: #dbeafe; stroke: #93c5fd; }
+      .green { fill: #d1fae5; stroke: #6ee7b7; }
+      .purple { fill: #ede9fe; stroke: #c4b5fd; }
+      .orange { fill: #ffedd5; stroke: #fb923c; }
+    </style>
+
+    <g id="matrix">
+      <path class="bracket"
+            d="M53 112 H44 V205 H53
+               M207 112 H216 V205 H207"/>
+      <text class="number" x="80" y="145">1</text>
+      <text class="number" x="130" y="145">3</text>
+      <text class="number" x="180" y="145">2</text>
+      <text class="number" x="80" y="188">2</text>
+      <text class="number" x="130" y="188">1</text>
+      <text class="number" x="180" y="188">4</text>
+    </g>
+  </defs>
+
+  <text class="title" x="420" y="29">
+    同一个矩阵，三种阅读方式
+  </text>
+
+  <g transform="translate(10 0)">
+    <rect class="panel" x="0" y="48"
+          width="260" height="245" rx="10"/>
+
+    <text class="heading" x="130" y="77">
+      元素视角
+    </text>
+
+    <text class="note" x="80" y="103">j=1</text>
+    <text class="note" x="130" y="103">j=2</text>
+    <text class="note" x="180" y="103">j=3</text>
+
+    <text class="note" x="23" y="139">i=1</text>
+    <text class="note" x="23" y="182">i=2</text>
+
+    <rect class="orange" x="158" y="158"
+          width="44" height="40" rx="5"/>
+
+    <use href="#matrix"/>
+
+    <text class="math" x="130" y="239">a₂₃ = 4</text>
+    <text class="note" x="130" y="265">
+      先确定行号，再确定列号
+    </text>
+  </g>
+
+  <g transform="translate(290 0)">
+    <rect class="panel" x="0" y="48"
+          width="260" height="245" rx="10"/>
+
+    <text class="heading" x="130" y="77">
+      行向量视角
+    </text>
+
+    <rect class="blue" x="56" y="115"
+          width="148" height="39" rx="5"/>
+
+    <rect class="green" x="56" y="158"
+          width="148" height="40" rx="5"/>
+
+    <use href="#matrix"/>
+
+    <text class="math" x="130" y="229">
+      r₁ = (1, 3, 2)
+    </text>
+    <text class="math" x="130" y="251">
+      r₂ = (2, 1, 4)
+    </text>
+    <text class="note" x="130" y="277">
+      2 个具有 3 个分量的向量
+    </text>
+  </g>
+
+  <g transform="translate(570 0)">
+    <rect class="panel" x="0" y="48"
+          width="260" height="245" rx="10"/>
+
+    <text class="heading" x="130" y="77">
+      列向量视角
+    </text>
+
+    <rect class="blue" x="58" y="115"
+          width="44" height="83" rx="5"/>
+    <rect class="green" x="108" y="115"
+          width="44" height="83" rx="5"/>
+    <rect class="purple" x="158" y="115"
+          width="44" height="83" rx="5"/>
+
+    <use href="#matrix"/>
+
+    <text class="math" x="80" y="224">c₁</text>
+    <text class="math" x="130" y="224">c₂</text>
+    <text class="math" x="180" y="224">c₃</text>
+
+    <text class="math" x="130" y="248">
+      A = [c₁ c₂ c₃]
+    </text>
+    <text class="note" x="130" y="277">
+      3 个具有 2 个分量的向量
+    </text>
+  </g>
+
+  <text class="note" x="420" y="316">
+    矩阵尺寸始终为 2 × 3；改变观察方式，不改变矩阵本身。
+  </text>
+
+</svg>

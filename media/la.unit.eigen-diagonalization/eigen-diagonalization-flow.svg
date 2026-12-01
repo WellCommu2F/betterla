@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="350"
+     viewBox="0 0 900 350"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">对角化是特征向量基下的独立缩放</title>
+  <desc id="desc">
+    矩阵A的两行为2、1与0、3。
+    特征向量分别为(1,0)和(1,1)，
+    对应特征值2和3。
+    输入向量x=(2,1)，
+    经S逆转换为特征坐标(1,1)，
+    再由对角矩阵缩放为(2,3)，
+    最后由S转换回原坐标(5,3)，即Ax。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .title { font-size: 21px; font-weight: 700; }
+      .heading { font-size: 16px; font-weight: 600; }
+      .math {
+        font-family: "Cambria Math", "Times New Roman", serif;
+        font-size: 19px;
+      }
+      .number { font-size: 24px; }
+      .note { font-size: 13px; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; }
+      .blue { fill: #dbeafe; stroke: #93c5fd; }
+      .green { fill: #d1fae5; stroke: #6ee7b7; }
+      .blue-text { fill: #1d4ed8; }
+      .green-text { fill: #047857; }
+      .arrow {
+        stroke: #64748b;
+        stroke-width: 1.6;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .bracket {
+        stroke: #475569;
+        stroke-width: 1.5;
+        fill: none;
+      }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+    <g id="vector-bracket">
+      <path class="bracket"
+            d="M-25 -12 H-32 V66 H-25
+               M25 -12 H32 V66 H25"/>
+    </g>
+  </defs>
+
+  <text class="title" x="450" y="28">
+    对角化：换到特征向量基，再分别缩放
+  </text>
+
+  <text class="note" x="450" y="53">
+    v₁ = (1,0)ᵀ，v₂ = (1,1)ᵀ；对应特征值分别为 2、3
+  </text>
+
+  <!-- Original coordinates -->
+  <g transform="translate(15 0)">
+    <rect class="panel" x="0" y="110"
+          width="160" height="176" rx="9"/>
+    <text class="heading" x="80" y="135">原坐标 x</text>
+    <g transform="translate(80 155)">
+      <use href="#vector-bracket"/>
+      <text class="number" x="0" y="15">2</text>
+      <text class="number" x="0" y="51">1</text>
+    </g>
+    <text class="note" x="80" y="252">
+      标准坐标表示
+    </text>
+  </g>
+
+  <!-- Coordinate transformation -->
+  <path class="arrow" d="M181 195 H243"/>
+  <text class="math" x="212" y="177">S⁻¹</text>
+  <text class="note" x="212" y="220">换基</text>
+
+  <!-- Eigenvector coordinates -->
+  <g transform="translate(250 0)">
+    <rect class="panel" x="0" y="110"
+          width="160" height="176" rx="9"/>
+    <text class="heading" x="80" y="135">特征坐标 c</text>
+    <g transform="translate(80 155)">
+      <rect class="blue" x="-22" y="-10"
+            width="44" height="36" rx="4"/>
+      <rect class="green" x="-22" y="27"
+            width="44" height="36" rx="4"/>
+      <use href="#vector-bracket"/>
+      <text class="number blue-text" x="0" y="15">1</text>
+      <text class="number green-text" x="0" y="51">1</text>
+    </g>
+    <text class="math" x="80" y="252">x = v₁ + v₂</text>
+  </g>
+
+  <!-- Diagonal scaling -->
+  <path class="arrow" d="M416 195 H478"/>
+  <text class="math" x="447" y="163">Λ</text>
+  <text class="note blue-text" x="447" y="181">×2</text>
+  <text class="note green-text" x="447" y="220">×3</text>
+
+  <!-- Scaled eigenvector coordinates -->
+  <g transform="translate(485 0)">
+    <rect class="panel" x="0" y="110"
+          width="160" height="176" rx="9"/>
+    <text class="heading" x="80" y="135">缩放后的坐标</text>
+    <g transform="translate(80 155)">
+      <rect class="blue" x="-22" y="-10"
+            width="44" height="36" rx="4"/>
+      <rect class="green" x="-22" y="27"
+            width="44" height="36" rx="4"/>
+      <use href="#vector-bracket"/>
+      <text class="number blue-text" x="0" y="15">2</text>
+      <text class="number green-text" x="0" y="51">3</text>
+    </g>
+    <text class="math" x="80" y="252">Λc</text>
+  </g>
+
+  <!-- Restore coordinates -->
+  <path class="arrow" d="M651 195 H713"/>
+  <text class="math" x="682" y="177">S</text>
+  <text class="note" x="682" y="220">恢复</text>
+
+  <!-- Output in original coordinates -->
+  <g transform="translate(720 0)">
+    <rect class="panel" x="0" y="110"
+          width="165" height="176" rx="9"/>
+    <text class="heading" x="82" y="135">输出 Ax</text>
+    <g transform="translate(82 155)">
+      <use href="#vector-bracket"/>
+      <text class="number" x="0" y="15">5</text>
+      <text class="number" x="0" y="51">3</text>
+    </g>
+    <text class="math" x="82" y="252">
+      2v₁ + 3v₂
+    </text>
+  </g>
+
+  <!-- Direct action -->
+  <path class="arrow" d="M95 102 V80 H802 V102"/>
+  <rect x="411" y="68" width="78" height="24"
+        rx="5" fill="#ffffff"/>
+  <text class="math" x="450" y="86">A</text>
+
+  <text class="math" x="450" y="318">
+    Ax = SΛS⁻¹x
+  </text>
+  <text class="note" x="450" y="339">
+    原矩阵的作用不变；改变的是描述这一作用的坐标系统。
+  </text>
+</svg>
