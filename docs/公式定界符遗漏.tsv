@@ -1,0 +1,116 @@
+unit_id	字段	任务或小节	触发片段	原文（截断）
+la.unit.pseudoinverse-properties	body	应用与分解	^{	关联矩阵 E 的 E⁺b 给最小范数最小二乘顶点势（消除每连通分量的常数自由度）；E E⁺ 给可由势差产生的边向量投影。极分解 A=QS 中 S=(AᵀA)^{1/2} 半正定，Q
+la.unit.positive-factorization	body	分解与平方根	^{	S 正定时 LDLᵀ 的 D 对角全正，令 R=D^{1/2}Lᵀ，得 S=RᵀR，R 上三角且对角正，为唯一 Cholesky 因子。谱分解 S=QΛQᵀ 则 S^{1/2}=Q
+la.unit.complex-linear	body	复数与内积	^{	z=a+ib，i²=−1，共轭 z̄=a−ib，模 |z|=√(a²+b²)。Euler 公式 e^{iθ}=cosθ+i sinθ，复数乘法可解释为模相乘、辐角相加。实系数多项式
+la.unit.fourier	body	统一约定	^{	令 ω=e^{−2πi/n}，索引 j,k=0,…,n−1，F_{kj}=ω^{kj}，DFT 为 y=Fx，逆 x=F*y/n；F/√n 为酉矩阵。不同教材可能采用相反指数号或单
+la.unit.fourier	body	循环结构与卷积	_{	定义循环移位 (Px)_j=x_{j−1 mod n}，其 Fourier 基向量 v_k 的分量 ω^{−kj}，Pv_k=ω^kv_k。循环矩阵 C=Σ_jc_jP^j，因此共
+la.unit.fourier	body	FFT	_{	n 偶数时把 DFT 和按偶数、奇数索引分成两个 n/2 点 DFT：y_k=E_k+ω^kO_k，y_{k+n/2}=E_k−ω^kO_k（k<n/2）。对 n 为2的幂递归给 
+la.unit.continuous-systems	body	指数解与初值	^{	u′=Au 若 Ax=λx，则 e^{λt}x 满足方程；A 可对角化时 u(t)=Σcᵢe^{λᵢt}xᵢ，由 u(0) 决定系数。矩阵指数 e^{At}=Σ_{k≥0}tᵏAᵏ
+la.unit.continuous-systems	body	高阶方程与振动	^{	二阶常系数 y″+ay′+by=0 令 u=(y,y′)ᵀ，u′=[[0,1],[−b,−a]]u。特征方程 λ²+aλ+b=0。a=0,b>0 时 λ=±i√b，实解为正弦余弦；
+la.unit.continuous-systems	body	特殊矩阵指数及非齐次	^{	Nᵏ=0 时 e^{Nt} 级数在 k−1 阶截断；Jordan 块 λI+N 的指数 e^{λt}e^{Nt}。P²=P 时 e^{Pt}=I+(e^t−1)P。非齐次 u′=A
+la.unit.system-stability	body	保持几何与 PDE	^{	若 Aᵀ=−A，则 (e^{At})ᵀe^{At}=e^{−At}e^{At}=I，保持长度。Cayley 变换 (I−hA/2)⁻¹(I+hA/2) 同样正交，由转置及可交换因子
+la.unit.svd	body	广义逆	_{	A⁺=VΣ⁺Uᵀ=Σ_{i≤r}(1/σᵢ)vᵢuᵢᵀ，由四条件直接验证。b 的左零空间成分被忽略，正奇异方向对应系数 uᵢᵀb/σᵢ；小奇异值可能放大误差。
+la.unit.singular-values	body	变分刻画	_{	σ₁=max_{||x||=1}||Ax||，由 x 在 V 基下展开并使用勾股得到；限制 x 与前 k−1 个右奇异向量正交，最大值为 σₖ。若 λ 是方阵 A 的复特征值，则 
+la.unit.singular-values	body	矩阵范数	^{	谱范数 ||A||₂=σ₁；Frobenius 范数 ||A||_F=(Σaᵢⱼ²)^{1/2}=(Σσᵢ²)^{1/2}；核范数 ||A||_*=Σσᵢ。这些都在左右正交变换下不
+la.unit.low-rank	body	截断与最优性	_{	Aₖ=Σ_{i=1}^kσᵢuᵢvᵢᵀ，k≤r。Eckart–Young–Mirsky 定理：在谱、Frobenius、核范数等酉不变范数下，Aₖ 是秩≤k 的一个最佳逼近；误差分
+la.unit.pca	body	数据约定与中心化	^{	将 n 个样本作为数据矩阵 X∈R^{d×n} 的列，减去样本均值 μ 得中心化 Z=X−μ1ᵀ。样本协方差 S=ZZᵀ/(n−1)（n≥2）。若 Z=UΣVᵀ，则 S=U(ΣΣᵀ
+la.unit.pca	body	方差解释	_{	总方差 tr S=Σλᵢ，亦为 ||Z||_F²/(n−1)。非零总方差时前 k 个成分的解释方差比例为 Σ_{i≤k}λᵢ/Σλᵢ。碎石图画排序特征值，拐点可辅助选择 k，但不是
+la.unit.map-examples	body	微分积分的矩阵	^{	取 Pₙ 标准基 1,t,…,tⁿ，D:Pₙ→Pₙ₋₁ 的第 j 列记录 tʲ 的导数 j t^{j−1}（j 从0起），核为常数、像为 Pₙ₋₁。若 I 为从0开始积分，则 DI
+la.unit.map-examples	body	插值基	_{	n+1 个互异节点 tⱼ 给 Lagrange 基 ℓⱼ(t)=∏_{k≠j}(t−tₖ)/(tⱼ−tₖ)，满足 ℓⱼ(tᵢ)=δᵢⱼ。其独立性由节点取值证明，数量 n+1 等于空
+la.unit.jordan	body	相似分类与核的增长	_{	某 λ 的块数为 dim ker(A−λI)，该 λ 所有块大小之和为其代数重数。令 d_j=dim ker(A−λI)^j，d₀=0，则 d_j−d_{j−1} 等于尺寸≥j 的
+la.unit.jordan	body	计算	_{	J^m=Σ_{j=0}^{min(m,k−1)} C(m,j) λ^{m−j}N^j；指数 e^{tJ}=e^{tλ}Σ_{j=0}^{k−1}t^jN^j/j!。幂零矩阵的最小幂
+la.unit.function-bases	body	正交投影与 Fourier	^{	在有限标准正交函数组 φⱼ 上，最佳平方积分误差近似为 Σ⟨φⱼ,f⟩φⱼ。非单位正交基需除以 ||φⱼ||²。周期区间 [−π,π] 的复 Fourier 系数 c_k=(1/2
+la.unit.function-bases	body	正交多项式	^{	Legendre 多项式来自 [−1,1] 上权1 的单项式 Gram–Schmidt，常规前三项为 1,t,(3t²−1)/2（归一化另定）。Chebyshev 多项式 T_k(
+la.unit.gradient-methods	body	迭代与适用条件	_{	Newton 优化步为解 H_k p_k=−g_k，再取 x_{k+1}=x_k+p_k；局部非退化极小点附近、Hessian 足够光滑且初值足够接近时可二次收敛。Hessian 
+la.unit.gradient-methods	body	二次模型的谱分析	_{	对 S 正定二次函数，令误差 e_k=x_k−x_*，则 e_{k+1}=(I−sS)e_k。每个特征方向乘 1−sλ_i，故固定步长收敛当且仅当 0<s<2/λ_max；最佳最坏
+la.unit.gradient-methods	body	加速方法	_{	重球动量法 x_{k+1}=x_k−s∇f(x_k)+β(x_k−x_{k−1})。对每个二次特征方向，误差满足 e_{k+1}=(1+β−sλ)e_k−βe_{k−1}，可由二阶
+la.unit.learning-derivatives	body	仿射层与逐元素激活	_{	z=Av+b，w=φ(z)，对可微点 J_φ=D=diag(φ′(z_i))。Kronecker delta δ_ij 在 i=j 时1，否则0，∂z_i/∂b_j=δ_ij，∂z
+la.unit.norms	body	范数及常见形式	^{	范数满足非负且仅零向量取零、绝对齐次、三角不等式。p≥1 时 ||x||_p=(Σ|x_i|^p)^{1/p}，p=1 单位球为菱形/交叉多面体，p=2 为欧氏球，p=∞ 为 ma
+la.unit.inequality-constraints	body	鞍点及对偶	_{	对固定 x，若有 g_i>0 或等式违背，sup_{λ,μ≥0} L=+∞；可行点的上确界为 f。对固定乘子，inf_x L 给原问题的下界。一般 sup_y inf_x L≤in
+la.unit.relu-regions	body	超平面排列	_{	n 个超平面在 Rᵈ 处于一般位置（适当独立相交、无额外共交）时区域数 R(n,d)=Σ_{j=0}^d C(n,j)。添加第 n 个超平面时，它被先前超平面的交截划为 R(n−1
+la.unit.relu-regions	body	参数与表达	_{	宽度 n_l 的全连接层接前一宽度 n_{l−1}，含权重 n_l n_{l−1} 及偏置 n_l，共 n_l(n_{l−1}+1) 参数。深度与宽度都可增加表达力，但参数数量、区
+la.unit.structured-learning	body	卷积层的矩阵结构	_{	一维离散卷积 y_i=Σ_j k_j x_{i−j}（超出边界按选定规则处理）可写为矩阵乘法，同一卷积核权重沿对角线复用，产生 Toeplitz 型矩阵。二维卷积常对应分块 Toe
+la.unit.structured-learning	body	Softmax 与交叉熵	^{	给定 logits z，p_i=e^{z_i}/Σe^{z_j}，输出正概率且和为1。减去同一常数（例如最大值）不改变结果，可改善数值稳定性。对目标概率向量 y，交叉熵 L=−Σy
+la.unit.probability-statistics	body	分布及标准化	_{	连续分布密度 p≥0 且积分1，CDF F(x)=∫_{−∞}^x p(t)dt，概率为区间积分；E[X]=∫xp(x)dx，二阶矩类似。均匀 U(a,b) 密度 1/(b−a)，
+la.unit.probability-statistics	body	大数与中心极限	^{	独立同分布且有限期望时，大数定律说明样本均值趋于总体均值（弱/强版本有对应假设）。独立同分布且 0<σ²<∞ 时，中心极限定理为 √N(x̄−μ)/σ 在分布上趋于 N(0,1)，
+la.unit.decomposition-index	body	极分解	^{	令 A=U_rΣ_rV_rᵀ，S=(AᵀA)^{1/2}=V_rΣ_rV_rᵀ，Q=U_rV_rᵀ，则 A=QS。Q 是在行空间上等距、在零空间上为零的部分等距映射；若 A 为可逆
+la.unit.matrix-degrees-freedom	body	张量分解	_{	高阶数组 T_{ijk} 可表示三阶张量的坐标；秩一张量为 a⊗b⊗c，元素 a_i b_j c_k。CP 分解写 T≈Σ_{s=1}^r a_s⊗b_s⊗c_s，最少项数定义 C
+la.unit.positive-factorization	task.answer	la.task.positive-factorization.01	^{	D>0 时 R=D^{1/2}Lᵀ，S=RᵀR。
+la.unit.positive-factorization	task.grading	la.task.positive-factorization.01	^{	D>0 时 R=D^{1/2}Lᵀ，S=RᵀR
+la.unit.positive-factorization	task.answer	la.task.positive-factorization.03	^{	ST 与 S^{1/2}TS^{1/2} 相似，后者对称正定。
+la.unit.positive-factorization	task.grading	la.task.positive-factorization.03	^{	ST 与 S^{1/2}TS^{1/2} 相似，后者对称正定
+la.unit.continuous-systems	task.answer	la.task.continuous-systems.01	^{	u(t)=e^{At}u₀，由级数求导验证，不要求 A 可对角化。
+la.unit.continuous-systems	task.grading	la.task.continuous-systems.01	^{	u(t)=e^{At}u₀，由级数求导验证，不要求 A 可对角化
+la.unit.continuous-systems	task.question	la.task.continuous-systems.03	^{	何时可以将 e^{A+B} 写成 e^Ae^B？
+la.unit.continuous-systems	task.answer	la.task.continuous-systems.04	^{	e^{At}u₀+∫₀ᵗe^{A(t−s)}f(s)ds。
+la.unit.continuous-systems	task.grading	la.task.continuous-systems.04	^{	e^{At}u₀+∫₀ᵗe^{A(t−s)}f(s)ds
+la.unit.system-stability	task.answer	la.task.system-stability.03	^{	转置为 e^{−At}，与 e^{At} 相乘为 I。
+la.unit.system-stability	task.grading	la.task.system-stability.03	^{	转置为 e^{−At}，与 e^{At} 相乘为 I
+la.unit.singular-values	task.answer	la.task.singular-values.01	_{	σ₁=max_{||x||=1}||Ax||，即谱范数。
+la.unit.singular-values	task.grading	la.task.singular-values.01	_{	σ₁=max_{||x||=1}||Ax||，即谱范数
+la.unit.low-rank	task.answer	la.task.low-rank.01	_{	分别 σ_{k+1} 和尾部奇异值平方和开根。
+la.unit.low-rank	task.grading	la.task.low-rank.01	_{	分别 σ_{k+1} 和尾部奇异值平方和开根
+la.unit.low-rank	task.question	la.task.low-rank.02	_{	为什么秩≤k 的任意近似的谱范数误差至少 σ_{k+1}？
+la.unit.low-rank	task.answer	la.task.low-rank.02	_{	在前 k+1 右奇异方向的空间内，近似矩阵必有非零核向量，原矩阵在该空间的最小伸缩为 σ_{k+1}。
+la.unit.low-rank	task.grading	la.task.low-rank.02	_{	在前 k+1 右奇异方向的空间内，近似矩阵必有非零核向量，原矩阵在该空间的最小伸缩为 σ_{k+1}
+la.unit.jordan	task.answer	la.task.jordan.02	_{	d_j−d_{j−1} 等于 λ 的大小≥j 的块数，再作差得各尺寸个数。
+la.unit.jordan	task.grading	la.task.jordan.02	_{	d_j−d_{j−1} 等于 λ 的大小≥j 的块数，再作差得各尺寸个数
+la.unit.jordan	task.answer	la.task.jordan.04	^{	J=λI+N，e^{tJ}=e^{tλ}Σ_{j=0}^{k−1}t^jN^j/j!。
+la.unit.jordan	task.grading	la.task.jordan.04	^{	J=λI+N，e^{tJ}=e^{tλ}Σ_{j=0}^{k−1}t^jN^j/j!
+la.unit.function-bases	task.answer	la.task.function-bases.02	^{	G_ij=∫₀¹t^{i+j}dt=1/(i+j+1)，索引从0。
+la.unit.function-bases	task.grading	la.task.function-bases.02	^{	G_ij=∫₀¹t^{i+j}dt=1/(i+j+1)，索引从0
+la.unit.function-bases	task.answer	la.task.function-bases.03	^{	Legendre 权1；Chebyshev 权 (1−t²)^{−1/2}，均在 [−1,1]。
+la.unit.function-bases	task.grading	la.task.function-bases.03	^{	Chebyshev 权 (1−t²)^{−1/2}，均在 [−1,1]
+la.unit.learning-derivatives	task.answer	la.task.learning-derivatives.01	_{	J_{G∘F}=J_G(F(x))J_F(x)。
+la.unit.learning-derivatives	task.grading	la.task.learning-derivatives.01	_{	J_{G∘F}=J_G(F(x))J_F(x)
+la.unit.norms	task.answer	la.task.norms.02	^{	取两个不同坐标单位向量，和的量为 2^{1/p}>2，违反三角不等式。
+la.unit.norms	task.grading	la.task.norms.02	^{	取两个不同坐标单位向量，和的量为 2^{1/p}>2，违反三角不等式
+la.unit.relu-regions	task.answer	la.task.relu-regions.02	_{	R(n,d)=R(n−1,d)+R(n−1,d−1)=Σ_{j=0}^d C(n,j)，一般位置不可省略。
+la.unit.relu-regions	task.grading	la.task.relu-regions.02	_{	R(n,d)=R(n−1,d)+R(n−1,d−1)=Σ_{j=0}^d C(n,j)，一般位置不可省略
+la.unit.structured-learning	task.answer	la.task.structured-learning.02	^{	p_i=e^{z_i}/Σe^{z_j}；可从全部 logits 减去最大值。
+la.unit.structured-learning	task.grading	la.task.structured-learning.02	^{	p_i=e^{z_i}/Σe^{z_j}
+la.unit.decomposition-index	task.answer	la.task.decomposition-index.02	^{	S=(AᵀA)^{1/2}；Q 在行空间上等距，秩亏时正交扩充可能不唯一。
+la.unit.decomposition-index	task.grading	la.task.decomposition-index.02	^{	S=(AᵀA)^{1/2}
+la.unit.basis-change	task.answer	la.task.basis-change.01	^{	P的第j列是新基第j个向量b_j在旧基A下的坐标。因为A是一组基，每个b_j都能由A唯一表示，因此每一列系数存在且唯一，整个P也存在且唯一。将两组基按列组成矩阵A和B，得到B=AP
+la.unit.basis-change	task.answer	la.task.basis-change.03	^{	设新坐标为z，则v=Ay=Bz，此处A、B表示有序基向量组。由B=AP得到Ay=APz。因为A是一组基，坐标唯一，所以y=Pz。由于P可逆，得到z=P^{-1}y。P的每一列记录新
+la.unit.basis-change	task.answer	la.task.basis-change.04	^{	基矩阵为A=[[2,1],[0,1]]，B=[[1,3],[1,1]]。求解AP=B得到P=[[0,1],[1,1]]。其逆为[[-1,1],[1,0]]。新坐标为P^{-1}(2
+la.unit.basis-change	task.answer	la.task.basis-change.05	^{	由B=AP、C=BQ可得C=A(PQ)，因此从A直接到C的过渡矩阵是PQ。坐标先从A转换至B需左乘P^{-1}，再从B转换至C需左乘Q^{-1}，所以直接转换矩阵为Q^{-1}P^
+la.unit.basis-change	task.answer	la.task.basis-change.06	^{	说法错误。A与B虽然都是3×2矩阵，不能直接使用普通逆矩阵A^{-1}，但它们各自的列均构成同一个二维空间的基。每个新基向量都能由旧基唯一表示，所以存在唯一的2×2过渡矩阵。由b_
+la.unit.column-space	task.answer	la.task.column-space.04	^{	C(AQ)=C(A)，因为AQ的各列是A的列的线性组合，而A=(AQ)Q^{-1}，故二者互相包含。C(PA)={Pb:b∈C(A)}，一般不等于C(A)。例如A=(1,0)^T，
+la.unit.cr	task.answer	la.task.cr.03	_{	令Q为将主元列按原有次序移到前面、非主元列放到后面的列置换矩阵，则RQ=[I_r F]。令P=Q的逆，则R=[I_r F]P。求解Ax=0时令x=Qy，并把y分成主元变量y_p与自
+la.unit.det-definition	task.answer	la.task.det-definition.05	^{	唯一可能非零的乘积对应完全逆序排列(n,n-1,…,1)。任意两个位置均构成逆序，因此逆序数为n(n-1)/2。行列式等于(-1)^{n(n-1)/2}∏i b_i。当n模4余0或
+la.unit.det-expansion	task.answer	la.task.det-expansion.04	_{	沿第i行展开，有det A(t)=t A_ij+Σ_{k≠j} a_ik A_ik。该行的所有代数余子式在计算时均删除第i行，因此不依赖t；其余行元素固定，其他展开项也都是常数。所
+la.unit.det-product-geometry	task.answer	la.task.det-product-geometry.04	_{	范德蒙德矩阵第i行、第j列为x_j^(i−1)，其行列式等于∏_{i<j}(x_j−x_i)。二阶公式直接成立。归纳时从第n行至第2行依次实施R_k减x_1R_{k−1}，自下而上
+la.unit.det-product-geometry	task.answer	la.task.det-product-geometry.05	_{	令多项式为p(x)=Σ_{k=0}^{n−1}c_k x^k。将p(x_i)=y_i写成关于系数c_k的线性方程组，其系数矩阵的第i行是(1,x_i,…,x_i^(n−1))，即范
+la.unit.det-product-geometry	task.answer	la.task.det-product-geometry.06	_{	沿第k行展开，主对角元a_k对应余子式D_{k−1}，次对角元c_{k−1}对应负的位置符号。其余子式沿最后一列的单非零元展开后等于b_{k−1}D_{k−2}，所以D_k=a_k
+la.unit.dimension-basis	task.answer	la.task.dimension-basis.07	^{	若Σc_iAv_i=0，左乘A^{-1}得到Σc_iv_i=0，由原基线性无关可知全部c_i=0。因此像向量组有n个线性无关向量，由基判据构成R^n的一组基。若A不可逆，则其列空间
+la.unit.eigen-definition	task.answer	la.task.eigen-definition.07	_{	由于tI−A^T=(tI−A)^T，由行列式转置不变性得p_{A^T}(t)=p_A(t)，故转置保持特征多项式。初等行变换不一定保持特征多项式，例如I_2的第一行乘2得到diag
+la.unit.eigen-diagonalization	task.answer	la.task.eigen-diagonalization.01	_{	对特征向量个数s归纳。s=1时由特征向量非零得到结论。假设s−1个不同特征值对应的特征向量无关。若Σ_i c_i v_i=0，两侧作用A后减去原等式的λ_s倍，得到Σ_{i<s} 
+la.unit.eigen-powers	task.question	la.task.eigen-powers.01	_{	设A具有一组由特征向量组成的基。推导离散系统x_{k+1}=Ax_k的完整特征展开，并证明该条件下A的幂趋于零的充要条件。谱半径等于1时，矩阵幂是否一定有界或收敛？
+la.unit.eigen-powers	task.question	la.task.eigen-powers.02	_{	设数列满足u₀=0、u₁=1、u_{k+2}=3u_{k+1}−2u_k。将其转换为一阶矩阵递推，利用特征向量展开推导通项公式，并确定长期占主导地位的特征模态。
+la.unit.eigen-powers	task.answer	la.task.eigen-powers.02	_{	令xₖ=(u_{k+1},uₖ)ᵀ，则x_{k+1}=Axₖ，其中A的两行为(3,−2)、(1,0)。特征多项式为t²−3t+2，两个特征值为2与1，对应特征向量可取v₁=(2,1
+la.unit.eigen-powers	task.answer	la.task.eigen-powers.03	_{	将状态取为(F_{k+1},Fₖ)ᵀ，递推矩阵为两行(1,1)、(1,0)组成的方阵。其特征方程为λ²−λ−1=0，根为φ=(1+√5)/2、ψ=(1−√5)/2，对应特征向量分别
+la.unit.eigen-powers	task.answer	la.task.eigen-powers.06	^{	设p_A(t)=det(tI−A)，定理断言p_A(A)=0。由伴随矩阵恒等式，(tI−A)adj(tI−A)=p_A(t)I。写adj(tI−A)=ΣtʲBⱼ，则左侧为Σ(t^{
+la.unit.eigen-powers	task.answer	la.task.eigen-powers.07	^{	由Cayley–Hamilton定理，(A−3I)²=0。令N=A−3I，则N²=0。由于I与N可交换，使用二项式公式得Aᵏ=(3I+N)ᵏ=3ᵏI+k3^{k−1}N。因此Aᵏ=
+la.unit.gram-schmidt	task.answer	la.task.gram-schmidt.03	_{	采用联合归纳。k=1时b1=a1非零，结论成立。假设前k−1个新向量非零、两两正交且与原前缀张成同一空间W。由b_k=a_k−Σ_{j<k}(b_j^T a_k)/(b_j^T b
+la.unit.independence	task.answer	la.task.independence.02	_{	若向量组相关，则存在不全为零的系数λ_j使Σ_j λ_j a_j=0。选取一个λ_k≠0，移项并除以λ_k，得到a_k=−Σ_{j≠k}(λ_j/λ_k)a_j，因此至少一个向量可
+la.unit.inverse-solving	task.answer	la.task.inverse-solving.01	^{	将全部初等行变换对应的左乘矩阵记为P，则增广矩阵变为[PA|P]。若PA=I，由方阵逆矩阵的唯一性可知P=A^{-1}，因此右块就是逆矩阵。若初始右块为B，相同操作产生[PA|PB
+la.unit.inverse-solving	task.answer	la.task.inverse-solving.02	^{	先得到AXB=D−C，再左乘A^{-1}、右乘B^{-1}，故X=A^{-1}(D−C)B^{-1}。计算时可先令Y=XB，通过增广消元求解AY=D−C，得到Y。再将XB=Y转置为
+la.unit.inverse-solving	task.answer	la.task.inverse-solving.04	^{	若所有对角块可逆，取X=diag(A_1^{-1},…,A_s^{-1})。由分块乘法，DX=XD=I，故X为逆矩阵。反过来，若存在不可逆块A_i，则可取非零向量v使A_i v=0
+la.unit.inverse-solving	task.answer	la.task.inverse-solving.05	^{	令S=I+N+…+N^{k−1}，则(I−N)S=I−N^k=I，且S与I−N均为N的多项式，可以交换，故S=(I−N)^{-1}。将N换为−N即可得到(I+N)^{-1}=I−N
+la.unit.inverse-solving	task.answer	la.task.inverse-solving.06	^{	记R=uv^T，c=v^T u，则R^2=cR。设候选逆为I+αR，计算(I−R)(I+αR)=I+(α−1−αc)R。当c≠1时可取α=1/(1−c)，得到逆矩阵I+uv^T/(
+la.unit.inverse-solving	task.answer	la.task.inverse-solving.07	^{	若r(A)=n，则A*=(det A)A^{-1}，所以r(A*)=n。若r(A)=n−1，则存在非零n−1阶子式，故A*非零，秩至少为1；又AA*=0，由零乘积秩不等式r(A)+
+la.unit.lu	task.answer	la.task.lu.01	_{	第k轮消元可以写成E_k=I−g_k e_k^T，其中g_k的前k个分量为零，其余分量为对应消元乘数。因为e_k^T g_k=0，所以E_k的逆为I+g_k e_k^T。由U=E_
+la.unit.lu	task.answer	la.task.lu.03	_{	设Δ_k为左上角k阶主子矩阵的行列式，Δ_0=1。充要条件是所有Δ_k均非零。必要性：若A=LU且全部主元非零，则左上角子矩阵满足A_k=L_k U_k，所以Δ_k=p_1…p_k
+la.unit.lu	task.answer	la.task.lu.08	_{	第k轮稠密消元主要更新约(n−k)×(n−k)个元素，每个元素需要一次乘法及一次减法。因此分解主要算术量为2Σ_{k=1}^{n−1}(n−k)^2，约为2n^3/3。分解完成后，
+la.unit.matrix-product	task.answer	la.task.matrix-product.01	_{	若 A 为 m×n、B 为 n×p，则 AB 为 m×p，且 (AB)_{ij}=Σ_k a_{ik}b_{kj}。
+la.unit.matrix-product	task.answer	la.task.matrix-product.02	_{	(AB)_{:j}=Σ_k B_{kj}A_{:k}，所以 C(AB)⊆C(A)，进而 r(AB)≤r(A)。
+la.unit.matrix-product	task.answer	la.task.matrix-product.04	_{	AB=Σ_k A_{:k}B_{k:}；每项是外积，各列都是同一向量的倍数，故秩至多为 1。
+la.unit.orthogonal-matrices	task.answer	la.task.orthogonal-matrices.02	^{	Q^T Q=I_k说明Q的列标准正交，因此r(Q)=k且m≥k。当m=k时，Q为可逆方阵，Q^T=Q^{-1}，于是QQ^T=I_m。当m>k时，r(QQ^T)≤k<m，不可能等于
+la.unit.orthogonal-matrices	task.question	la.task.orthogonal-matrices.03	^{	设Q、S为同阶正交矩阵。证明Q的行向量也标准正交，Q^{-1}与QS仍为正交矩阵，并确定det Q的可能取值。
+la.unit.orthogonal-matrices	task.answer	la.task.orthogonal-matrices.03	^{	由Q^T Q=I知Q^{-1}=Q^T，故QQ^T=I，说明Q的行向量也标准正交。因为(Q^{-1})^T Q^{-1}=QQ^T=I，所以Q^{-1}正交。又(QS)^T(QS)
+la.unit.orthogonal-matrices	task.answer	la.task.orthogonal-matrices.08	_{	Hadamard矩阵满足各元素为±1且H^T H=nI_n。令Q=H/√n，则Q^T Q=I_n，因此Q正交。构造K=[H H;H −H]，其元素仍全部为±1。分块计算K^T K得
+la.unit.quadratic-forms	task.answer	la.task.quadratic-forms.02	^{	代入得到f(Cy)=y^T C^T ACy，因此新矩阵B=C^T AC。由A对称可得B^T=C^T A^T C=B；由C及C^T可逆可得r(B)=r(A)。一般合同变换不保持特征值
+la.unit.quadratic-forms	task.answer	la.task.quadratic-forms.07	^{	必要性直接来自惯性定理。充分性：由于两个矩阵同阶，正负惯性指数相同也意味着零系数数量相同。由规范形存在性，可分别取可逆矩阵C、D使C^T AC=D^T BD=J，其中J为同一个规范
+la.unit.quadratic-forms	task.answer	la.task.quadratic-forms.08	^{	矩阵等价为B=PAQ，P、Q可逆，研究输入输出两侧可分别变换的矩阵结构，同型矩阵的完全分类由秩决定。相似为B=C^{-1}AC，研究同一线性作用在不同基下的表示，保持特征值与特征多
+la.unit.space-correspondence	task.answer	la.task.space-correspondence.01	_{	取N(A^T)的一组基y_1,…,y_{m−r}，则Ax=b有解当且仅当所有y_i^T b=0。因为C(A)=N(A^T)^⊥，与基中所有向量正交等价于与整个左零空间正交。左零空间

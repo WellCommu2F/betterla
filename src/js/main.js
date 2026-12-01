@@ -25,6 +25,7 @@ import {
   copyText,
   downloadJson,
   formatDate,
+  markWideMath,
   toast,
   typeset,
   uuid,
@@ -304,7 +305,10 @@ async function renderRoute() {
   updateSelectionCount();
   setupFind();
 
-  await typeset(main);
+  // 右栏「本页」和左栏目录里的节标题也可能带行内公式（已转成 \(...\)），
+  // 只排版 main 会让它们露出反斜杠定界符，所以整页一起排。
+  await typeset(document.body);
+  markWideMath(main);
   scrollToTarget(route);
   setupScrollSpy(route);
 }

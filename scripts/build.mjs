@@ -93,7 +93,11 @@ fs.copyFileSync(path.join(srcDir, "index.html"), path.join(stage, "index.html"))
 
 const vendorDir = path.join(stage, "vendor", "mathjax");
 fs.mkdirSync(vendorDir, { recursive: true });
-fs.copyFileSync(path.join(root, "node_modules", "mathjax", "es5", "tex-svg.js"), path.join(vendorDir, "tex-svg.js"));
+// 用 full 包：正文里有 \boldsymbol / \substack / \dfrac 等需要扩展的命令，
+// 基础包 tex-svg.js 遇到它们会去 input/tex/extensions/ 动态取扩展文件，
+// 而本站只随包发布单文件，取不到就整页排版中断、公式以原始 TeX 显示。
+// full 包把全部 TeX 扩展内联，体积只多约 100KB。
+fs.copyFileSync(path.join(root, "node_modules", "mathjax", "es5", "tex-svg-full.js"), path.join(vendorDir, "tex-svg.js"));
 const mjLicense = path.join(root, "node_modules", "mathjax", "LICENSE");
 if (fs.existsSync(mjLicense)) fs.copyFileSync(mjLicense, path.join(vendorDir, "LICENSE"));
 

@@ -224,7 +224,7 @@ export function renderRail(model, route, merged, acks, ctx) {
               href: `#/unit/${encodeURIComponent(unit.unit_id)}?sec=${i}`,
               "data-sec": String(i),
             },
-            sec.heading
+            headingText(sec.heading)
           )
         )
       );
@@ -253,7 +253,7 @@ export function renderRail(model, route, merged, acks, ctx) {
             "div",
             { class: "source-item" },
             h("span", { class: "book" }, ref.source),
-            h("span", { class: "loc" }, ref.locator),
+            richNode("span", { class: "loc" }, ref.locator),
             ref.pdf_pages?.length ? h("span", { class: "loc" }, `PDF 页 ${ref.pdf_pages.join(", ")}`) : null
           )
         )
@@ -433,7 +433,7 @@ export function renderUnit(model, unit, route, ctx) {
   const article = h("article", { class: "prose", id: "article" });
   unit.sections.forEach((sec, i) => {
     const foldable = isFoldable(sec.heading) && i > 0;
-    const title = h("h2", { class: "sec-title" }, h("span", { class: "sec-num" }, `§${i + 1}`), sec.heading);
+    const title = h("h2", { class: "sec-title" }, h("span", { class: "sec-num" }, `§${i + 1}`), headingText(sec.heading));
     const anchor = h(
       "a",
       {
@@ -463,7 +463,7 @@ export function renderUnit(model, unit, route, ctx) {
         h(
           "summary",
           {},
-          h("span", {}, h("span", { class: "sec-num" }, `§${i + 1}`), sec.heading),
+          h("span", {}, h("span", { class: "sec-num" }, `§${i + 1}`), headingText(sec.heading)),
           h("span", { class: "fold-tag" }, /例/.test(sec.heading) ? "例子 · 展开" : "证明/工具 · 展开")
         ),
         h("div", { class: "fold-body prose" }, body)
@@ -577,7 +577,7 @@ export function renderUnit(model, unit, route, ctx) {
                     onclick: () => document.getElementById(`sec-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
                   },
                   h("span", { class: "page-toc-num" }, `${i + 1}`),
-                  sec.heading
+                  headingText(sec.heading)
                 )
               )
             )
@@ -587,6 +587,23 @@ export function renderUnit(model, unit, route, ctx) {
 
   setTitle(unit.title);
   return pageWrap(head, actions, topPager, pageToc, findBar, draftNotice, article, relations, taskSection, pager);
+}
+
+/** 评分点、出处定位、提示这些字段里也会出现 $...$，走和正文一样的规则填内容。 */
+function richNode(tag, attrs, text) {
+  const el = h(tag, attrs);
+  renderRichText(el, text);
+  return el;
+}
+
+/**
+ * 节标题里可能出现 `$...$`（作者有 8 个小节标题带行内公式，例如
+ * 「基础解系为什么恰好包含 $n-r$ 个向量？」）。标题是纯文本插入的，
+ * 不转换就会在页面上露出美元符号，所以统一换成 MathJax 的 \(...\) 定界符。
+ * 只用于展示文本；用于搜索、判断、aria-label 的地方保留原文。
+ */
+function headingText(heading) {
+  return String(heading ?? "").replace(/(?<![\\$])\$([^$\n]+?)\$(?!\$)/g, "\\($1\\)");
 }
 
 function isFoldable(heading) {
@@ -626,7 +643,7 @@ function renderTaskCard(task, model, ctx) {
       h(
         "ul",
         { class: "grading" },
-        ...(task.grading_points || []).map((g) => h("li", {}, g.text))
+        ...(task.grading_points || []).map((g) => richNode("li", {}, g.text))
       )
     )
   );
@@ -686,7 +703,7 @@ function renderTaskCard(task, model, ctx) {
       h("span", { class: "src" }, `r${task.revision}`),
       h("span", { class: "src" }, `优先级 ${task.priority}`),
       h("span", { class: "src" }, task.assessment_key),
-      ...(task.source_refs || []).slice(0, 2).map((r) => h("span", { class: "src" }, `${r.source} ${r.locator}`)),
+      ...(task.source_refs || []).slice(0, 2).map((r) => richNode("span", { class: "src" }, `${r.source} ${r.locator}`)),
       h("span", { class: "state-chip " + (st.state === "acknowledged" ? "acknowledged" : st.state === "conflict" ? "conflict" : st.state === "selected_pending" ? "selected" : "") }, st.label)
     )
   );
@@ -1541,11 +1558,11 @@ export function renderTools(model, ctx) {
               "tr",
               {},
               h("td", {}, ...e.labels.map((x) => badge(x, "badge-checked"))),
-              h("td", { class: "small" }, ...e.tj.map((r) => h("div", {}, r.locator))),
+              h("td", { class: "small" }, ...e.tj.map((r) => richNode("div", {}, r.locator))),
               h(
                 "td",
                 {},
-                link(`#/unit/${encodeURIComponent(e.unit.unit_id)}?sec=${e.index}`, e.sec.heading, "small"),
+                link(`#/unit/${encodeURIComponent(e.unit.unit_id)}?sec=${e.index}`, headingText(e.sec.heading), "small"),
                 h("div", { class: "small muted" }, e.unit.title)
               ),
               h(

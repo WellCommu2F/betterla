@@ -326,9 +326,19 @@ html[data-theme="dark"] .icon-sun { display: none; }
 .prose code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; }
 .prose mjx-container { color: var(--ink); }
 .prose mjx-container[display="true"] { margin: 0.7em 0 !important; }
-mjx-container { max-width: 100%; }
+mjx-container { max-width: 100%; position: relative; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; overflow-wrap: normal; }
 mjx-container[jax="SVG"][display="true"] { min-width: 0; }
+/* 无障碍用的 MathML 影子层是绝对定位的，如果不相对公式容器定位，
+   它会跑到 .math-block 的坐标系里、逃出 overflow 裁剪，把整页撑宽几十像素。
+   这两条把它钉回公式容器内部并彻底裁掉，不影响读屏。 */
+mjx-container mjx-assistive-mml {
+  position: absolute !important;
+  top: 0; left: 0;
+  max-width: 100%;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+}
 
 .sec { margin: 0 0 30px; scroll-margin-top: calc(var(--topbar-h) + 18px); }
 .sec-head { position: relative; display: flex; align-items: baseline; gap: 9px; margin: 0 0 10px; }
@@ -364,6 +374,22 @@ mjx-container[jax="SVG"][display="true"] { min-width: 0; }
 }
 .math-block:hover .math-copy, .math-block:focus-within .math-copy { opacity: 1; }
 .math-block .math-copy:hover { color: var(--accent); border-color: var(--accent); }
+
+/* 公式比正文列宽时，右侧渐隐提示「还能往右滑」。
+   移动端没有可见的横向滚动条，不加这条提示，长公式看起来就是被裁掉了一截。
+   由 markWideMath() 测量后加 is-wide，滑到末端换成 is-scrolled-end 收掉提示。 */
+.math-block.is-wide::after {
+  content: "";
+  position: absolute; z-index: 1; top: 2px; right: 2px; bottom: 2px; width: 38px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--bg) 76%);
+  pointer-events: none; border-radius: 0 4px 4px 0;
+  transition: opacity 0.18s;
+}
+.math-block.is-wide.is-scrolled-end::after { opacity: 0; }
+
+/* 含超宽行内公式的段落自己横向滚动，避免把整页撑出横向滚动条。
+   上下留一点内边距，免得公式的上标下标被 overflow 裁掉。 */
+.has-wide-inline { overflow-x: auto; overflow-y: hidden; padding-top: 0.35em; padding-bottom: 0.35em; }
 @media (hover: none) { .math-block .math-copy { opacity: 0.75; } }
 
 .figure { margin: 18px 0; }
@@ -830,6 +856,9 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   .summary-grid { grid-template-columns: 1fr 1fr; }
   .sync-grid, .field-row { grid-template-columns: 1fr; }
   .prose { font-size: 17px; line-height: 1.88; }
+  /* 窄屏上公式按 0.92 缩小：正文列只有 350px 左右，
+     不缩的话带长串中文 \text 的等价陈述几乎必然超宽，只能靠横向拖。 */
+  .math-block mjx-container { font-size: 0.92em; }
   .page-title { font-size: 28px; }
   .pager { grid-template-columns: 1fr; }
   .pager-link.next { text-align: left; }

@@ -135,19 +135,24 @@ export function escapeRegExp(s) {
 /**
  * Render author text without ever interpreting it as HTML. Display math is
  * wrapped so it can scroll independently and expose a copy-source button.
- * Inline math keeps its \( ... \) delimiters for MathJax.
+ * Inline math keeps its delimiters for MathJax.
+ *
+ * 作者在正文里统一用 \( \) / \[ \]，但任务题面、答案、评分点、提示这些字段
+ * 是 Markdown 习惯的 $ $ / $$ $$。之前只认反斜杠定界符，导致 96 个任务字段
+ * 和 31 个旧格式小节把公式原样当成文字显示（一串没有空格的 TeX 还会把整页撑宽）。
+ * 这里四种定界符一起认，顺序上 $$ 必须排在 $ 前面。
  */
 export function renderRichText(container, text) {
   const source = String(text ?? "");
-  const re = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;
+  const re = /\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\\\(([\s\S]*?)\\\)|(?<![\\$])\$([^$\n]+?)\$(?!\$)/g;
   let last = 0;
   let match;
   while ((match = re.exec(source))) {
     if (match.index > last) {
       container.append(document.createTextNode(source.slice(last, match.index)));
     }
-    const display = match[1] != null;
-    const body = display ? match[1] : match[2];
+    const display = match[1] != null || match[2] != null;
+    const body = match[1] ?? match[2] ?? match[3] ?? match[4];
     if (display) {
       const block = h("div", { class: "math-block" });
       const btn = h(
@@ -192,6 +197,43 @@ export async function typeset(root = document.body) {
   } catch (err) {
     console.warn("MathJax 排版失败", err);
     return false;
+  }
+}
+
+/**
+ * 排版之后标出横向放不下的行间公式。
+ *
+ * mjx-container 本身能横向滚动，但移动端没有可见滚动条，
+ * 长公式（例如带一长串 \text 中文的方框公式）看起来就像被截断了。
+ * 这里测量实际溢出量，给外层加 is-wide，由 CSS 画一条右侧渐隐，
+ * 滚动到末端再换成 is-scrolled-end 把提示收掉。
+ */
+export function markWideMath(root = document.body) {
+  for (const box of root.querySelectorAll(".math-block")) {
+    const holder = box.querySelector('mjx-container[display="true"]') || box.querySelector("mjx-container");
+    if (!holder) continue;
+    const over = holder.scrollWidth - holder.clientWidth;
+    const wide = over > 4;
+    box.classList.toggle("is-wide", wide);
+    box.classList.toggle("is-scrolled-end", false);
+    if (!wide) continue;
+    holder.addEventListener(
+      "scroll",
+      () => {
+        box.classList.toggle("is-scrolled-end", holder.scrollLeft + holder.clientWidth >= holder.scrollWidth - 6);
+      },
+      { passive: true }
+    );
+  }
+
+  // 行内公式是 display:inline，max-width 对它无效，MathJax 也不支持行内断行。
+  // 一旦某条行内公式比所在段落还宽，它会把整页撑出横向滚动。
+  // 这里找出这种段落，让它自己局部滚动，页面的宽度保持不动。
+  for (const holder of root.querySelectorAll("mjx-container")) {
+    if (holder.closest(".math-block")) continue;
+    const box = holder.parentElement;
+    if (!box || !box.clientWidth) continue;
+    if (holder.getBoundingClientRect().width > box.clientWidth + 2) box.classList.add("has-wide-inline");
   }
 }
 
