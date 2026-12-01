@@ -51,16 +51,30 @@ function splitRow(line) {
   const cells = [];
   let buf = "";
   let depth = 0;
+  // 公式里的 | 不是单元格分隔符：绝对值 |x|、范数 \|A\|、\lvert 都靠竖线表达，
+  // 按 | 直接切会把一条公式劈成几格，整行错位（作者表里有「$0<|1-\alpha\lambda_i|<1$」）。
+  let inDollarMath = false;
+  let inParenMath = false;
   for (let i = 0; i < trimmed.length; i += 1) {
     const ch = trimmed[i];
     if (ch === "\\") {
-      buf += ch + (trimmed[i + 1] ?? "");
+      const next = trimmed[i + 1] ?? "";
+      if (next === "(") inParenMath = true;
+      else if (next === ")") inParenMath = false;
+      buf += ch + next;
       i += 1;
       continue;
     }
-    if (ch === "{") depth += 1;
-    else if (ch === "}") depth = Math.max(0, depth - 1);
-    if (ch === "|" && depth === 0) {
+    if (ch === "$" && !inParenMath) {
+      inDollarMath = !inDollarMath;
+      buf += ch;
+      continue;
+    }
+    if (!inDollarMath) {
+      if (ch === "{") depth += 1;
+      else if (ch === "}") depth = Math.max(0, depth - 1);
+    }
+    if (ch === "|" && depth === 0 && !inDollarMath && !inParenMath) {
       cells.push(buf.trim());
       buf = "";
       continue;

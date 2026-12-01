@@ -24,7 +24,16 @@ test("正式快照通过校验：数量与清单一致", () => {
   assert.ok(report.stats.units >= 94, `单元数 ${report.stats.units}`);
   assert.ok(report.stats.tasks >= 300, `任务数 ${report.stats.tasks}`);
   assert.ok(report.stats.objectives >= 400, `目标数 ${report.stats.objectives}`);
-  assert.ok(report.stats.drafts.units > 0 && report.stats.drafts.units < report.stats.units);
+  // draft 计数必须与内容里的 verification_state 对得上。
+  // 不断言「一定存在 draft」：作者按批把正文升到 math_checked 是合法状态
+  // （manifest.review_policy 已声明这是作者的核验记录，不是发布审批），
+  // 断言 >0 会把整批审定误判成代码回归。
+  const mathChecked = pkg.content.units.filter((u) => u.verification_state === "math_checked").length;
+  assert.equal(
+    report.stats.units - report.stats.drafts.units,
+    mathChecked,
+    `draft 计数 ${report.stats.drafts.units} 与 math_checked 单元数 ${mathChecked} 不一致`
+  );
   assert.equal(report.stats.package_id, pkg.manifest.package_id);
 });
 
