@@ -2560,5 +2560,33 @@
       "stale": 0,
       "none": 650
     }
+  },
+  {
+    "build_id": "r36-20261202093428",
+    "built_at": "2026-12-02T09:34:28.953Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "56d1df580de0da63320e4b3c41289412e53418ef6cdcc11b21668b56702ed508",
+    "files": 106,
+    "bytes": 17570310,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202093438",
+    "built_at": "2026-12-02T09:34:38.519Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "26fab0c38b6e9b54a1ffef8067355a7bb031bc96a1359d2c150f59331b0f7f0f",
+    "files": 106,
+    "bytes": 17570310,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
   }
 ]

@@ -11015,7 +11015,7 @@
    "level": "必记",
    "name": "行阶梯形矩阵的子式秩",
    "auto_name": false,
-   "statement": "设行阶梯形矩阵 $U$ 恰好具有 $r$ 个非零行，则  首先证明存在非零的 $r$ 阶子式。",
+   "statement": "设行阶梯形矩阵 $U$ 恰好具有 $r$ 个非零行，则：",
    "math": [
     "$$\n\\boxed{\nd(U)=r\n}\n$$",
     "$$\nj_1<j_2<\\cdots<j_r.\n$$"
@@ -15097,7 +15097,7 @@
    "level": "必记",
    "name": "正定平方根：在特征方向上开平方",
    "auto_name": true,
-   "statement": "实对称正定矩阵具有唯一的实对称正定平方根。 为证明唯一性，设另一个正定矩阵 $B$ 满足 $B^2=A$，则：",
+   "statement": "实对称正定矩阵具有唯一的实对称正定平方根。",
    "math": [
     "$$\nAB=B^3=BA.\n$$"
    ],
@@ -16255,7 +16255,7 @@
    "level": "必记",
    "name": "Hermitian 矩阵的特征值为实数",
    "auto_name": false,
-   "statement": "设 $Hv=\\lambda v$，其中 $v\\ne0$。左乘 $v^*$： 左侧为实数，而 $v^*v>0$，所以 这就完成了证明（P3）。",
+   "statement": "设 $Hv=\\lambda v$，其中 $v\\ne0$。左乘 $v^*$： 左侧为实数，而 $v^*v>0$，所以",
    "math": [
     "$$\nv^*Hv=\\lambda v^*v.\n$$",
     "$$\n\\boxed{\\lambda=\\frac{v^*Hv}{v^*v}\\in\\mathbb R.}\n$$"
@@ -19240,7 +19240,7 @@
    "level": "必记",
    "name": "负对数行列式为什么是凸函数？",
    "auto_name": true,
-   "statement": "$F(A)$ 在 $\\mathbb S_{++}^n$ 上严格凸。 这个结论可以通过沿矩阵空间中的任意直线求二阶导数来证明。这样便不需要将 Hessian 写成一个巨大的四阶指标对象。",
+   "statement": "$F(A)$ 在 $\\mathbb S_{++}^n$ 上严格凸。",
    "math": [],
    "parts": [
     [
