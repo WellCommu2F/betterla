@@ -45,6 +45,34 @@ function metaChip(text, title) {
   return h("span", { class: "badge badge-meta", ...(title ? { title } : {}) }, text);
 }
 
+/** 一级前置：relations 里 definition_dependency / proof_dependency 指向本单元的那些单元。 */
+function prereqChips(unit, model) {
+  const kinds = new Set(["definition_dependency", "proof_dependency"]);
+  const ids = new Set();
+  for (const r of unit.relations || []) {
+    if (!kinds.has(r.kind)) continue;
+    const target = r.target;
+    if (target && target !== unit.unit_id) ids.add(target);
+  }
+  const list = [...ids]
+    .map((id) => model.unitMap.get(id))
+    .filter(Boolean)
+    .slice(0, 6);
+  if (!list.length) return null;
+  return h(
+    "div",
+    { class: "prereq-row" },
+    h("span", { class: "prereq-label" }, "读这一篇之前最好先看："),
+    ...list.map((u) =>
+      h(
+        "a",
+        { class: "prereq-chip", href: `#/unit/${encodeURIComponent(u.unit_id)}`, title: u.unit_id },
+        u.title
+      )
+    )
+  );
+}
+
 function docStateBadge(unit) {
   return unit.verification_state === "draft"
     ? badge("待审草稿", "badge-draft", "未审定：可阅读预览，未经批准不会进入正式复习")
@@ -163,6 +191,7 @@ export function renderSidebar(model, route, ui, ctx) {
     h(
       "div",
       { class: "side-footer" },
+      navLink("#/memory", "list", "复习提纲", route.name === "memory"),
       navLink("#/topics", "grid", "主题索引", route.name === "topics"),
       navLink("#/tools", "tool", "同济定理工具", route.name === "tools"),
       navLink("#/selection", "check", "选择与同步", route.name === "selection"),
@@ -378,6 +407,7 @@ export function renderUnit(model, unit, route, ctx) {
     ]),
     h("p", { class: "eyebrow" }, `${book} · ${locators.map(sectionLabel).join(" / ") || "索引"}`),
     h("h1", { class: "page-title" }, unit.title),
+    prereqChips(unit, model),
     h(
       "details",
       { class: "maint-box" },
@@ -762,7 +792,7 @@ export function renderHome(model, ctx) {
     h(
       "p",
       { class: "hero-lede" },
-      "Strang 与同济并排索引，同一知识只对应一个 unit_id。94 篇作者正文、376 个候选任务；候选默认未选，未审定内容只供阅读预览。"
+      "Strang 与同济并排索引，同一知识只对应一个单元。94 篇正文、598 个知识点；先读正文，需要复习时再从候选练习里挑。"
     ),
     h(
       "div",
@@ -778,7 +808,7 @@ export function renderHome(model, ctx) {
       stat(model.content.units.length, "篇作者正文"),
       stat(model.content.tasks.length, "个候选任务"),
       stat(model.content.known_knowledge_ids.length, "个知识 ID"),
-      stat(approvalCount, "个已批准可导出")
+      stat(model.content.units.filter((u) => (u.sections || []).length > 0).length, "篇可读正文")
     )
   );
 
@@ -1446,6 +1476,163 @@ function renderSyncPanel(ctx, model) {
 
   wrap.append(grid, status);
   return wrap;
+}
+
+/* ------------------------------- 复习提纲 ------------------------------- */
+
+/** 一组记忆包按教材分组：包带 unit_id，教材归属从该单元的 navigation 取。 */
+function bookOfUnit(unit) {
+  const books = (unit?.navigation || []).map((n) => n.book).filter(Boolean);
+  return books[0] || "其他";
+}
+
+export function renderMemory(model, ctx) {
+  setTitle("复习提纲");
+  const bundles = (model.content.bundles || []).filter((b) => b && b.items && b.items.length);
+  const bookFilter = ctx.ui?.memoryBook || "all";
+  const levelFilter = ctx.ui?.memoryLevel || "all";
+  const levels = ["必记", "会用", "查阅"];
+
+  const enriched = bundles.map((b) => {
+    const unit = model.unitMap.get(b.unit_id);
+    return { ...b, unit, book: bookOfUnit(unit) };
+  });
+  const shown = enriched.filter(
+    (b) => (bookFilter === "all" || b.book === bookFilter) && (levelFilter === "all" || b.level === levelFilter)
+  );
+
+  const counts = {};
+  for (const lv of levels) counts[lv] = enriched.filter((b) => b.level === lv).length;
+
+  const chips = h(
+    "div",
+    { class: "memory-filters" },
+    h("span", { class: "memory-filter-label" }, "教材"),
+    ...["all", "Strang", "同济"].map((k) =>
+      h(
+        "button",
+        {
+          class: `chip${bookFilter === k ? " chip-active" : ""}`,
+          type: "button",
+          onclick: () => {
+            setUI({ memoryBook: k });
+            renderRoute();
+          },
+        },
+        k === "all" ? "全部" : k
+      )
+    ),
+    h("span", { class: "memory-filter-label" }, "级别"),
+    h(
+      "button",
+      {
+        class: `chip${levelFilter === "all" ? " chip-active" : ""}`,
+        type: "button",
+        onclick: () => {
+          setUI({ memoryLevel: "all" });
+          renderRoute();
+        },
+      },
+      `全部 ${enriched.length}`
+    ),
+    ...levels.map((lv) =>
+      h(
+        "button",
+        {
+          class: `chip${levelFilter === lv ? " chip-active" : ""}`,
+          type: "button",
+          onclick: () => {
+            setUI({ memoryLevel: lv });
+            renderRoute();
+          },
+        },
+        `${lv} ${counts[lv] || 0}`
+      )
+    )
+  );
+
+  const empty = h(
+    "p",
+    { class: "page-sub" },
+    bundles.length
+      ? "当前筛选下没有记忆包。"
+      : "记忆包尚未生成。生成后这里会按教材与级别列出，每条都能点回原文。"
+  );
+
+  return pageWrap(
+    h(
+      "header",
+      { class: "page-head" },
+      breadcrumb([{ label: "阅读", href: "#/" }, { label: "复习提纲" }]),
+      h("p", { class: "eyebrow" }, "按主题打包"),
+      h("h1", { class: "page-title" }, "复习提纲"),
+      h(
+        "p",
+        { class: "page-sub" },
+        "每个包围绕一次主动回忆组织：几个相关结论放一起记，整包一个级别。点包名进入原文。"
+      ),
+      chips
+    ),
+    bundles.length
+      ? h(
+          "div",
+          { class: "memory-list" },
+          ...shown.map((b) =>
+            h(
+              "article",
+              { class: "memory-item" },
+              h(
+                "div",
+                { class: "memory-head" },
+                h("span", { class: `memory-level lv-${b.level || "会用"}` }, b.level || "会用"),
+                h(
+                  "a",
+                  { class: "memory-pkg", href: `#/unit/${encodeURIComponent(b.unit_id)}` },
+                  b.name
+                ),
+                b.unit ? h("span", { class: "memory-unit-name" }, b.unit.title) : null
+              ),
+              h("ul", { class: "memory-items" }, ...(b.items || []).map((it) => h("li", {}, ...inlineNodesForMemory(it)))),
+              b.when ? h("p", { class: "memory-note" }, h("strong", {}, "用："), b.when) : null,
+              b.pitfall ? h("p", { class: "memory-note" }, h("strong", {}, "坑："), b.pitfall) : null
+            )
+          )
+        )
+      : empty
+  );
+}
+
+/** 包内条目里也可能出现 unit_id，复用正文的行内渲染。 */
+function inlineNodesForMemory(text) {
+  const nodes = [];
+  pushUnitLinksFromText(nodes, String(text ?? ""));
+  return nodes.length ? nodes : [document.createTextNode(String(text ?? ""))];
+}
+
+function pushUnitLinksFromText(out, text) {
+  const re = /la\.unit\.[a-z0-9-]+/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(document.createTextNode(text.slice(last, m.index)));
+    const uid = m[0];
+    const t = memoryUnitTitle(uid);
+    if (t) {
+      out.push(h("a", { href: `#/unit/${encodeURIComponent(uid)}`, class: "inline-unit-link", title: uid }, `《${t}》`));
+    } else {
+      out.push(document.createTextNode(uid));
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(document.createTextNode(text.slice(last)));
+}
+
+let memoryTitles = new Map();
+export function setMemoryUnitTitles(map) {
+  memoryTitles = map instanceof Map ? map : new Map();
+}
+function memoryUnitTitle(uid) {
+  return memoryTitles.get(uid)?.title;
 }
 
 /* ------------------------------- 主题索引 ------------------------------- */

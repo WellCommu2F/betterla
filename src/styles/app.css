@@ -915,3 +915,45 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
 @media (max-width: 1439px) {
   .page-toc { margin: 18px 0 6px; }
 }
+
+
+/* 一级前置 */
+.prereq-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: 10px 0 4px; font-size: 13px;
+}
+.prereq-label { color: var(--muted); font-size: 12.5px; }
+.prereq-chip {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  background: var(--surface-2, #f3f4f6); color: var(--ink);
+  text-decoration: none; font-size: 12.5px; line-height: 1.5;
+  border: 1px solid var(--line);
+}
+.prereq-chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+/* 复习提纲 */
+.memory-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 6px; }
+.memory-filter-label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.chip {
+  padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer;
+}
+.chip-active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.memory-list { margin-top: 18px; display: grid; gap: 14px; }
+.memory-item {
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  background: var(--surface);
+}
+.memory-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.memory-level {
+  font-size: 11.5px; padding: 1px 8px; border-radius: 999px;
+  background: var(--surface-2, #f3f4f6); color: var(--muted);
+}
+.memory-level.lv-必记 { background: #eef2ff; color: #3730a3; }
+.memory-level.lv-会用 { background: #ecfdf5; color: #065f46; }
+.memory-level.lv-查阅 { background: #f5f3ff; color: #5b21b6; }
+.memory-pkg { font-weight: 650; font-size: 15.5px; color: var(--ink); text-decoration: none; }
+.memory-pkg:hover { text-decoration: underline; }
+.memory-unit-name { font-size: 12.5px; color: var(--faint, #9ca3af); }
+.memory-items { margin: 8px 0 0 18px; padding: 0; font-size: 14.5px; line-height: 1.75; }
+.memory-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }

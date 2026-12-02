@@ -49,7 +49,22 @@ function inlineNodes(text) {
   for (const part of parts) {
     if (!part) continue;
     if (/^\*\*[^*\n]+\*\*$/.test(part)) nodes.push(h("strong", {}, part.slice(2, -2)));
-    else if (/^`[^`\n]+`$/.test(part)) nodes.push(h("code", { class: "code-inline" }, part.slice(1, -1)));
+    else if (/^`[^`\n]+`$/.test(part)) {
+      const inner = part.slice(1, -1);
+      const uidMatch = inner.match(/^la\.unit\.[a-z0-9-]+$/);
+      const unit = uidMatch ? unitTitles.get(uidMatch[0]) : null;
+      if (unit) {
+        nodes.push(
+          h(
+            "a",
+            { href: `#/unit/${encodeURIComponent(uidMatch[0])}`, class: "inline-unit-link", title: uidMatch[0] },
+            `《${unit.title}》`
+          )
+        );
+      } else {
+        nodes.push(h("code", { class: "code-inline" }, inner));
+      }
+    }
     else if (/la\.unit\.[a-z0-9-]/.test(part)) pushUnitLinks(nodes, part);
     else nodes.push(document.createTextNode(part));
   }
