@@ -56,6 +56,27 @@
         "name_contains": "子式口径"
       },
       "add_note": "零矩阵的秩约定为 0；有非零子式时取非零子式的最高阶数。"
+    },
+    {
+      "match": {
+        "unit_id": "la.unit.elimination",
+        "name_exact": "主元与消元乘数"
+      },
+      "add_note": "消元乘数 ℓ_ij = a_ij / a_sj，其中 a_sj 是第 j 列当前的主元；用它把第 i 行减去 ℓ_ij 倍的第 s 行。"
+    },
+    {
+      "match": {
+        "unit_id": "la.unit.elimination",
+        "name_exact": "消元矩阵的逆"
+      },
+      "add_note": "E_ij = I_m − ℓ_ij e_i e_jᵀ 为一次倍加消元对应的初等矩阵；因 (I − ℓ e_ie_jᵀ)(I + ℓ e_ie_jᵀ)=I（当 i≠j 时 e_jᵀe_i=0），故逆为 I_m + ℓ_ij e_i e_jᵀ。"
+    },
+    {
+      "match": {
+        "unit_id": "la.unit.elimination",
+        "name_exact": "初等矩阵"
+      },
+      "drop_tail": "设 $A\\in\\mathbb R^{m\\times n}$。"
     }
   ]
 }
