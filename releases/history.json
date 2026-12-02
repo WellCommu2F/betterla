@@ -1930,5 +1930,75 @@
       "stale": 0,
       "none": 650
     }
+  },
+  {
+    "build_id": "r36-20261202083357",
+    "built_at": "2026-12-02T08:33:57.765Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "1d53490c38db809794603a9744dffde16bac33cf1f6cae899022381610b1cd80",
+    "files": 106,
+    "bytes": 17215939,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202083406",
+    "built_at": "2026-12-02T08:34:06.433Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "5b6cb4e90df260ca3adc08f836bc11251fdd3e0baa6be64443b8d1a344c832ec",
+    "files": 106,
+    "bytes": 17216656,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202083447",
+    "built_at": "2026-12-02T08:34:47.900Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "0aee782f88b65819c080df2a172ac4bde7ee73a9f428f7d30df1eef69f3618b1",
+    "files": 106,
+    "bytes": 17216681,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202083458",
+    "built_at": "2026-12-02T08:34:58.877Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "58384f6fad38da1a6ad8bda744ebefd59c2e65063dabdfeb36fccdc41acd0f92",
+    "files": 106,
+    "bytes": 17216713,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202083528",
+    "built_at": "2026-12-02T08:35:28.264Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "0e09ea4793246fbadd5ee22cf853d9651f73582b86e134fa262c1053caae49ca",
+    "files": 106,
+    "bytes": 17216713,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
   }
 ]

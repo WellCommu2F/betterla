@@ -584,10 +584,10 @@ export function renderUnit(model, unit, route, ctx) {
     "nav",
     { class: "pager", "aria-label": "上一篇/下一篇" },
     nav.prev
-      ? link(`#/unit/${encodeURIComponent(nav.prev.unit_id)}`, [h("div", { class: "dir" }, "← 上一篇"), h("div", { class: "ttl" }, nav.prev.title)], "pager-link prev")
+      ? link(`#/unit/${encodeURIComponent(nav.prev.unit_id)}`, [h("div", { class: "dir" }, "← 上一节（按 " + book + " 顺序）"), h("div", { class: "ttl" }, nav.prev.title)], "pager-link prev")
       : h("span", { class: "pager-link disabled" }),
     nav.next
-      ? link(`#/unit/${encodeURIComponent(nav.next.unit_id)}`, [h("div", { class: "dir" }, "下一篇 →"), h("div", { class: "ttl" }, nav.next.title)], "pager-link next")
+      ? link(`#/unit/${encodeURIComponent(nav.next.unit_id)}`, [h("div", { class: "dir" }, "下一节（按 " + book + " 顺序）→"), h("div", { class: "ttl" }, nav.next.title)], "pager-link next")
       : h("span", { class: "pager-link disabled" })
   );
 
@@ -1537,9 +1537,17 @@ function conclusionArticle(c, model, ctx) {
   const textBlock = h("div", { class: "cidx-statement" });
   const parts = Array.isArray(c.parts) ? c.parts : [];
   if (parts.length) {
+    const rendered = new Set();
     for (const part of parts) {
       const chunk = h("div", { class: part[0] === "math" ? "cidx-math" : "cidx-text" });
       renderRichText(chunk, part[1]);
+      textBlock.append(chunk);
+      if (part[0] === "math") rendered.add(part[1].trim());
+    }
+    for (const m of c.math || []) {
+      if (rendered.has(String(m).trim())) continue;
+      const chunk = h("div", { class: "cidx-math" });
+      renderRichText(chunk, m);
       textBlock.append(chunk);
     }
   } else if (c.statement) {
@@ -1589,6 +1597,22 @@ function conclusionArticle(c, model, ctx) {
     details,
     exampleBox
   );
+}
+
+
+/** 索引内搜索的归一化：忽略连字符/破折号/空格/大小写，并把常见中文人名映射到英文。 */
+const CIDX_ALIAS = {
+  施密特: "schmidt", 格拉姆: "gram", 傅里叶: "fourier", 柯西: "cauchy",
+  舒尔: "schur", 范德蒙: "vandermonde", 范德蒙德: "vandermonde", 拉格朗日: "lagrange",
+  埃尔米特: "hermitian", 泰勒: "taylor", 豪斯霍尔德: "householder", 雅可比: "jacobi"
+};
+
+function cidxNormalize(s) {
+  let out = String(s || "").toLowerCase();
+  for (const [zh, en] of Object.entries(CIDX_ALIAS)) out = out.split(zh).join(" " + en + " ");
+  return out
+    .replace(/[\u2010-\u2015\-–—\s]+/g, "")
+    .replace(/[（）()\[\]{}「」『』,，.。;；:：]/g, "");
 }
 
 export function renderMemory(model, ctx) {
@@ -1723,12 +1747,12 @@ export function renderMemory(model, ctx) {
     placeholder: "在结论里搜索：名称、条件、公式文字…",
     "aria-label": "在结论索引内搜索",
     oninput: (ev) => {
-      const q = ev.target.value.trim().toLowerCase();
+      const q = cidxNormalize(ev.target.value);
       const root = document.querySelector(".cidx-body");
       if (!root) return;
       let hit = 0;
       for (const item of root.querySelectorAll(".cidx-item")) {
-        const text = (item.textContent || "").toLowerCase();
+        const text = cidxNormalize(item.textContent);
         const ok = !q || text.includes(q);
         item.style.display = ok ? "" : "none";
         if (ok) hit += 1;
