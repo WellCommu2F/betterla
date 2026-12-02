@@ -1740,6 +1740,11 @@ export function renderMemory(model, ctx) {
     ...["all", "Strang", "同济"].map((k) =>
       h("button", { class: `chip${bookFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ book: k }) }, k === "all" ? "全部" : k)
     ),
+    h(
+      "span",
+      { class: "cidx-filter-hint", title: "左侧目录的教材切换只改变阅读顺序；这里的教材筛选只筛结论范围" },
+      "（只筛结论；左侧目录的切换控制阅读顺序）"
+    ),
     h("span", { class: "cidx-filter-label" }, "掌握"),
     h("button", { class: `chip${levelFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: "all" }) }, `全部 ${all.length}`),
     ...levels.map((lv) =>
