@@ -800,6 +800,8 @@ export function renderHome(model, ctx) {
       { class: "hero-actions" },
       link(`#/unit/${encodeURIComponent(last?.unit_id || bookData.order[0]?.unit_id || "")}`, last ? `继续阅读：${last.title}` : "从第一篇开始", "btn btn-primary"),
       link("#/search", "搜索全书", "btn"),
+      link("#/memory", "查公式与结论", "btn"),
+      link("#/tools", "查同济定理", "btn"),
       link("#/selection", `选择与同步${ctx.selectionCount ? `（${ctx.selectionCount}）` : ""}`, "btn btn-ghost"),
       h("span", { class: "meta-note" }, `r${build?.release ?? "?"} · ${build?.content_sha256?.slice(0, 10) ?? ""}`)
     ),
@@ -1240,8 +1242,8 @@ export function renderSelection(model, route, ctx) {
   const summaryGrid = h(
     "div",
     { class: "summary-grid" },
-    h("div", { class: "summary-card accent" }, h("b", {}, summary.selected), h("span", {}, "已选 · 待同步")),
-    h("div", { class: "summary-card ok" }, h("b", {}, summary.acknowledged), h("span", {}, "已入储备（有回执）")),
+    h("div", { class: "summary-card accent" }, h("b", {}, summary.selected), h("span", {}, "已选 · 待批准")),
+    h("div", { class: "summary-card ok" }, h("b", {}, summary.acknowledged), h("span", {}, "已导出 · 待回执")),
     h("div", { class: "summary-card warn" }, h("b", {}, summary.conflict), h("span", {}, "并发冲突")),
     h("div", { class: "summary-card" }, h("b", {}, summary.unselected), h("span", {}, "默认未选"))
   );
@@ -1252,12 +1254,12 @@ export function renderSelection(model, route, ctx) {
           "div",
           { class: "notice notice-info" },
           h("p", {}, h("strong", {}, "尚未选择任何任务。"), "这是默认状态：部署新版本或导入新章节都不会自动增加复习任务。"),
-          h("p", { class: "small" }, "到单元页手动勾选后，任务才会进入待同步列表；正式导出还要求逐任务审批。")
+          h("p", { class: "small" }, "到单元页手动勾选后，任务进入「已选 · 待批准」。批准由作者在本地审批清单完成（与 task_id + revision + 内容哈希绑定），批准后变为「已批准 · 可导出」，导出并回传回执后才是「已导出 · 待回执」。")
         )
       : h(
           "div",
           { class: `notice ${blockers.length ? "notice-warn" : "notice-info"}` },
-          h("p", {}, h("strong", {}, blockers.length ? `正式导出被阻止：${blockers.length} 项待处理。` : "当前选择集可以正式导出。")),
+          h("p", {}, h("strong", {}, blockers.length ? `已批准 · 可导出：还差 ${blockers.length} 项。` : "已批准 · 可导出：当前选择集可以正式导出。")),
           blockers.length
             ? h(
                 "ul",
@@ -1481,7 +1483,7 @@ function renderSyncPanel(ctx, model) {
 
 /* ------------------------------- 结论索引 ------------------------------- */
 
-const KIND_ORDER = ["定义", "定理", "命题", "推论", "性质", "引理", "公式", "不等式", "算法", "结论"];
+const KIND_ORDER = ["定义", "定理", "公式", "命题", "推论", "性质", "引理", "结论"];
 
 function unitLocatorFor(unit, book) {
   const nav = unit?.navigation || [];
@@ -1489,14 +1491,13 @@ function unitLocatorFor(unit, book) {
   return hit?.locator || "";
 }
 
-/** 结论的教材来源：列出每本书的对应章节，并链接到对应单元。 */
+/** 结论的教材来源：每本书的对应章节 + 精确到小节的原文链接。 */
 function conclusionSources(c, model) {
   const unit = model.unitMap.get(c.unit_id);
   const nav = unit?.navigation || [];
-  if (!nav.length) {
-    return [h("span", { class: "cidx-src-item" }, "来源：作者正文")];
-  }
-  return nav.map((n) =>
+  const secQuery = c.section_index != null ? `?sec=${c.section_index}` : "";
+  const href = `#/unit/${encodeURIComponent(c.unit_id)}${secQuery}`;
+  const rows = nav.map((n) =>
     h(
       "span",
       { class: "cidx-src-item" },
@@ -1504,6 +1505,24 @@ function conclusionSources(c, model) {
       n.locator ? h("span", { class: "cidx-src-loc" }, sectionLabel(n.locator)) : null
     )
   );
+  if (!rows.length) rows.push(h("span", { class: "cidx-src-item" }, "来源：作者正文"));
+  rows.push(
+    h(
+      "span",
+      { class: "cidx-src-item" },
+      h("a", { class: "cidx-link", href }, c.section_index != null ? `打开推导所在小节${c.section ? "：" + c.section : ""}` : "打开对应文章")
+    )
+  );
+  if ((c.also_in || []).length) {
+    rows.push(
+      h(
+        "span",
+        { class: "cidx-src-item" },
+        h("span", { class: "cidx-src-book" }, `另见 ${c.also_in.length} 篇`)
+      )
+    );
+  }
+  return rows;
 }
 
 function levelChip(level) {
@@ -1511,17 +1530,10 @@ function levelChip(level) {
 }
 
 function kindChip(kind) {
-  return h("span", { class: "cidx-kind" }, kind === "结论" ? "条目" : kind);
+  return h("span", { class: "cidx-kind" }, kind);
 }
 
-/**
- * 结论卡片（参考手册式，不是卡片流）：
- *   类型 · 掌握等级 | 结论名 | 教材标签
- *   正文（含公式）
- *   折叠：来源与证明 / 使用例
- */
 function conclusionArticle(c, model, ctx) {
-  // 按原文顺序渲染（文字与公式交替），避免公式被挤到句尾
   const textBlock = h("div", { class: "cidx-statement" });
   const parts = Array.isArray(c.parts) ? c.parts : [];
   if (parts.length) {
@@ -1534,26 +1546,16 @@ function conclusionArticle(c, model, ctx) {
     renderRichText(textBlock, c.statement);
     for (const m of c.math || []) renderRichText(textBlock, m);
   }
-  const mathBlock = h("div", { class: "cidx-math" });
 
-  const srcRows = [
-    h("div", { class: "cidx-src-row" }, ...conclusionSources(c, model)),
-    h(
-      "div",
-      { class: "cidx-src-row" },
-      h(
-        "a",
-        { class: "cidx-link", href: `#/unit/${encodeURIComponent(c.unit_id)}` },
-        `打开对应文章${c.section ? ` · ${c.section}` : ""}`
-      )
-    )
-  ];
+  const noteLine = c.note
+    ? h("p", { class: "cidx-note" }, h("strong", {}, "适用条件："), c.note.replace(/^适用条件：/, ""))
+    : null;
 
   const details = h(
     "details",
     { class: "cidx-more" },
     h("summary", {}, "来源与推导"),
-    ...srcRows
+    h("div", { class: "cidx-src-row" }, ...conclusionSources(c, model))
   );
 
   const examples = (c.examples || []).filter(Boolean);
@@ -1579,11 +1581,11 @@ function conclusionArticle(c, model, ctx) {
         "span",
         { class: "cidx-tags" },
         ...(c.book_tags || []).map((b) => h("span", { class: `cidx-tag tag-${b === "Strang" ? "st" : "tj"}` }, b)),
-        c.needs_review ? h("span", { class: "cidx-tag tag-review", title: "由小节标题自动提取，尚未逐条校对" }, "待核查") : null
+        c.needs_review ? h("span", { class: "cidx-tag tag-review", title: "由小节标题回退生成，尚未逐条校对" }, "待核查") : null
       )
     ),
+    noteLine,
     textBlock,
-    mathBlock,
     details,
     exampleBox
   );
@@ -1600,6 +1602,7 @@ export function renderMemory(model, ctx) {
   const bookFilter = qs.get("book") || "all";
   const levelFilter = qs.get("level") || "all";
   const kindFilter = qs.get("kind") || "all";
+  const mathOnly = qs.get("math") === "1";
   const levels = ["必记", "会用", "查阅"];
   const kinds = KIND_ORDER.filter((k) => all.some((c) => c.kind === k));
 
@@ -1607,7 +1610,8 @@ export function renderMemory(model, ctx) {
     (c) =>
       (bookFilter === "all" || (c.book_tags || []).includes(bookFilter)) &&
       (levelFilter === "all" || c.level === levelFilter) &&
-      (kindFilter === "all" || c.kind === kindFilter)
+      (kindFilter === "all" || c.kind === kindFilter) &&
+      (!mathOnly || c.has_math)
   );
 
   const counts = {};
@@ -1619,6 +1623,7 @@ export function renderMemory(model, ctx) {
       level: next.level ?? levelFilter,
       kind: next.kind ?? kindFilter
     });
+    if ((next.math ?? mathOnly) ? true : false) q.set("math", "1");
     ctx.navigate(`/memory?${q.toString()}`);
   };
 
@@ -1627,44 +1632,29 @@ export function renderMemory(model, ctx) {
     { class: "cidx-filters" },
     h("span", { class: "cidx-filter-label" }, "教材"),
     ...["all", "Strang", "同济"].map((k) =>
-      h(
-        "button",
-        { class: `chip${bookFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ book: k }) },
-        k === "all" ? "全部" : k
-      )
+      h("button", { class: `chip${bookFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ book: k }) }, k === "all" ? "全部" : k)
     ),
     h("span", { class: "cidx-filter-label" }, "掌握"),
-    h(
-      "button",
-      { class: `chip${levelFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: "all" }) },
-      `全部 ${all.length}`
-    ),
+    h("button", { class: `chip${levelFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: "all" }) }, `全部 ${all.length}`),
     ...levels.map((lv) =>
-      h(
-        "button",
-        { class: `chip${levelFilter === lv ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: lv }) },
-        `${lv} ${counts[lv] || 0}`
-      )
+      h("button", { class: `chip${levelFilter === lv ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: lv }) }, `${lv} ${counts[lv] || 0}`)
     ),
     h("span", { class: "cidx-filter-label" }, "类型"),
+    h("button", { class: `chip${kindFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ kind: "all" }) }, "全部"),
+    ...kinds.map((k) =>
+      h("button", { class: `chip${kindFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ kind: k }) }, k)
+    ),
     h(
       "button",
-      { class: `chip${kindFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ kind: "all" }) },
-      "全部"
-    ),
-    ...kinds.map((k) =>
-      h(
-        "button",
-        { class: `chip${kindFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ kind: k }) },
-        k === "结论" ? "条目" : k
-      )
+      { class: `chip${mathOnly ? " chip-active" : ""}`, type: "button", onclick: () => go({ math: !mathOnly }) },
+      "只看含公式"
     )
   );
 
   // 按「教材 · 章」→ 主题分组
   const groups = new Map();
   for (const c of shown) {
-    const t = topicMap.get(c.unit_id) || { topic_id: c.unit_id, title: c.name, chapter: "", book: "其他" };
+    const t = topicMap.get(c.unit_id) || { topic_id: c.unit_id, title: c.name, chapter: "", book: "其他", locator: "" };
     const unit = model.unitMap.get(c.unit_id);
     const book = bookFilter === "all" ? t.book || "其他" : bookFilter;
     const loc = bookFilter === "all" ? t.locator : unitLocatorFor(unit, bookFilter);
@@ -1685,10 +1675,26 @@ export function renderMemory(model, ctx) {
     (x, y) => String(x.book).localeCompare(String(y.book)) || chapterSort(x.chapter, y.chapter)
   );
 
+  // 章节跳转
+  const jump = groupList.length
+    ? h(
+        "div",
+        { class: "cidx-jump" },
+        h("span", { class: "cidx-filter-label" }, "跳到"),
+        ...groupList.map((g) =>
+          h(
+            "a",
+            { class: "cidx-jump-link", href: `#cidx-${encodeURIComponent(g.book + "-" + g.chapter)}` },
+            `${g.book === "其他" ? "" : g.book + " "}${chapterLabel(g.chapter)}`
+          )
+        )
+      )
+    : null;
+
   const body = groupList.map((g) =>
     h(
       "section",
-      { class: "cidx-chapter" },
+      { class: "cidx-chapter", id: `cidx-${encodeURIComponent(g.book + "-" + g.chapter)}` },
       h(
         "h2",
         { class: "cidx-chapter-title" },
@@ -1711,6 +1717,35 @@ export function renderMemory(model, ctx) {
     )
   );
 
+  const searchBox = h("input", {
+    class: "cidx-search",
+    type: "search",
+    placeholder: "在结论里搜索：名称、条件、公式文字…",
+    "aria-label": "在结论索引内搜索",
+    oninput: (ev) => {
+      const q = ev.target.value.trim().toLowerCase();
+      const root = document.querySelector(".cidx-body");
+      if (!root) return;
+      let hit = 0;
+      for (const item of root.querySelectorAll(".cidx-item")) {
+        const text = (item.textContent || "").toLowerCase();
+        const ok = !q || text.includes(q);
+        item.style.display = ok ? "" : "none";
+        if (ok) hit += 1;
+      }
+      for (const topic of root.querySelectorAll(".cidx-topic")) {
+        const any = [...topic.querySelectorAll(".cidx-item")].some((x) => x.style.display !== "none");
+        topic.style.display = any ? "" : "none";
+      }
+      for (const ch of root.querySelectorAll(".cidx-chapter")) {
+        const any = [...ch.querySelectorAll(".cidx-item")].some((x) => x.style.display !== "none");
+        ch.style.display = any ? "" : "none";
+      }
+      const out = document.getElementById("cidx-hit");
+      if (out) out.textContent = `当前显示 ${hit} 条`;
+    }
+  });
+
   return pageWrap(
     h(
       "header",
@@ -1728,11 +1763,11 @@ export function renderMemory(model, ctx) {
         { class: "cidx-summary" },
         `共 ${all.length} 条结论 · ${topics.length} 个主题 · 必记 ${counts["必记"] || 0} · 会用 ${counts["会用"] || 0} · 查阅 ${counts["查阅"] || 0}`
       ),
-      chips
+      h("div", { class: "cidx-searchrow" }, searchBox, h("span", { class: "cidx-hit", id: "cidx-hit" }, `当前显示 ${shown.length} 条`)),
+      chips,
+      jump
     ),
-    shown.length
-      ? h("div", { class: "cidx-body" }, ...body)
-      : h("p", { class: "page-sub" }, "当前筛选下没有结论。")
+    shown.length ? h("div", { class: "cidx-body" }, ...body) : h("p", { class: "page-sub" }, "当前筛选下没有结论。")
   );
 }
 
