@@ -8981,9 +8981,7 @@
    "name": "有限维 Fredholm 二择一",
    "auto_name": false,
    "statement": "对于任意实矩阵 $A\\in\\mathbb R^{m\\times n}$ 与向量 $b\\in\\mathbb R^m$，下面两个命题恰有一个成立： 存在 $x\\in\\mathbb R^n$，使 $Ax=b$；存在 $y\\in\\mathbb R^m$，使 $A^{\\mathsf T}y=0$，但 $y^{\\mathsf T}b\\ne0$。",
-   "math": [
-    "「恰有一个」包含两层意思：二者不能同时成立，而且至少有一个成立。"
-   ],
+   "math": [],
    "parts": [
     [
      "text",
@@ -11068,8 +11066,7 @@
    "auto_name": false,
    "statement": "非零矩阵的秩等于其所包含的可逆方形子矩阵能够达到的最大阶数。 如果 那么： $A$ 中至少存在一个 $r$ 阶可逆子矩阵；$A$ 中不存在任何更高阶的可逆子矩阵；",
    "math": [
-    "$$\nr(A)=r>0,\n$$",
-    "因此，秩不仅衡量了独立方向的数量，还衡量了原矩阵内部可以找到的最大非奇异方阵结构。"
+    "$$\nr(A)=r>0,\n$$"
    ],
    "parts": [
     [
@@ -12031,8 +12028,7 @@
    "auto_name": false,
    "statement": "设 $a_1,\\ldots,a_n$ 线性无关，按照 Gram–Schmidt 公式构造 $b_1,\\ldots,b_n$。则： 所有 $b_k$ 均非零，且彼此正交。",
    "math": [
-    "$$\n\\boxed{\n\\operatorname{span}(b_1,\\ldots,b_k)\n=\\operatorname{span}(a_1,\\ldots,a_k).\n}\n$$",
-    "单位化后，上述空间相等关系仍然成立。"
+    "$$\n\\boxed{\n\\operatorname{span}(b_1,\\ldots,b_k)\n=\\operatorname{span}(a_1,\\ldots,a_k).\n}\n$$"
    ],
    "parts": [
     [
@@ -14682,9 +14678,7 @@
    "name": "正定、负定与半正定",
    "auto_name": false,
    "statement": "设 $A\\in\\mathbb R^{n\\times n}$ 为实对称矩阵，记 $q_A(x)=x^{\\mathsf T}Ax$。 若对所有 $x\\ne0$，都有 $q_A(x)>0$，则称 $A$ 为正定矩阵，记作 $A\\succ0$；若对所有 $x\\ne0$，都有 $q_A(x)<0$，则称 $A$ 为负定矩阵，记作 $A\\prec0$；若对所有 $x$，都有 $q_A(x)\\ge0$，则称 $A$ 为半正定矩阵，记作 $A\\succeq0$；若对所有 $x$，都有 $q_A(x)\\le0$，则称 $A$ 为半负定矩阵，记作 $A\\preceq0$。",
-   "math": [
-    "如果二次型既能取正值，又能取负值，则称其为不定的。"
-   ],
+   "math": [],
    "parts": [
     [
      "text",
@@ -14742,9 +14736,7 @@
    "name": "实对称矩阵正定的五种等价判据",
    "auto_name": false,
    "statement": "对于实对称矩阵 $A$，以下条件等价： 对任意 $x\\ne0$，有 $x^{\\mathsf T}Ax>0$；$A$ 的全部特征值严格大于零；不交换行的标准消元能够得到 $n$ 个严格为正的主元；$A$ 的全部顺序主子式（同济定理 9 写作「各阶主子式」，指左上角的顺序主子式，不是全部主子式）严格大于零；存在可逆实方阵 $R$，使 $A=R^{\\mathsf T}R$。",
-   "math": [
-    "这些条件并不是五种独立的正定性，而是从不同结构中识别同一种性质。"
-   ],
+   "math": [],
    "parts": [
     [
      "text",
