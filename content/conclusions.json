@@ -24,7 +24,7 @@
   "auto_named": 55,
   "needs_review": 52,
   "merged": 4,
-  "overlay_applied": 10
+  "overlay_applied": 11
  },
  "topics": [
   {
@@ -12395,7 +12395,8 @@
    "has_math": false,
    "source": "article",
    "needs_review": true,
-   "needs_context": false
+   "needs_context": false,
+   "note": "薄 QR 分解：A=QR，其中 Q 为 m×n 且列向量标准正交（QᵀQ=I），R 为 n×n 上三角；A 列满秩时唯一，且 R 的主对角元取正号即可定死符号。"
   },
   {
    "id": "la.unit.pseudoinverse-definition::行空间与列空间之间的可逆对应",

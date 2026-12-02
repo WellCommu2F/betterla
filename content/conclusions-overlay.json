@@ -77,6 +77,13 @@
         "name_exact": "初等矩阵"
       },
       "drop_tail": "设 $A\\in\\mathbb R^{m\\times n}$。"
+    },
+    {
+      "match": {
+        "unit_id": "la.unit.qr",
+        "name_contains": "薄 QR"
+      },
+      "add_note": "薄 QR 分解：A=QR，其中 Q 为 m×n 且列向量标准正交（QᵀQ=I），R 为 n×n 上三角；A 列满秩时唯一，且 R 的主对角元取正号即可定死符号。"
     }
   ]
 }
