@@ -9481,7 +9481,7 @@
    "level": "必记",
    "name": "有限维空间的基判据",
    "auto_name": false,
-   "statement": "设 $\\dim V=n$，且 $v_1,\\ldots,v_n$ 都属于 $V$。则以下三个条件等价： 理由是：若这 $n$ 个向量线性无关，却不能生成 $V$，就还能扩充出 $n+1$ 个线性无关向量；若它们生成 $V$，却线性相关，就能删减出少于 $n$ 个向量的基。两种情况都与维数矛盾。",
+   "statement": "设 $\\dim V=n$，且 $v_1,\\ldots,v_n$ 都属于 $V$。则以下三个条件等价： 理由是：若这 $n$ 个向量线性无关，却不能生成 $V$，就还能扩充出 $n+1$ 个线性无关向量；若它们生成 $V$，却线性相关，就能删减出少于 $n$ 个向量的基。两种情况都与维数",
    "math": [
     "$$\n\\begin{gathered}\n(v_1,\\ldots,v_n)\\text{ 是 }V\\text{ 的基}\\\\\n\\Updownarrow\\\\\nv_1,\\ldots,v_n\\text{ 线性无关}\\\\\n\\Updownarrow\\\\\n\\operatorname{span}(v_1,\\ldots,v_n)=V.\n\\end{gathered}\n$$"
    ],
@@ -14525,7 +14525,7 @@
    "level": "必记",
    "name": "改变乘法顺序：为什么 $AB$ 与 $BA$ 共享非零特征值？",
    "auto_name": true,
-   "statement": "$AB$ 与 $BA$ 具有相同的非零特征值。 首先，$Bv\\ne0$。否则 $ABv=0$，与 $\\lambda v\\ne0$ 矛盾。",
+   "statement": "$AB$ 与 $BA$ 具有相同的非零特征值。",
    "math": [
     "$$\nABv=\\lambda v,\\qquad v\\ne0,\\quad\\lambda\\ne0.\n$$"
    ],
@@ -18424,7 +18424,7 @@
    "level": "查阅",
    "name": "Lagrange 插值基",
    "auto_name": false,
-   "statement": "对于 $n+1$ 个两两不同的实数 $t_0,\\ldots,t_n$，令 它们满足 其中 $\\delta_{ij}$ 在 $i=j$ 时为 $1$，否则为零。",
+   "statement": "对于 $n+1$ 个两两不同的实数 $t_0,\\ldots,t_n$，令 它们满足 其中 $\\delta_{ij}$ 在 $i=j$ 时为 $1$，",
    "math": [
     "$$\n\\ell_i(x)=\n\\prod_{\\substack{0\\le j\\le n\\\\j\\ne i}}\n\\frac{x-t_j}{t_i-t_j}.\n$$",
     "$$\n\\ell_i(t_j)=\\delta_{ij},\n$$"
