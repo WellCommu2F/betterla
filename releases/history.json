@@ -2070,5 +2070,47 @@
       "stale": 0,
       "none": 650
     }
+  },
+  {
+    "build_id": "r36-20261202090132",
+    "built_at": "2026-12-02T09:01:32.883Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "3113515e7c03d0a0ae49191c48ce9ee07d1c9450b9d6390b49802c0cadcd9b45",
+    "files": 106,
+    "bytes": 17232852,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202090158",
+    "built_at": "2026-12-02T09:01:58.830Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "d9fa7bbb421c4340d2527cc6cef4c77187bae5acc2461b1e529b47f60a0b0294",
+    "files": 106,
+    "bytes": 17232852,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202090202",
+    "built_at": "2026-12-02T09:02:02.830Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "9f4c11f6013889e0c8906cb358ba4255f9a00f8c79f5df4a98c45c2998a1197d",
+    "files": 106,
+    "bytes": 17232852,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
   }
 ]
