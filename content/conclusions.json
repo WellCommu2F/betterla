@@ -4765,9 +4765,14 @@
    "level": "必记",
    "name": "初等行变换",
    "auto_name": false,
-   "statement": "对矩阵施行以下任意一种操作，称为一次初等行变换：",
+   "statement": "对矩阵施行以下任意一种操作，称为一次初等行变换：  操作—记号—逆操作；交换第 $i,j$ 行—$R_i\\leftrightarrow R_j$—再交换这两行；第 $i$ 行乘非零数 $\\lambda$—$R_i\\gets\\lambda R_i$—第 $i$ 行乘 $\\lambda^{-1}$；第 $j$ 行的 $\\lambda$ 倍加到第 $i$ 行—$R_i\\gets R_i+\\lambda R_j$—$R_i\\gets R_i-\\lambda R_j$",
    "math": [],
-   "parts": [],
+   "parts": [
+    [
+     "text",
+     "操作—记号—逆操作；交换第 $i,j$ 行—$R_i\\leftrightarrow R_j$—再交换这两行；第 $i$ 行乘非零数 $\\lambda$—$R_i\\gets\\lambda R_i$—第 $i$ 行乘 $\\lambda^{-1}$；第 $j$ 行的 $\\lambda$ 倍加到第 $i$ 行—$R_i\\gets R_i+\\lambda R_j$—$R_i\\gets R_i-\\lambda R_j$"
+    ]
+   ],
    "section": "三种基本操作",
    "section_index": null,
    "books": [
@@ -5168,7 +5173,7 @@
    "level": "必记",
    "name": "消元矩阵的逆",
    "auto_name": false,
-   "statement": "于是",
+   "statement": "",
    "math": [
     "$$\n\\boxed{\nE_{ij}^{-1}=I_m+\\ell_{ij}e_ie_j^T\n}\n$$",
     "$$\ne_j^Te_i=0.\n$$"
@@ -8015,7 +8020,7 @@
    "level": "必记",
    "name": "同一向量空间中两个子空间的和仍是子空间。",
    "auto_name": false,
-   "statement": "于是",
+   "statement": "",
    "math": [
     "$$\na=u_1+w_1,\\qquad b=u_2+w_2.\n$$"
    ],
@@ -17864,7 +17869,7 @@
    "level": "必记",
    "name": "坐标映射是保持加法与数乘的双射。",
    "auto_name": false,
-   "statement": "则",
+   "statement": "",
    "math": [
     "$$\nu=\\sum_i a_iv_i,\\qquad\nw=\\sum_i b_iv_i,\n$$"
    ],
