@@ -156,6 +156,7 @@ fs.writeFileSync(
 const searchIndex = buildSearchIndex(content, {
   release: pkg.manifest.release_version,
   content_sha256: pkg.contentSha256,
+  conclusions: conclusions?.conclusions || [],
 });
 fs.writeFileSync(path.join(stage, "data", "search-index.json"), JSON.stringify(searchIndex), "utf8");
 fs.writeFileSync(path.join(stage, "data", "build.json"), JSON.stringify(buildMeta, null, 2) + "\n", "utf8");

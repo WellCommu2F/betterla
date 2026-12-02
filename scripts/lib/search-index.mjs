@@ -82,13 +82,8 @@ export function buildSearchIndex(content, meta = {}) {
     );
   }
 
-  const postingObj = {};
-  for (const [token, list] of postings) {
-    postingObj[token] = [...new Set(list)].sort((a, b) => a - b);
-  }
-
   // 结论条目：让搜索能直接命中「某条定理/定义」本身
-  for (const c of content.conclusions?.conclusions || []) {
+  for (const c of meta.conclusions || []) {
     const unit = unitById.get(c.unit_id);
     if (!unit) continue;
     const body = [c.name, c.statement || ""].join(" ");
@@ -105,6 +100,11 @@ export function buildSearchIndex(content, meta = {}) {
       },
       [c.name, c.statement || "", c.kind, c.level, unit.title]
     );
+  }
+
+  const postingObj = {};
+  for (const [token, list] of postings) {
+    postingObj[token] = [...new Set(list)].sort((a, b) => a - b);
   }
 
   return {

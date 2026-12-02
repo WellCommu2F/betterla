@@ -71,7 +71,7 @@ test("检索索引覆盖正文、任务与标题，且不含审批细节", () =>
   const docs = index.docs || [];
   assert.ok(docs.length > 700, `文档数偏少：${docs.length}`);
   const kinds = new Set(docs.map((d) => d.k));
-  assert.deepEqual([...kinds].sort(), ["s", "t", "u"], "索引应同时覆盖正文(s)、任务(t)、标题(u)");
+  assert.deepEqual([...kinds].sort(), ["c", "s", "t", "u"], "索引应覆盖正文(s)、任务(t)、标题(u)与结论(c)");
   const text = JSON.stringify(index);
   assert.ok(!text.includes("approved_at"), "索引不应包含审批时间等细节");
   assert.ok(!text.includes("_approval"), "索引不应包含审批对象");
