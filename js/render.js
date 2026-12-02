@@ -1607,6 +1607,21 @@ function conclusionArticle(c, model, ctx) {
     for (const m of c.math || []) renderRichText(textBlock, m);
   }
 
+  const contextBox = c.needs_context && c.context_math
+    ? (() => {
+        const box = h("div", { class: "cidx-context" });
+        box.append(h("p", { class: "cidx-context-label" }, "上文（原文紧邻处）："));
+        const m = h("div", { class: "cidx-math" });
+        renderRichText(m, c.context_math);
+        box.append(m);
+        return box;
+      })()
+    : null;
+
+  const formulaOnly = !String(c.statement || "").trim() && (c.math || []).length
+    ? h("p", { class: "cidx-req" }, "原文此处只以公式给出。")
+    : null;
+
   const noteLine = c.note
     ? h("p", { class: "cidx-note" }, h("strong", {}, "适用条件："), c.note.replace(/^适用条件：/, ""))
     : null;
@@ -1645,6 +1660,8 @@ function conclusionArticle(c, model, ctx) {
       )
     ),
     h("p", { class: "cidx-req" }, `要求：${levelRequirement(c)}`),
+    contextBox,
+    formulaOnly,
     noteLine,
     textBlock,
     details,
@@ -1883,6 +1900,35 @@ export function renderMemory(model, ctx) {
 
 /* ------------------------------- 主题索引 ------------------------------- */
 
+/** 知识编号域 → 主题名。名称取自该域下正文标题的共同主题，编号保留为次要信息。 */
+const DOMAIN_NAMES = {
+  M01: "向量与线性组合",
+  M02: "矩阵与矩阵运算",
+  M03: "行列式",
+  M04: "逆矩阵",
+  M05: "消元与矩阵等价",
+  M06: "矩阵的秩",
+  M07: "向量空间与基",
+  M08: "线性方程组的解",
+  M09: "四个基本子空间与 CR 分解",
+  M10: "内积与正交性",
+  M11: "正交投影与最小二乘",
+  M12: "正交化与 QR 分解",
+  M14: "有限差分与图",
+  M15: "广义逆",
+  M16: "特征值与对角化",
+  M17: "二次型、谱定理与正定性",
+  M18: "复数域与傅里叶",
+  M19: "数值特征值计算与稳定性",
+  M20: "奇异值分解与低秩",
+  M21: "抽象空间与线性映射",
+  M22: "Jordan 标准形与函数空间",
+  M23: "优化与梯度方法",
+  M24: "约束优化与半定规划",
+  M25: "概率、学习与泛化",
+  M26: "条件数、分解总览与马尔可夫"
+};
+
 export function renderTopics(model, ctx) {
   setTitle("主题索引");
   const groups = new Map();
@@ -1906,7 +1952,7 @@ export function renderTopics(model, ctx) {
       h(
         "p",
         { class: "page-sub" },
-        "作者台账以 M01–M10 的知识编号组织。这里按编号分组，合并同一单元下的多个知识 ID；不额外生成主题名称或摘要。"
+        "按知识编号域分组，每组给出一个主题名（取自该组正文标题的共同主题）。单元标题与知识 ID 保持原样，便于与作者台账对照。"
       )
     ),
     ...keys.map((key) => {
@@ -1915,7 +1961,12 @@ export function renderTopics(model, ctx) {
       return h(
         "section",
         { class: "topic-group" },
-        h("div", { class: "topic-head" }, h("h2", {}, key), h("span", {}, `${kidCount} 个知识 ID · ${units.length} 篇正文`)),
+        h(
+          "div",
+          { class: "topic-head" },
+          h("h2", {}, DOMAIN_NAMES[key] || key),
+          h("span", {}, `${key} · ${kidCount} 个知识 ID · ${units.length} 篇正文`)
+        ),
         h(
           "div",
           { class: "topic-units" },
