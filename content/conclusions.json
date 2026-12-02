@@ -12,9 +12,9 @@
   },
   "by_kind": {
    "定义": 118,
-   "定理": 150,
+   "定理": 148,
    "结论": 52,
-   "公式": 14,
+   "公式": 16,
    "引理": 5,
    "推论": 6,
    "命题": 1,
@@ -1557,7 +1557,7 @@
    "level": "会用",
    "name": "向量的形式化定义",
    "auto_name": true,
-   "statement": "由 $n$ 个数按照一定次序组成的数组，称为一个 $n$ 维向量，记为。",
+   "statement": "由 $n$ 个数按照一定次序组成的数组，称为一个 $n$ 维向量，记为：",
    "math": [
     "$$\nv=(v_1,v_2,\\ldots,v_n).\n$$"
    ],
@@ -2356,7 +2356,7 @@
    "level": "必记",
    "name": "矩阵数乘",
    "auto_name": true,
-   "statement": "对于实数 $\\lambda$ 与矩阵 $A=(a_{ij})$，规定 同济第 2 章 §2 的定义 3 给出了数与矩阵相乘的这一规则。",
+   "statement": "对于实数 $\\lambda$ 与矩阵 $A=(a_{ij})$，规定 同济第 2 章 §2 的定义 3 给出了数与矩阵相乘的这一规则：",
    "math": [
     "$$\n\\boxed{\\lambda A=(\\lambda a_{ij})_{m\\times n}.}\n$$"
    ],
@@ -2776,7 +2776,7 @@
    "level": "必记",
    "name": "左消去律的成立条件",
    "auto_name": false,
-   "statement": "对于任意尺寸相容的 $B,C$， 成立的充要条件是 利用已有的秩理论，也可以写成。",
+   "statement": "对于任意尺寸相容的 $B,C$， 成立的充要条件是：",
    "math": [
     "$$\nAB=AC\\Longrightarrow B=C\n$$",
     "$$\n\\boxed{N(A)=\\{0\\}.}\n$$"
@@ -2797,10 +2797,6 @@
     [
      "math",
      "$$\n\\boxed{N(A)=\\{0\\}.}\n$$"
-    ],
-    [
-     "text",
-     "利用已有的秩理论，也可以写成"
     ]
    ],
    "section": "2.2 左消去律什么时候成立？",
@@ -3014,7 +3010,7 @@
    "level": "必记",
    "name": "列秩",
    "auto_name": false,
-   "statement": "矩阵的列空间的维数，称为矩阵的列秩：。",
+   "statement": "矩阵的列空间的维数，称为矩阵的列秩：",
    "math": [
     "$$\n\\operatorname{colrank}(A)=\\dim C(A).\n$$"
    ],
@@ -3279,7 +3275,7 @@
    "level": "必记",
    "name": "CR 分解",
    "auto_name": false,
-   "statement": "设 $A$ 为秩等于 $r$ 的 $m\\times n$ 矩阵。按照原有顺序选取其主元列组成矩阵 并取其行最简形的全部非零行组成矩阵 其中 $C$ 的全部列线性无关，$R$ 的全部行线性无关。",
+   "statement": "设 $A$ 为秩等于 $r$ 的 $m\\times n$ 矩阵。按照原有顺序选取其主元列组成矩阵 并取其行最简形的全部非零行组成矩阵",
    "math": [
     "$$\nC\\in\\mathbb R^{m\\times r},\n$$",
     "$$\nR\\in\\mathbb R^{r\\times n},\n$$",
@@ -4197,11 +4193,11 @@
   {
    "id": "la.unit.elementary-matrices::行等价的行最简形判据",
    "unit_id": "la.unit.elementary-matrices",
-   "kind": "定理",
+   "kind": "公式",
    "level": "必记",
    "name": "行等价的行最简形判据",
    "auto_name": false,
-   "statement": "利用行等价的对称性与传递性，得到 $A\\sim_{\\mathrm r}B$。",
+   "statement": "",
    "math": [
     "$$\nA\\sim_{\\mathrm r}B\n\\iff\n\\operatorname{rref}(A)=\\operatorname{rref}(B).\n$$",
     "$$\nA\\sim_{\\mathrm r}R,\n\\qquad\nB\\sim_{\\mathrm r}R.\n$$"
@@ -4214,10 +4210,6 @@
     [
      "math",
      "$$\nA\\sim_{\\mathrm r}R,\n\\qquad\nB\\sim_{\\mathrm r}R.\n$$"
-    ],
-    [
-     "text",
-     "利用行等价的对称性与传递性，得到 $A\\sim_{\\mathrm r}B$。"
     ]
    ],
    "section": "行最简形是行等价类的代表",
@@ -4270,7 +4262,7 @@
    "level": "必记",
    "name": "矩阵等价的可逆乘法判据",
    "auto_name": false,
-   "statement": "设 $A,B$ 均为 $m\\times n$ 矩阵，则： （i）行等价： （ii）列等价： （iii）矩阵等价：。",
+   "statement": "设 $A,B$ 均为 $m\\times n$ 矩阵，则： （i）行等价： （ii）列等价： （iii）矩阵等价：",
    "math": [
     "$$\nA\\sim_{\\mathrm r}B\n\\iff\n\\exists P\\text{ 为 }m\\text{ 阶可逆矩阵，使 }PA=B.\n$$",
     "$$\nA\\sim_{\\mathrm c}B\n\\iff\n\\exists Q\\text{ 为 }n\\text{ 阶可逆矩阵，使 }AQ=B.\n$$"
@@ -4618,7 +4610,7 @@
    "level": "必记",
    "name": "增广矩阵求逆法",
    "auto_name": false,
-   "statement": "设 $A$ 为 $n$ 阶方阵。对增广矩阵 $[A\\mid I_n]$ 实施初等行变换，若能够将左侧化为单位矩阵，则右侧必为 $A^{-1}$：  如果左侧为 $I_n$，就有。",
+   "statement": "设 $A$ 为 $n$ 阶方阵。对增广矩阵 $[A\\mid I_n]$ 实施初等行变换，若能够将左侧化为单位矩阵，则右侧必为 $A^{-1}$：  如果左侧为 $I_n$，就有：",
    "math": [
     "$$\n[A\\mid I_n]\n\\xrightarrow{\\text{初等行变换}}\n[I_n\\mid A^{-1}].\n$$",
     "$$\nP[A\\mid I_n]=[PA\\mid P].\n$$"
@@ -5002,7 +4994,7 @@
    "level": "必记",
    "name": "行变换保持列向量之间的线性关系",
    "auto_name": false,
-   "statement": "若 $B=SA$，其中 $S$ 可逆，则对任意系数向量 $x$， 若 $Ax=0$，显然有 $Bx=0$。",
+   "statement": "若 $B=SA$，其中 $S$ 可逆，则对任意系数向量 $x$， 若 $Ax=0$",
    "math": [
     "$$\nAx=0\\iff Bx=0.\n$$",
     "$$\nBx=SAx,\n$$"
@@ -5446,7 +5438,7 @@
    "level": "必记",
    "name": "相容非齐次方程组的完整解",
    "auto_name": false,
-   "statement": "若 $Ax=b$ 有一个特解 $x_p$，则其全部解为 或者写成解集的形式：。",
+   "statement": "若 $Ax=b$ 有一个特解 $x_p$，则其全部解为 或者写成解集的形式：",
    "math": [
     "$$\n\\boxed{\nx=x_p+x_h,\\qquad x_h\\in N(A).\n}\n$$",
     "$$\n\\boxed{\n\\{x:Ax=b\\}=x_p+N(A).\n}\n$$"
@@ -5700,11 +5692,11 @@
   {
    "id": "la.unit.inverse-basics::若方阵-A-可逆-则其逆矩阵唯一-",
    "unit_id": "la.unit.inverse-basics",
-   "kind": "定理",
+   "kind": "公式",
    "level": "必记",
    "name": "若方阵 $A$ 可逆，则其逆矩阵唯一。",
    "auto_name": false,
-   "statement": "利用矩阵乘法结合律，。",
+   "statement": "",
    "math": [
     "$$\nBA=I_n,\\qquad AC=I_n.\n$$"
    ],
@@ -5712,10 +5704,6 @@
     [
      "math",
      "$$\nBA=I_n,\\qquad AC=I_n.\n$$"
-    ],
-    [
-     "text",
-     "利用矩阵乘法结合律，"
     ]
    ],
    "section": "逆矩阵为什么唯一？",
@@ -5916,7 +5904,7 @@
    "level": "必记",
    "name": "可逆的行列式判据",
    "auto_name": false,
-   "statement": "由已经建立的行列式乘法公式，。",
+   "statement": "由已经建立的行列式乘法公式。",
    "math": [
     "$$\n\\boxed{\nA\\text{ 可逆}\\iff\\det A\\ne0.\n}\n$$",
     "$$\nAA^{-1}=I_n.\n$$"
@@ -6311,7 +6299,7 @@
    "level": "必记",
    "name": "克拉默法则，Cramer's rule",
    "auto_name": false,
-   "statement": "设 $A=[a_1\\ \\cdots\\ a_n]$ 是可逆方阵，$Ax=b$。将 $A$ 的第 $i$ 列替换为 $b$ 所得的矩阵记为 $A_i(b)$，则。",
+   "statement": "设 $A=[a_1\\ \\cdots\\ a_n]$ 是可逆方阵，$Ax=b$。将 $A$ 的第 $i$ 列替换为 $b$ 所得的矩阵记为 $A_i(b)$，则：",
    "math": [
     "$$\n\\boxed{x_i=\\frac{\\det A_i(b)}{\\det A}.}\n$$"
    ],
@@ -6391,7 +6379,7 @@
    "level": "必记",
    "name": "分块对角矩阵的逆",
    "auto_name": false,
-   "statement": "$A$ 可逆当且仅当每个对角块均可逆，此时 的逆可以拆成一个一阶求逆与一个二阶求逆问题：。",
+   "statement": "$A$ 可逆当且仅当每个对角块均可逆，此时 的逆可以拆成一个一阶求逆与一个二阶求逆问题：",
    "math": [
     "$$\n\\boxed{\nA^{-1}=\\operatorname{diag}(A_1^{-1},\\ldots,A_s^{-1}).\n}\n$$",
     "$$\nA=\\begin{pmatrix}\n5&0&0\\\\\n0&2&1\\\\\n0&1&1\n\\end{pmatrix}\n$$"
@@ -6564,7 +6552,7 @@
    "level": "必记",
    "name": "伴随矩阵的秩",
    "auto_name": false,
-   "statement": "对于 $n$ 阶方阵 $A$，$n\\ge2$，有。",
+   "statement": "对于 $n$ 阶方阵 $A$，$n\\ge2$，有：",
    "math": [
     "$$\n\\boxed{\nr(\\operatorname{adj}(A))=\n\\begin{cases}\nn,&r(A)=n,\\\\\n1,&r(A)=n-1,\\\\\n0,&r(A)\\le n-2.\n\\end{cases}\n}\n$$"
    ],
@@ -6824,7 +6812,7 @@
    "level": "必记",
    "name": "转置的内积恒等式",
    "auto_name": false,
-   "statement": "对于任意 $A\\in\\mathbb R^{m\\times n}$、$x\\in\\mathbb R^n$、$y\\in\\mathbb R^m$，有。",
+   "statement": "对于任意 $A\\in\\mathbb R^{m\\times n}$、$x\\in\\mathbb R^n$、$y\\in\\mathbb R^m$，有：",
    "math": [
     "$$\n\\boxed{\\langle Ax,y\\rangle\n=\\langle x,A^{\\mathsf T}y\\rangle.}\n$$",
     "$$\n\\begin{aligned}\n\\langle Ax,y\\rangle\n&=(Ax)^{\\mathsf T}y\\\\\n&=x^{\\mathsf T}A^{\\mathsf T}y\\\\\n&=\\langle x,A^{\\mathsf T}y\\rangle.\n\\end{aligned}\n$$"
@@ -6978,7 +6966,7 @@
    "level": "必记",
    "name": "对称—反对称分解",
    "auto_name": false,
-   "statement": "任意实方阵 $A$ 都能唯一表示为一个对称矩阵与一个反对称矩阵的和：。",
+   "statement": "任意实方阵 $A$ 都能唯一表示为一个对称矩阵与一个反对称矩阵的和：",
    "math": [
     "$$\n\\boxed{\nA=S+K,\\qquad\nS=\\frac{A+A^{\\mathsf T}}2,\\quad\nK=\\frac{A-A^{\\mathsf T}}2.\n}\n$$"
    ],
@@ -7073,7 +7061,7 @@
    "level": "会用",
    "name": "行列式",
    "auto_name": true,
-   "statement": "由于消元过程中没有交换行，行列式等于全部主元的乘积： 也可以按照同济教材中的行列式展开方法，得到递推关系：。",
+   "statement": "由于消元过程中没有交换行，行列式等于全部主元的乘积： 也可以按照同济教材中的行列式展开方法，得到递推关系：",
    "math": [
     "$$\n\\begin{aligned}\n\\det K_n\n&=\\prod_{i=1}^n p_i\\\\\n&=2\\cdot\\frac32\\cdot\\frac43\n\\cdots\\frac{n+1}{n}\\\\\n&=\\boxed{n+1}.\n\\end{aligned}\n$$"
    ],
@@ -7286,7 +7274,7 @@
    "level": "必记",
    "name": "列空间的包含与相等判据",
    "auto_name": false,
-   "statement": "进一步，。",
+   "statement": "进一步。",
    "math": [
     "$$\n\\boxed{\n\\begin{aligned}\nC(B)\\subseteq C(A)\n&\\iff \\exists X,\\ B=AX\\\\\n&\\iff r([A\\ B])=r(A).\n\\end{aligned}\n}\n$$",
     "$$\n\\boxed{\nC(A)=C(B)\n\\iff r(A)=r(B)=r([A\\ B]).\n}\n$$",
@@ -7515,7 +7503,7 @@
    "level": "必记",
    "name": "行空间不变性",
    "auto_name": false,
-   "statement": "若 $A$ 经过有限次初等行变换得到 $R$，则 另一方面，初等行变换是可逆的，可以通过逆变换将 $R$ 恢复为 $A$。",
+   "statement": "若 $A$ 经过有限次初等行变换得到 $R$，则：",
    "math": [
     "$$\n\\boxed{\n\\operatorname{Row}(A)=\\operatorname{Row}(R).\n}\n$$",
     "$$\n\\operatorname{Row}(R)\n\\subseteq\\operatorname{Row}(A).\n$$"
@@ -7532,10 +7520,6 @@
     [
      "math",
      "$$\n\\operatorname{Row}(R)\n\\subseteq\\operatorname{Row}(A).\n$$"
-    ],
-    [
-     "text",
-     "另一方面，初等行变换是可逆的，可以通过逆变换将 $R$ 恢复为 $A$。同理，"
     ]
    ],
    "section": "3. 消元为什么保持行空间？",
@@ -8074,7 +8058,7 @@
    "level": "必记",
    "name": "两个子空间的和等于它们并集所张成的空间。",
    "auto_name": false,
-   "statement": "设 U、W 是同一向量空间 V 的子空间，则。",
+   "statement": "设 U、W 是同一向量空间 V 的子空间，则：",
    "math": [
     "$$\n\\boxed{U+W=\\operatorname{span}(U\\cup W).}\n$$",
     "$$\n\\operatorname{span}(U\\cup W)\\subseteq U+W.\n$$"
@@ -8227,7 +8211,7 @@
    "level": "必记",
    "name": "基础解系",
    "auto_name": false,
-   "statement": "设 $\\xi_1,\\ldots,\\xi_k$ 是齐次线性方程组 $Ax=0$ 的一组解。如果满足： $\\xi_1,\\ldots,\\xi_k$ 线性无关；方程组的任意一个解均可由 $\\xi_1,\\ldots,\\xi_k$ 线性表示；。",
+   "statement": "设 $\\xi_1,\\ldots,\\xi_k$ 是齐次线性方程组 $Ax=0$ 的一组解。如果满足： $\\xi_1,\\ldots,\\xi_k$ 线性无关；方程组的任意一个解均可由 $\\xi_1,\\ldots,\\xi_k$ 线性表示。",
    "math": [
     "则称 $\\xi_1,\\ldots,\\xi_k$ 为该齐次线性方程组的一个基础解系。"
    ],
@@ -8624,7 +8608,7 @@
    "level": "必记",
    "name": "秩－零度定理的矩阵形式",
    "auto_name": false,
-   "statement": "若 $A$ 为 $m\\times n$ 矩阵，且 $r(A)=r$，则 等价地，。",
+   "statement": "若 $A$ 为 $m\\times n$ 矩阵，且 $r(A)=r$，则 等价地。",
    "math": [
     "$$\n\\boxed{\\dim N(A)=n-r.}\n$$",
     "$$\n\\boxed{r(A)+\\dim N(A)=n.}\n$$"
@@ -8741,7 +8725,7 @@
    "level": "必记",
    "name": "最大无关组，同济定义 5",
    "auto_name": false,
-   "statement": "设 $\\mathcal A$ 是 $\\mathbb R^m$ 中的向量组。如果可以从中选出 $r$ 个向量组成部分组 $\\mathcal A_0$，满足： $\\mathcal A_0$ 线性无关；$\\mathcal A$ 中任意 $r+1$ 个向量都线性相关（如果存在这样的部分组）；。",
+   "statement": "设 $\\mathcal A$ 是 $\\mathbb R^m$ 中的向量组。如果可以从中选出 $r$ 个向量组成部分组 $\\mathcal A_0$，满足： $\\mathcal A_0$ 线性无关；$\\mathcal A$ 中任意 $r+1$ 个向量都线性相关（如果存在这样的部分组）。",
    "math": [
     "则称 $\\mathcal A_0$ 为 $\\mathcal A$ 的一个最大线性无关组，简称最大无关组。"
    ],
@@ -9262,7 +9246,7 @@
    "level": "必记",
    "name": "基，basis",
    "auto_name": false,
-   "statement": "设 $V$ 为实向量空间，若向量组 $\\mathcal B=(v_1,\\ldots,v_n)$ 满足：  $v_1,\\ldots,v_n$ 属于 $V$，且线性无关；$\\operatorname{span}(v_1,\\ldots,v_n)=V$；。",
+   "statement": "设 $V$ 为实向量空间，若向量组 $\\mathcal B=(v_1,\\ldots,v_n)$ 满足：  $v_1,\\ldots,v_n$ 属于 $V$，且线性无关；$\\operatorname{span}(v_1,\\ldots,v_n)=V$。",
    "math": [
     "则称 $\\mathcal B$ 为 $V$ 的一组基。"
    ],
@@ -9321,7 +9305,7 @@
    "level": "会用",
    "name": "无关组与生成组的数量限制",
    "auto_name": false,
-   "statement": "若 $u_1,\\ldots,u_p$ 线性无关，并且每个 $u_j$ 都可以由 $v_1,\\ldots,v_q$ 线性表示，则。",
+   "statement": "若 $u_1,\\ldots,u_p$ 线性无关，并且每个 $u_j$ 都可以由 $v_1,\\ldots,v_q$ 线性表示，则：",
    "math": [
     "$$\np\\le q.\n$$"
    ],
@@ -9681,7 +9665,7 @@
    "level": "必记",
    "name": "坐标",
    "auto_name": false,
-   "statement": "设 $\\mathcal B=(v_1,\\ldots,v_n)$ 是 $V$ 的一组有序基，若 则称 在基 $(u,v)$ 下的坐标为 $(2,3)^{\\mathsf T}$；。",
+   "statement": "设 $\\mathcal B=(v_1,\\ldots,v_n)$ 是 $V$ 的一组有序基，若 则称 在基 $(u,v)$ 下的坐标为 $(2,3)^{\\mathsf T}$。",
    "math": [
     "$$\nx=c_1v_1+\\cdots+c_nv_n,\n$$",
     "$$\n[x]_{\\mathcal B}\n=\\begin{pmatrix}c_1\\\\\\vdots\\\\c_n\\end{pmatrix}\n$$",
@@ -9898,7 +9882,7 @@
    "level": "必记",
    "name": "同济第 4 章定理 4",
    "auto_name": false,
-   "statement": "设 $a_1,\\ldots,a_s$ 为 $m$ 维向量，则。",
+   "statement": "设 $a_1,\\ldots,a_s$ 为 $m$ 维向量，则：",
    "math": [
     "$$\n\\boxed{\n\\begin{aligned}\na_1,\\ldots,a_s\\text{ 线性无关}\n&\\iff r(A)=s,\\\\\na_1,\\ldots,a_s\\text{ 线性相关}\n&\\iff r(A)<s.\n\\end{aligned}\n}\n$$"
    ],
@@ -10066,7 +10050,7 @@
    "level": "必记",
    "name": "矩阵的四个基本子空间",
    "auto_name": false,
-   "statement": "对于实矩阵 $A\\in\\mathbb R^{m\\times n}$，记： 它们依次称为列空间、行空间、零空间和左零空间。其中行空间的行向量统一转置成列向量，以便与零空间放在同一个环境空间中讨论。",
+   "statement": "对于实矩阵 $A\\in\\mathbb R^{m\\times n}$，记： 它们依次称为列空间、行空间、零空间和左零空间。",
    "math": [
     "$$\n\\begin{aligned}\nC(A)&=\\{Ax:x\\in\\mathbb R^n\\},\\\\\nC(A^{\\mathsf T})&=\\{A^{\\mathsf T}y:y\\in\\mathbb R^m\\},\\\\\nN(A)&=\\{x\\in\\mathbb R^n:Ax=0\\},\\\\\nN(A^{\\mathsf T})&=\\{y\\in\\mathbb R^m:A^{\\mathsf T}y=0\\}.\n\\end{aligned}\n$$"
    ],
@@ -10162,7 +10146,7 @@
    "level": "必记",
    "name": "四个基本子空间的正交互补关系",
    "auto_name": false,
-   "statement": "对于任意实矩阵 $A\\in\\mathbb R^{m\\times n}$，。",
+   "statement": "对于任意实矩阵 $A\\in\\mathbb R^{m\\times n}$。",
    "math": [
     "$$\n\\boxed{\n\\begin{aligned}\nN(A)&=C(A^{\\mathsf T})^\\perp,\\\\\nN(A^{\\mathsf T})&=C(A)^\\perp.\n\\end{aligned}\n}\n$$"
    ],
@@ -10423,7 +10407,7 @@
    "level": "必记",
    "name": "Gram 矩阵的零判据",
    "auto_name": false,
-   "statement": "对于任意实矩阵 $A$， 设 $A=[a_1\\ \\cdots\\ a_n]$，则。",
+   "statement": "对于任意实矩阵 $A$， 设 $A=[a_1\\ \\cdots\\ a_n]$，则：",
    "math": [
     "$$\n\\boxed{A^{\\mathsf T}A=0\\iff A=0.}\n$$",
     "$$\n(A^{\\mathsf T}A)_{jj}\n=a_j^{\\mathsf T}a_j\n=\\sum_{i=1}^{m}a_{ij}^2.\n$$"
@@ -10500,7 +10484,7 @@
    "level": "必记",
    "name": "Gram 矩阵的秩",
    "auto_name": false,
-   "statement": "对于任意实矩阵 $A$，。",
+   "statement": "对于任意实矩阵 $A$。",
    "math": [
     "$$\n\\boxed{\nr(A^{\\mathsf T}A)=r(A)=r(AA^{\\mathsf T}).\n}\n$$"
    ],
@@ -10568,7 +10552,7 @@
    "level": "必记",
    "name": "$k$ 阶子式",
    "auto_name": false,
-   "statement": "设 $A=(a_{ij})\\in\\mathbb R^{m\\times n}$，其中 从 $A$ 中选取 $k$ 个不同的行号 取这些行与列交叉位置上的元素，保持它们原来在矩阵中的排列次序，组成一个 $k$ 阶方阵：。",
+   "statement": "设 $A=(a_{ij})\\in\\mathbb R^{m\\times n}$，其中 从 $A$ 中选取 $k$ 个不同的行号 取这些行与列交叉位置上的元素，保持它们原来在矩阵中的排列次序，组成一个 $k$ 阶方阵：",
    "math": [
     "$$\n1\\le k\\le\\min(m,n).\n$$",
     "$$\ni_1<i_2<\\cdots<i_k\n$$",
@@ -10827,7 +10811,7 @@
    "level": "必记",
    "name": "初等变换保持矩阵秩",
    "auto_name": false,
-   "statement": "若矩阵 $A$ 与矩阵 $B$ 等价，即 则。",
+   "statement": "若矩阵 $A$ 与矩阵 $B$ 等价，即 则：",
    "math": [
     "$$\nA\\sim B,\n$$",
     "$$\n\\boxed{\nd(A)=d(B)\n}\n$$"
@@ -11082,7 +11066,7 @@
    "level": "会用",
    "name": "最大可逆子矩阵的阶数",
    "auto_name": false,
-   "statement": "非零矩阵的秩等于其所包含的可逆方形子矩阵能够达到的最大阶数。 如果 那么： $A$ 中至少存在一个 $r$ 阶可逆子矩阵；$A$ 中不存在任何更高阶的可逆子矩阵；对于所有 $1\\le k\\le r$，$A$ 中都存在某个 $k$ 阶可逆子矩阵。",
+   "statement": "非零矩阵的秩等于其所包含的可逆方形子矩阵能够达到的最大阶数。 如果 那么： $A$ 中至少存在一个 $r$ 阶可逆子矩阵；$A$ 中不存在任何更高阶的可逆子矩阵；",
    "math": [
     "$$\nr(A)=r>0,\n$$",
     "因此，秩不仅衡量了独立方向的数量，还衡量了原矩阵内部可以找到的最大非奇异方阵结构。"
@@ -11151,7 +11135,7 @@
    "level": "必记",
    "name": "方阵可逆与满秩",
    "auto_name": false,
-   "statement": "设 $A$ 为 $n$ 阶方阵，则。",
+   "statement": "设 $A$ 为 $n$ 阶方阵，则：",
    "math": [
     "$$\n\\boxed{\nA\\text{ 可逆}\n\\iff r(A)=n\n\\iff A\\text{ 存在非零 }n\\text{ 阶子式}\n\\iff |A|\\ne0\n}\n$$"
    ],
@@ -11267,7 +11251,7 @@
    "level": "会用",
    "name": "子空间正交的定义",
    "auto_name": true,
-   "statement": "设 $V,W$ 都是 $\\mathbb R^n$ 的子空间。如果 则称 $V$ 与 $W$ 正交（orthogonal subspaces），记为。",
+   "statement": "设 $V,W$ 都是 $\\mathbb R^n$ 的子空间。如果 则称 $V$ 与 $W$ 正交（orthogonal subspaces），记为：",
    "math": [
     "$$\nv^Tw=0,\\qquad\n\\forall v\\in V,\\ \\forall w\\in W,\n$$"
    ],
@@ -11310,7 +11294,7 @@
    "level": "会用",
    "name": "将正交条件转化为齐次方程组",
    "auto_name": true,
-   "statement": "设 $V$ 的一组基为 $v_1,\\ldots,v_r$，构造矩阵 向量 $x$ 属于 $V^\\perp$，当且仅当。",
+   "statement": "设 $V$ 的一组基为 $v_1,\\ldots,v_r$，构造矩阵 向量 $x$ 属于 $V^\\perp$，当且仅当：",
    "math": [
     "$$\nB=(v_1,\\ldots,v_r)\n\\in\\mathbb R^{n\\times r}.\n$$"
    ],
@@ -11353,7 +11337,7 @@
    "level": "查阅",
    "name": "计算例题",
    "auto_name": true,
-   "statement": "求下列子空间在 $\\mathbb R^3$ 中的正交补： 设 $x=(x_1,x_2,x_3)^T\\in V^\\perp$，则。",
+   "statement": "求下列子空间在 $\\mathbb R^3$ 中的正交补： 设 $x=(x_1,x_2,x_3)^T\\in V^\\perp$，则：",
    "math": [
     "$$\nV=\\operatorname{span}\n\\left\\{\n\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix},\n\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}\n\\right\\}.\n$$"
    ],
@@ -11396,7 +11380,7 @@
    "level": "会用",
    "name": "7. 正交分解如何解释矩阵的作用",
    "auto_name": false,
-   "statement": "对矩阵 $A$ 的输入空间应用正交分解定理， 任意输入向量都可以唯一写为。",
+   "statement": "对矩阵 $A$ 的输入空间应用正交分解定理， 任意输入向量都可以唯一写为：",
    "math": [
     "$$\n\\mathbb R^n=C(A^T)\\oplus N(A).\n$$"
    ],
@@ -11524,7 +11508,7 @@
    "level": "必记",
    "name": "正交投影矩阵，orthogonal projection matrix",
    "auto_name": false,
-   "statement": "设 $A$ 的列向量构成 $W$ 的一组基，则投影到 $W$ 的矩阵为 对于 $m\\times n$ 的满列秩矩阵 $A$，必须区分四个对象：。",
+   "statement": "设 $A$ 的列向量构成 $W$ 的一组基，则投影到 $W$ 的矩阵为：",
    "math": [
     "$$\n\\boxed{\nP=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}.\n}\n$$",
     "$$\np=Pb,\\qquad e=(I-P)b.\n$$"
@@ -11586,7 +11570,7 @@
    "level": "必记",
    "name": "正交投影矩阵的结构性质",
    "auto_name": true,
-   "statement": "对于任意实正交投影矩阵 $P$， 利用 $G=A^{\\mathsf T}A$ 的对称性及逆矩阵的转置公式，有 另一方面，。",
+   "statement": "对于任意实正交投影矩阵 $P$",
    "math": [
     "$$\n\\boxed{P^{\\mathsf T}=P,\\qquad P^2=P.}\n$$",
     "$$\nP^{\\mathsf T}\n=AG^{-1}A^{\\mathsf T}=P.\n$$"
@@ -11607,10 +11591,6 @@
     [
      "math",
      "$$\nP^{\\mathsf T}\n=AG^{-1}A^{\\mathsf T}=P.\n$$"
-    ],
-    [
-     "text",
-     "另一方面，"
     ]
    ],
    "section": "5. 正交投影矩阵的结构性质",
@@ -11647,7 +11627,7 @@
    "level": "必记",
    "name": "正交投影矩阵的代数判据",
    "auto_name": false,
-   "statement": "实方阵 $P$ 是某个子空间的正交投影矩阵，当且仅当 显然 $p\\in C(P)$。",
+   "statement": "实方阵 $P$ 是某个子空间的正交投影矩阵，当且仅当：",
    "math": [
     "$$\nP^{\\mathsf T}=P,\\qquad P^2=P.\n$$",
     "$$\np=Pb,\\qquad e=(I-P)b.\n$$"
@@ -11664,10 +11644,6 @@
     [
      "math",
      "$$\np=Pb,\\qquad e=(I-P)b.\n$$"
-    ],
-    [
-     "text",
-     "显然 $p\\in C(P)$。又因为"
     ]
    ],
    "section": "反过来，对称且幂等是否足够？",
@@ -11705,7 +11681,7 @@
    "level": "必记",
    "name": "为什么投影矩阵的迹等于秩？",
    "auto_name": true,
-   "statement": "若 $P$ 是投影到 $r$ 维子空间 $W\\subseteq\\mathbb R^m$ 的正交投影矩阵，则 循环性质可以直接由。",
+   "statement": "若 $P$ 是投影到 $r$ 维子空间 $W\\subseteq\\mathbb R^m$ 的正交投影矩阵，则：",
    "math": [
     "$$\n\\boxed{r(P)=\\operatorname{tr}(P)=r.}\n$$",
     "$$\n\\begin{aligned}\n\\operatorname{tr}(P)\n&=\\operatorname{tr}\n\\left(A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}\\right)\\\\\n&=\\operatorname{tr}\n\\left((A^{\\mathsf T}A)^{-1}A^{\\mathsf T}A\\right)\\\\\n&=\\operatorname{tr}(I_r)=r.\n\\end{aligned}\n$$"
@@ -11722,10 +11698,6 @@
     [
      "math",
      "$$\n\\begin{aligned}\n\\operatorname{tr}(P)\n&=\\operatorname{tr}\n\\left(A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}\\right)\\\\\n&=\\operatorname{tr}\n\\left((A^{\\mathsf T}A)^{-1}A^{\\mathsf T}A\\right)\\\\\n&=\\operatorname{tr}(I_r)=r.\n\\end{aligned}\n$$"
-    ],
-    [
-     "text",
-     "循环性质可以直接由"
     ]
    ],
    "section": "7. 为什么投影矩阵的迹等于秩？",
@@ -11860,7 +11832,7 @@
    "level": "必记",
    "name": "最小二乘解的唯一性",
    "auto_name": false,
-   "statement": "以下条件等价：。",
+   "statement": "以下条件等价：",
    "math": [
     "$$\n\\begin{gathered}\n\\text{最小二乘解唯一}\\\\\n\\Updownarrow\\\\\nN(A)=\\{0\\}\\\\\n\\Updownarrow\\\\\nA\\text{ 满列秩}\\\\\n\\Updownarrow\\\\\nA^{\\mathsf T}A\\text{ 可逆}.\n\\end{gathered}\n$$"
    ],
@@ -12057,7 +12029,7 @@
    "level": "必记",
    "name": "正交化的正确性与逐级张成不变",
    "auto_name": false,
-   "statement": "设 $a_1,\\ldots,a_n$ 线性无关，按照 Gram–Schmidt 公式构造 $b_1,\\ldots,b_n$。则： 所有 $b_k$ 均非零，且彼此正交；。",
+   "statement": "设 $a_1,\\ldots,a_n$ 线性无关，按照 Gram–Schmidt 公式构造 $b_1,\\ldots,b_n$。则： 所有 $b_k$ 均非零，且彼此正交。",
    "math": [
     "$$\n\\boxed{\n\\operatorname{span}(b_1,\\ldots,b_k)\n=\\operatorname{span}(a_1,\\ldots,a_k).\n}\n$$",
     "单位化后，上述空间相等关系仍然成立。"
@@ -12150,7 +12122,7 @@
    "level": "必记",
    "name": "标准正交组必线性无关",
    "auto_name": false,
-   "statement": "两边分别与 $q_i$ 求内积，利用标准正交条件，得到。",
+   "statement": "两边分别与 $q_i$ 求内积",
    "math": [
     "$$\nc_1q_1+\\cdots+c_kq_k=0.\n$$"
    ],
@@ -12242,7 +12214,7 @@
    "level": "必记",
    "name": "标准正交列矩阵保持内积",
    "auto_name": false,
-   "statement": "设 $Q\\in\\mathbb R^{m\\times k}$，且 $Q^{\\mathsf T}Q=I_k$。对于任意 $x,y\\in\\mathbb R^k$， 内积保持不变，立即带来三个几何结论。",
+   "statement": "设 $Q\\in\\mathbb R^{m\\times k}$，且 $Q^{\\mathsf T}Q=I_k$。",
    "math": [
     "$$\n\\boxed{(Qx)^{\\mathsf T}(Qy)=x^{\\mathsf T}y.}\n$$",
     "$$\n(Qx)^{\\mathsf T}(Qy)\n=x^{\\mathsf T}Q^{\\mathsf T}Qy\n=x^{\\mathsf T}y.\n$$"
@@ -12867,7 +12839,7 @@
    "level": "查阅",
    "name": "相对条件数",
    "auto_name": true,
-   "statement": "相对条件数定义为输出相对变化与输入相对变化之比： 利用微分近似。",
+   "statement": "相对条件数定义为输出相对变化与输入相对变化之比：",
    "math": [
     "$$\n\\kappa_{\\mathrm{rel}}(x)\n=\n\\lim_{\\delta x\\to0}\n\\frac{|\\delta y|/|y|}\n{|\\delta x|/|x|}.\n$$"
    ],
@@ -13073,7 +13045,7 @@
    "level": "查阅",
    "name": "对称矩阵的特征值稳定性",
    "auto_name": true,
-   "statement": "首先考虑实对称矩阵： 根据谱定理，存在正交矩阵 $Q$，使得：。",
+   "statement": "首先考虑实对称矩阵： 根据谱定理，存在正交矩阵 $Q$，使得：",
    "math": [
     "$$\nA=A^T.\n$$"
    ],
@@ -13256,7 +13228,7 @@
    "level": "必记",
    "name": "同济定理 2，Laplace expansion",
    "auto_name": false,
-   "statement": "设 $A=(a_{ij})$ 为 $n$ 阶方阵，$A_{ij}$ 为元素 $a_{ij}$ 的代数余子式。对于任意固定的行号 $i$，有 也就是 公式不要求矩阵可逆，也不要求所选行具有零元素。",
+   "statement": "设 $A=(a_{ij})$ 为 $n$ 阶方阵，$A_{ij}$ 为元素 $a_{ij}$ 的代数余子式。",
    "math": [
     "$$\n\\boxed{\n\\det A=\\sum_{j=1}^n a_{ij}A_{ij}.\n}\n$$",
     "$$\n\\det A=\n\\sum_{j=1}^n(-1)^{i+j}a_{ij}M_{ij}.\n$$"
@@ -14019,7 +13991,7 @@
    "level": "必记",
    "name": "矩阵的迹，trace",
    "auto_name": false,
-   "statement": "方阵 $A=(a_{ij})$ 的迹是其主对角元素之和：。",
+   "statement": "方阵 $A=(a_{ij})$ 的迹是其主对角元素之和：",
    "math": [
     "$$\n\\operatorname{tr}(A)=\\sum_{i=1}^n a_{ii}.\n$$"
    ],
@@ -14071,7 +14043,7 @@
    "level": "必记",
    "name": "特征值的和与积",
    "auto_name": false,
-   "statement": "设 $n$ 阶方阵 $A$ 的特征值为 $\\lambda_1,\\ldots,\\lambda_n$，在复数域上按代数重数计算，则。",
+   "statement": "设 $n$ 阶方阵 $A$ 的特征值为 $\\lambda_1,\\ldots,\\lambda_n$，在复数域上按代数重数计算，则：",
    "math": [
     "$$\n\\boxed{\n\\begin{aligned}\n\\lambda_1+\\cdots+\\lambda_n\n&=\\operatorname{tr}(A),\\\\\n\\lambda_1\\cdots\\lambda_n\n&=\\det A.\n\\end{aligned}\n}\n$$"
    ],
@@ -14286,7 +14258,7 @@
    "level": "必记",
    "name": "矩阵多项式的特征值",
    "auto_name": false,
-   "statement": "设 相应的矩阵多项式为 若 $Ax=\\lambda x$ 且 $x\\ne0$，则。",
+   "statement": "设 相应的矩阵多项式为 若 $Ax=\\lambda x$ 且 $x\\ne0$，则：",
    "math": [
     "$$\np(t)=c_0+c_1t+\\cdots+c_kt^k,\n$$",
     "$$\np(A)=c_0I+c_1A+\\cdots+c_kA^k.\n$$"
@@ -14399,7 +14371,7 @@
    "level": "必记",
    "name": "Gershgorin 圆盘定理，盖尔圆定理",
    "auto_name": false,
-   "statement": "设 $A=(a_{ij})$ 为 $n$ 阶实或复矩阵。对每一行定义圆盘 则 $A$ 的所有特征值都属于这些圆盘的并集： 其中 $\\sigma(A)$ 表示矩阵的特征值集合。",
+   "statement": "设 $A=(a_{ij})$ 为 $n$ 阶实或复矩阵。对每一行定义圆盘 则 $A$ 的所有特征值都属于这些圆盘的并集：",
    "math": [
     "$$\nD_i=\n\\left\\{\nz\\in\\mathbb C:\n|z-a_{ii}|\\le\\sum_{j\\ne i}|a_{ij}|\n\\right\\}.\n$$",
     "$$\n\\boxed{\n\\sigma(A)\\subseteq\\bigcup_{i=1}^nD_i.\n}\n$$"
@@ -14883,7 +14855,7 @@
    "level": "必记",
    "name": "正定性的合同不变性",
    "auto_name": false,
-   "statement": "若 $P$ 为可逆实方阵，$A$ 为实对称矩阵，则。",
+   "statement": "若 $P$ 为可逆实方阵，$A$ 为实对称矩阵，则：",
    "math": [
     "$$\n\\boxed{\nA\\succ0\\iff P^{\\mathsf T}AP\\succ0.\n}\n$$"
    ],
@@ -14943,7 +14915,7 @@
    "level": "必记",
    "name": "Cholesky factorization",
    "auto_name": false,
-   "statement": "任意实对称正定矩阵 $A$ 都可以唯一地分解为。",
+   "statement": "任意实对称正定矩阵 $A$ 都可以唯一地分解为：",
    "math": [
     "$$\n\\boxed{A=LL^{\\mathsf T},}\n$$",
     "$$\nA=R^{\\mathsf T}R,\n\\qquad R=L^{\\mathsf T}.\n$$"
@@ -15008,7 +14980,7 @@
    "level": "必记",
    "name": "正定平方根：在特征方向上开平方",
    "auto_name": true,
-   "statement": "实对称正定矩阵具有唯一的实对称正定平方根。 为证明唯一性，设另一个正定矩阵 $B$ 满足 $B^2=A$，则",
+   "statement": "实对称正定矩阵具有唯一的实对称正定平方根。 为证明唯一性，设另一个正定矩阵 $B$ 满足 $B^2=A$，则：",
    "math": [
     "$$\nAB=B^3=BA.\n$$"
    ],
@@ -15072,7 +15044,7 @@
    "level": "必记",
    "name": "两个实对称正定矩阵的乘积一定可对角化，而且全部特征值均为正实数。",
    "auto_name": false,
-   "statement": "利用 $A$ 的正定平方根，得到 右侧矩阵对称，并且对于任意非零向量 $x$， 因此右侧矩阵正定。",
+   "statement": "利用 $A$ 的正定平方根，得到 右侧矩阵对称，并且",
    "math": [
     "$$\n\\boxed{\nA^{-1/2}(AB)A^{1/2}\n=A^{1/2}BA^{1/2}.\n}\n$$",
     "$$\nx^{\\mathsf T}A^{1/2}BA^{1/2}x\n=(A^{1/2}x)^{\\mathsf T}B(A^{1/2}x)>0.\n$$"
@@ -15366,7 +15338,7 @@
    "level": "必记",
    "name": "规范形",
    "auto_name": false,
-   "statement": "如果标准形的系数只取 $1,-1,0$，则称为规范形。 对于标准形中的每个非零系数，可以进一步令 而零系数对应的变量保持不变。这样就将非零系数化成了 $1$ 或 $-1$。",
+   "statement": "如果标准形的系数只取 $1,-1,0$，则称为规范形。",
    "math": [
     "$$\ny_i=\\frac{z_i}{\\sqrt{|d_i|}},\n$$"
    ],
@@ -15426,7 +15398,7 @@
    "level": "必记",
    "name": "Sylvester 惯性定理",
    "auto_name": false,
-   "statement": "任意实二次型经过可逆实线性变换化为标准形时，正系数、负系数、零系数的个数分别保持不变。 其中 $p,q$ 分别称为正惯性指数与负惯性指数。",
+   "statement": "任意实二次型经过可逆实线性变换化为标准形时，正系数、负系数、零系数的个数分别保持不变。",
    "math": [
     "$$\np,\\qquad q,\\qquad z=n-p-q,\n$$"
    ],
@@ -15786,7 +15758,7 @@
    "level": "必记",
    "name": "实对称正交矩阵的特征结构",
    "auto_name": false,
-   "statement": "对于实对称矩阵 $S$，下列条件等价：。",
+   "statement": "对于实对称矩阵 $S$，下列条件等价：",
    "math": [
     "$$\n\\begin{aligned}\n&S\\text{ 是正交矩阵};\\\\\n&S^2=I;\\\\\n&S\\text{ 的全部特征值属于 }\\{1,-1\\}.\n\\end{aligned}\n$$"
    ],
@@ -15894,7 +15866,7 @@
    "level": "必记",
    "name": "实系数多项式的共轭根",
    "auto_name": false,
-   "statement": "设 $p(t)$ 是实系数多项式，则。",
+   "statement": "设 $p(t)$ 是实系数多项式，则：",
    "math": [
     "$$\np(\\overline z)=\\overline{p(z)}.\n$$"
    ],
@@ -15933,7 +15905,7 @@
    "level": "必记",
    "name": "实矩阵的共轭特征对",
    "auto_name": false,
-   "statement": "若 $A$ 为实矩阵，且 则。",
+   "statement": "若 $A$ 为实矩阵，且 则：",
    "math": [
     "$$\nAv=\\lambda v,\\qquad v\\in\\mathbb C^n,\\ v\\ne0,\n$$",
     "$$\n\\boxed{A\\overline v=\\overline\\lambda\\,\\overline v.}\n$$"
@@ -16119,7 +16091,7 @@
    "level": "必记",
    "name": "Hermitian 矩阵的特征值为实数",
    "auto_name": false,
-   "statement": "设 $Hv=\\lambda v$，其中 $v\\ne0$。左乘 $v^*$： 左侧为实数，而 $v^*v>0$，所以 这就完成了证明（P3）。",
+   "statement": "设 $Hv=\\lambda v$，其中 $v\\ne0$。",
    "math": [
     "$$\nv^*Hv=\\lambda v^*v.\n$$",
     "$$\n\\boxed{\\lambda=\\frac{v^*Hv}{v^*v}\\in\\mathbb R.}\n$$"
@@ -16140,10 +16112,6 @@
     [
      "math",
      "$$\n\\boxed{\\lambda=\\frac{v^*Hv}{v^*v}\\in\\mathbb R.}\n$$"
-    ],
-    [
-     "text",
-     "这就完成了证明（P3）。"
     ]
    ],
    "section": "Hermitian 矩阵：保证二次型为实数",
@@ -16439,7 +16407,7 @@
    "level": "必记",
    "name": "傅里叶矩阵，Fourier matrix",
    "auto_name": false,
-   "statement": "将这些特征向量按列排列，得到未归一化的傅里叶矩阵 由前面的内积计算，。",
+   "statement": "将这些特征向量按列排列，得到未归一化的傅里叶矩阵 由前面的内积计算。",
    "math": [
     "$$\nF=(\\omega^{jk})_{j,k=0}^{n-1}.\n$$",
     "$$\nF_4=\n\\begin{pmatrix}\n1&1&1&1\\\\\n1&i&-1&-i\\\\\n1&-1&1&-1\\\\\n1&-i&-1&i\n\\end{pmatrix}.\n$$"
@@ -16571,7 +16539,7 @@
    "level": "必记",
    "name": "离散傅里叶变换，DFT",
    "auto_name": false,
-   "statement": "本篇采用通常的负指数正变换约定： 写成矩阵形式就是 由于 $FF^*=nI$，逆变换为。",
+   "statement": "本篇采用通常的负指数正变换约定： 写成矩阵形式就是 由于 $FF^*=nI$，逆变换为：",
    "math": [
     "$$\n\\boxed{\n\\widehat x_k=\n\\sum_{j=0}^{n-1}x_j\\omega^{-jk},\n\\qquad k=0,\\ldots,n-1.\n}\n$$",
     "$$\n\\widehat x=F^*x.\n$$"
@@ -16728,7 +16696,7 @@
    "level": "必记",
    "name": "连续系统的渐近稳定性",
    "auto_name": true,
-   "statement": "连续线性系统的零解渐近稳定，当且仅当 $A$ 的全部特征值满足 这里的渐近稳定意味着：初始扰动足够小时，状态始终保持在零点附近，并最终趋于零。对于有限维常系数线性系统，上述严格谱条件还保证任意初始状态都趋于零。",
+   "statement": "连续线性系统的零解渐近稳定，当且仅当 $A$ 的全部特征值满足 这里的渐近稳定意味着：初始扰动足够小时，状态始终保持在零点附近，并最终趋于零。",
    "math": [
     "$$\n\\boxed{\\operatorname{Re}\\lambda_i(A)<0.}\n$$"
    ],
@@ -16771,7 +16739,7 @@
    "level": "必记",
    "name": "离散系统的渐近稳定性",
    "auto_name": true,
-   "statement": "离散系统 $u_{k+1}=Gu_k$ 的零解渐近稳定，当且仅当。",
+   "statement": "离散系统 $u_{k+1}=Gu_k$ 的零解渐近稳定，当且仅当：",
    "math": [
     "$$\n\\boxed{\\rho(G)=\\max_i|\\lambda_i(G)|<1.}\n$$"
    ],
@@ -16845,7 +16813,7 @@
    "level": "必记",
    "name": "反对称矩阵指数的正交性",
    "auto_name": false,
-   "statement": "对于任意实数 $t$，。",
+   "statement": "对于任意实数 $t$。",
    "math": [
     "$$\n\\boxed{e^{tK}\\text{ 是正交矩阵}.}\n$$"
    ],
@@ -16921,7 +16889,7 @@
    "level": "会用",
    "name": "对称矩阵的收敛形式",
    "auto_name": true,
-   "statement": "需要强调：这里的对角收敛是对**满足适当条件的迭代**而言（例如特征值互异、且采用合适的位移策略）；对一般矩阵，QR 迭代未必直接收敛到对角形，实际算法要配合位移与 deflation（把已收敛的部分剥离出去）。 对于实对称矩阵，",
+   "statement": "需要强调：这里的对角收敛是对**满足适当条件的迭代**而言（例如特征值互异、且采用合适的位移策略）；对一般矩阵，QR 迭代未必直接收敛到对角形，实际算法要配合位移与 deflation（把已收敛的部分剥离出去）。",
    "math": [
     "$$\nA=Q\\Lambda Q^T,\n$$"
    ],
@@ -17479,7 +17447,7 @@
    "level": "必记",
    "name": "最佳低秩逼近，Eckart–Young–Mirsky",
    "auto_name": false,
-   "statement": "设 $A$ 的秩为 $r$，$0\\le k<r$。对于任意满足 $\\operatorname{rank}(B)\\le k$ 的矩阵 $B$， 并且 因此，截断 SVD 同时给出了谱范数与 Frobenius 范数意义下的一个最佳秩不超过 $k$ 的近似。",
+   "statement": "设 $A$ 的秩为 $r$，$0\\le k<r$。",
    "math": [
     "$$\n\\boxed{\n\\|A-B\\|_2\\ge\n\\|A-A_k\\|_2=\\sigma_{k+1},\n}\n$$",
     "$$\n\\boxed{\n\\|A-B\\|_F\\ge\n\\|A-A_k\\|_F\n=\\sqrt{\\sum_{i=k+1}^{r}\\sigma_i^2}.\n}\n$$"
@@ -17587,7 +17555,7 @@
    "level": "必记",
    "name": "样本协方差矩阵",
    "auto_name": false,
-   "statement": "协方差矩阵是实对称半正定矩阵，因为。",
+   "statement": "协方差矩阵是实对称半正定矩阵，因为：",
    "math": [
     "$$\n\\boxed{S=\\frac1{N-1}AA^{\\mathsf T}.}\n$$",
     "$$\n\\boxed{\\operatorname{Var}(u^{\\mathsf T}a)=u^{\\mathsf T}Su.}\n$$"
@@ -17919,7 +17887,7 @@
    "level": "必记",
    "name": "线性空间同构，isomorphism",
    "auto_name": false,
-   "statement": "若存在双射 且对任意 $u,v\\in V$、$\\alpha,\\beta\\in\\mathbb R$，满足 则称 $T$ 为线性空间同构，称 $V$ 与 $W$ 同构，记为。",
+   "statement": "若存在双射 且对任意 $u,v\\in V$、$\\alpha,\\beta\\in\\mathbb R$，满足 则称 $T$ 为线性空间同构，称 $V$ 与 $W$ 同构，记为：",
    "math": [
     "$$\nT:V\\longrightarrow W,\n$$",
     "$$\nT(\\alpha u+\\beta v)\n=\\alpha T(u)+\\beta T(v),\n$$"
@@ -18289,7 +18257,7 @@
    "level": "必记",
    "name": "线性映射的秩－零度定理",
    "auto_name": false,
-   "statement": "设 $T:V\\to W$ 为线性映射，$\\dim V=n<\\infty$，则。",
+   "statement": "设 $T:V\\to W$ 为线性映射，$\\dim V=n<\\infty$，则：",
    "math": [
     "$$\n\\boxed{\n\\operatorname{rank}T+\\operatorname{nullity}T=n.\n}\n$$"
    ],
@@ -18878,7 +18846,7 @@
    "level": "会用",
    "name": "Newton 法为什么能够克服曲率差异？",
    "auto_name": false,
-   "statement": "假设 则。",
+   "statement": "假设 则：",
    "math": [
     "$$\nH_k=Q\\Lambda Q^T\\succ0,\n$$"
    ],
@@ -19102,7 +19070,7 @@
    "level": "会用",
    "name": "经验风险不等于真实风险",
    "auto_name": true,
-   "statement": "训练时最小化的是有限训练集上的经验风险： 但我们真正关心的是模型面对未知数据时的平均表现，可以将其理解为总体风险：。",
+   "statement": "训练时最小化的是有限训练集上的经验风险： 但我们真正关心的是模型面对未知数据时的平均表现，可以将其理解为总体风险：",
    "math": [
     "$$\nL_{\\mathrm{train}}(\\theta)\n=\\frac1N\\sum_{i=1}^N\\ell_i(\\theta)\n$$"
    ],
@@ -19227,7 +19195,7 @@
    "level": "必记",
    "name": "向量范数，vector norm",
    "auto_name": false,
-   "statement": "设 $V$ 是实向量空间。若函数 对任意 $x,y\\in V$ 及 $\\alpha\\in\\mathbb R$ 满足： 正定性（positive definiteness）：；绝对齐次性（absolute homogeneity）：；。",
+   "statement": "设 $V$ 是实向量空间。若函数 对任意 $x,y\\in V$ 及 $\\alpha\\in\\mathbb R$ 满足： 正定性（positive definiteness）：；绝对齐次性（absolute homogeneity）：",
    "math": [
     "$$\n\\|\\cdot\\|:V\\longrightarrow\\mathbb R\n$$",
     "$$\n\\|x\\|\\ge0,\\qquad\n\\|x\\|=0\\iff x=0;\n$$",
@@ -19282,7 +19250,7 @@
    "level": "必记",
    "name": "凸集，convex set",
    "auto_name": false,
-   "statement": "集合 $S$ 称为凸集，如果对于任意 $x,y\\in S$ 及 $0\\le\\theta\\le1$，都有 也就是说，集合中任意两点之间的整条线段仍然属于该集合。",
+   "statement": "集合 $S$ 称为凸集，如果",
    "math": [
     "$$\n\\theta x+(1-\\theta)y\\in S.\n$$"
    ],
@@ -19409,7 +19377,7 @@
    "level": "会用",
    "name": "期望收益的双线性表达",
    "auto_name": true,
-   "statement": "假设双方独立地按照各自的概率分布选择策略，则同时出现第 $i$ 行和第 $j$ 列的概率为： 由数学期望的定义，甲的期望收益为：。",
+   "statement": "假设双方独立地按照各自的概率分布选择策略，则同时出现第 $i$ 行和第 $j$ 列的概率为： 由数学期望的定义，甲的期望收益为：",
    "math": [
     "$$\n\\Pr(i,j)=x_i y_j\n$$"
    ],
@@ -19647,7 +19615,7 @@
    "level": "会用",
    "name": "1. 中间节点的流量守恒",
    "auto_name": false,
-   "statement": "对于既不提供流量、也不消耗流量的中间节点，必须满足： 采用前面的关联矩阵符号约定，这等价于：。",
+   "statement": "对于既不提供流量、也不消耗流量的中间节点，必须满足： 采用前面的关联矩阵符号约定，这等价于：",
    "math": [
     "$$\n\\text{流入量}=\\text{流出量}\n$$"
    ],
@@ -19776,7 +19744,7 @@
    "level": "会用",
    "name": "最小范数解的推导",
    "auto_name": true,
-   "statement": "利用四个基本子空间的正交关系， 任意插值解可以唯一分解为。",
+   "statement": "利用四个基本子空间的正交关系， 任意插值解可以唯一分解为：",
    "math": [
     "$$\n\\mathbb R^d=C(A^T)\\oplus N(A).\n$$"
    ],
@@ -20016,7 +19984,7 @@
    "level": "必记",
    "name": "协方差，covariance",
    "auto_name": false,
-   "statement": "为什么首先要减去均值。因为我们希望研究的是变量相对于各自平均水平的变化，而不是变量本身的数值大小。",
+   "statement": "为什么首先要减去均值。因为我们希望研究的是变量相",
    "math": [
     "$$\n\\boxed{\n\\operatorname{Cov}(X,Y)\n=\\mathbb E[(X-\\mu_X)(Y-\\mu_Y)].\n}\n$$",
     "$$\n\\boxed{\n\\operatorname{Cov}(X,Y)\n=\\mathbb E[XY]-\\mathbb E[X]\\mathbb E[Y].\n}\n$$"
@@ -20168,7 +20136,7 @@
    "level": "必记",
    "name": "协方差矩阵的半正定性",
    "auto_name": false,
-   "statement": "对于具有有限二阶矩的实随机向量 $X$，其协方差矩阵满足 即对于任意 $w\\in\\mathbb R^d$，。",
+   "statement": "对于具有有限二阶矩的实随机向量 $X$，其协方差矩阵满足 即",
    "math": [
     "$$\n\\boxed{\\Sigma\\succeq0.}\n$$",
     "$$\nw^{\\mathsf T}\\Sigma w\\ge0.\n$$"
@@ -20263,7 +20231,7 @@
    "level": "必记",
    "name": "Pearson 相关系数",
    "auto_name": false,
-   "statement": "当 $\\sigma_X,\\sigma_Y>0$ 时， 从内积角度看，这就是中心化随机变量之间的夹角余弦： 根据 Cauchy–Schwarz 不等式，。",
+   "statement": "当 $\\sigma_X,\\sigma_Y>0$ 时， 从内积角度看，这就是中心化随机变量之间的夹角余弦： 根据 Cauchy–Schwarz 不等式。",
    "math": [
     "$$\n\\boxed{\n\\rho_{XY}\n=\\frac{\\operatorname{Cov}(X,Y)}\n{\\sqrt{\\operatorname{Var}(X)\\operatorname{Var}(Y)}}.\n}\n$$",
     "$$\n\\rho_{XY}\n=\\frac{\\langle\\widetilde X,\\widetilde Y\\rangle}\n{\\|\\widetilde X\\|\\|\\widetilde Y\\|}.\n$$"
