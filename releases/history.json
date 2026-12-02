@@ -1118,5 +1118,75 @@
       "stale": 0,
       "none": 650
     }
+  },
+  {
+    "build_id": "r36-20261202040542",
+    "built_at": "2026-12-02T04:05:42.232Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "fef6f2c0dac0715c197700cf619bdefff9349763918b25ab9724ce8d25711778",
+    "files": 106,
+    "bytes": 16698840,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202040557",
+    "built_at": "2026-12-02T04:05:57.980Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "a88af3f4ef56f81b20c31fc01b2886ed7f5c43b6ceebae7f0742ddb6419e3369",
+    "files": 106,
+    "bytes": 16698840,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202042058",
+    "built_at": "2026-12-02T04:20:58.406Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "4a7dae861c0ccfe9d6dc99011c25a4c7f5e4b8c295660343b0c8bba3c9ad135b",
+    "files": 106,
+    "bytes": 16709572,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202042307",
+    "built_at": "2026-12-02T04:23:07.554Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "c7f0208e5931d6590de369388be112e898a1aeee2fc1d7488bc205b2d30d1782",
+    "files": 106,
+    "bytes": 16705438,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
+  },
+  {
+    "build_id": "r36-20261202043715",
+    "built_at": "2026-12-02T04:37:15.103Z",
+    "release": 36,
+    "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
+    "dist_sha256": "b33a71cb489b398f1336b87457f4506e885fae50328a91e9a8e01a98aab2340c",
+    "files": 106,
+    "bytes": 16719544,
+    "approvals": {
+      "approved": 0,
+      "stale": 0,
+      "none": 650
+    }
   }
 ]
