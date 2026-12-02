@@ -31,7 +31,7 @@ export function taskSelectionState(task, merged, acks) {
   const staleAck = (acks || []).find((a) => a.task_id === task.task_id && ACK_OK.has(a.result));
   return {
     state: "selected_pending",
-    label: staleAck ? "已选 · 待新修订回执" : "已选 · 待同步",
+    label: staleAck ? "已选 · 回执过期（修订已变）" : "已选 · 待批准",
     cls: "badge-checked",
     merged: st,
   };

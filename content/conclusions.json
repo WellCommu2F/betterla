@@ -1301,6 +1301,14 @@
     [
      "text",
      "使用矩阵记号，就是"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\nr(A)=r([A\\mid b]).\n}\n$$"
+    ],
+    [
+     "text",
+     "（证明，P3）"
     ]
    ],
    "section": "4.1 线性表示的秩判据",
@@ -2103,6 +2111,14 @@
     [
      "text",
      "对于非零向量 $a$，上述 $H$ 是 $\\mathbb R^n$ 中一个 $n-1$ 维子空间，称为过原点的超平面。"
+    ],
+    [
+     "math",
+     "$$\n\\dim H=n-1.\n$$"
+    ],
+    [
+     "text",
+     "在二维空间中，超平面是一条过原点的直线；在三维空间中，它就是一个过原点的平面。"
     ]
    ],
    "section": "7. 法向量：用一个向量描述整个超平面",
@@ -2208,6 +2224,14 @@
     [
      "text",
      "简记为"
+    ],
+    [
+     "math",
+     "$$\nA=(a_{ij})_{m\\times n}.\n$$"
+    ],
+    [
+     "text",
+     "其中 $a_{ij}$ 表示第 $i$ 行、第 $j$ 列的元素。两个下标依次表示行号与列号。"
     ]
    ],
    "section": "2. 矩阵的定义与记号",
@@ -2707,6 +2731,14 @@
     [
      "text",
      "成立的充要条件是"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{N(A)=\\{0\\}.}\n$$"
+    ],
+    [
+     "text",
+     "利用已有的秩理论，也可以写成"
     ]
    ],
    "section": "2.2 左消去律什么时候成立？",
@@ -2758,6 +2790,14 @@
     [
      "text",
      "或简记为"
+    ],
+    [
+     "math",
+     "$$\nr(A).\n$$"
+    ],
+    [
+     "text",
+     "同济教材通常记作 $R(A)$。本篇使用 $r(A)$，以避免与后文 CR 分解中的系数矩阵 $R$ 混淆。"
     ]
    ],
    "section": "一个可直接使用的定义",
@@ -2792,7 +2832,12 @@
    "math": [
     "$$\nA=(a_1,\\ldots,a_n).\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nA=(a_1,\\ldots,a_n).\n$$"
+    ]
+   ],
    "section": "主元个数为什么与消元路径无关？",
    "section_index": null,
    "books": [
@@ -2981,7 +3026,16 @@
    "math": [
     "$$\n(w_1,\\ldots,w_{r+1})\n=(v_1,\\ldots,v_r)T.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\n(w_1,\\ldots,w_{r+1})\n=(v_1,\\ldots,v_r)T.\n$$"
+    ],
+    [
+     "text",
+     "考虑齐次方程组"
+    ]
+   ],
    "section": "独立方向的数量上限",
    "section_index": null,
    "books": [
@@ -3014,7 +3068,16 @@
    "math": [
     "$$\nj_1<j_2<\\cdots<j_r.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nj_1<j_2<\\cdots<j_r.\n$$"
+    ],
+    [
+     "text",
+     "根据行最简形的定义，这些主元列依次为"
+    ]
+   ],
    "section": "第一条证明路径：主元数等于独立列数",
    "section_index": null,
    "books": [
@@ -3052,6 +3115,14 @@
     [
      "math",
      "$$\nC(A^{\\mathsf T})=C(B^{\\mathsf T}).\n$$"
+    ],
+    [
+     "math",
+     "$$\nB=PA.\n$$"
+    ],
+    [
+     "text",
+     "由矩阵乘法的行视角，$B$ 的每一个行向量都是 $A$ 的各行向量的线性组合。"
     ]
    ],
    "section": "第二条证明路径：主元数等于独立行数",
@@ -3086,7 +3157,16 @@
    "math": [
     "$$\nu_1,u_2,\\ldots,u_r,\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nu_1,u_2,\\ldots,u_r,\n$$"
+    ],
+    [
+     "text",
+     "对应主元列标号为"
+    ]
+   ],
    "section": "第二条证明路径：主元数等于独立行数",
    "section_index": null,
    "books": [
@@ -3268,6 +3348,14 @@
     [
      "math",
      "$$\n\\boxed{\nr(A^{\\mathsf T})=r(A)\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\nr(A^{\\mathsf T})\n&=\\operatorname{colrank}(A^{\\mathsf T})\\\\\n&=\\operatorname{rowrank}(A)\\\\\n&=r(A).\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "定理得证。"
     ]
    ],
    "section": "转置为什么不改变秩？",
@@ -3307,6 +3395,14 @@
     [
      "math",
      "$$\nr(A)=r(B).\n$$"
+    ],
+    [
+     "math",
+     "$$\nr(A)=r(B).\n$$"
+    ],
+    [
+     "text",
+     "若 $A$ 与 $B$ 列等价，则对二者转置之后，相应的初等列变换转化为初等行变换，因此"
     ]
    ],
    "section": "初等行变换与列变换为什么都保持秩？",
@@ -3346,6 +3442,14 @@
     [
      "math",
      "$$\n\\boxed{\nA\\sim B\n\\iff\nr(A)=r(B)\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\nr(A)=r(B).\n$$"
+    ],
+    [
+     "text",
+     "反过来，若"
     ]
    ],
    "section": "矩阵等价的秩判据",
@@ -3533,6 +3637,14 @@
     [
      "text",
      "设 $A\\in\\mathbb R^{m\\times n}$，$r(A)=r>0$。任取 $r$ 个线性无关的列组成 $C$，再独立地任取 $r$ 个线性无关的行组成 $W$。"
+    ],
+    [
+     "math",
+     "$$\nC=A_{:,J},\\qquad\nW=A_{I,:},\\qquad\nB=A_{I,J}.\n$$"
+    ],
+    [
+     "text",
+     "则 $B$ 必为可逆的 $r$ 阶矩阵，并且"
     ]
    ],
    "section": "为什么独立行列的交叉部分一定可逆？",
@@ -4026,6 +4138,14 @@
     [
      "text",
      "（ii）列等价："
+    ],
+    [
+     "math",
+     "$$\nA\\sim_{\\mathrm c}B\n\\iff\n\\exists Q\\text{ 为 }n\\text{ 阶可逆矩阵，使 }AQ=B.\n$$"
+    ],
+    [
+     "text",
+     "（iii）矩阵等价："
     ]
    ],
    "section": "三种等价关系的统一判据",
@@ -4084,6 +4204,14 @@
     [
      "text",
      "这是同济第 3 章 §1 性质 2。"
+    ],
+    [
+     "math",
+     "$$\nE_t\\cdots E_1A=I.\n$$"
+    ],
+    [
+     "text",
+     "因此"
     ]
    ],
    "section": "从行最简形恢复原矩阵",
@@ -4142,6 +4270,14 @@
     [
      "text",
      "1. $A$ 可逆； 2. $A$ 是有限个初等矩阵的乘积； 3. $A$ 与 $I_n$ 行等价； 4. $\\operatorname{rref}(A)=I_n$； 5. 消元得到的主元个数为 $n$。"
+    ],
+    [
+     "math",
+     "$$\nPA=I_n.\n$$"
+    ],
+    [
+     "text",
+     "左乘 $P^{-1}$ 得 $A=P^{-1}$，所以 $A$ 可逆。"
     ]
    ],
    "section": "可逆性的消元判据",
@@ -4265,7 +4401,16 @@
    "math": [
     "$$\nj_1<j_2<\\cdots<j_r.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nj_1<j_2<\\cdots<j_r.\n$$"
+    ],
+    [
+     "text",
+     "此时所有非零行都集中在矩阵的前 $r$ 行。"
+    ]
+   ],
    "section": "一般矩阵的标准形构造",
    "section_index": null,
    "books": [
@@ -4323,6 +4468,14 @@
     [
      "math",
      "$$\n[A\\mid I_n]\n\\xrightarrow{\\text{初等行变换}}\n[I_n\\mid A^{-1}].\n$$"
+    ],
+    [
+     "math",
+     "$$\nP[A\\mid I_n]=[PA\\mid P].\n$$"
+    ],
+    [
+     "text",
+     "如果左侧为 $I_n$，就有"
     ]
    ],
    "section": "为什么能够通过初等行变换求逆？",
@@ -4391,6 +4544,14 @@
     [
      "math",
      "$$\n[A\\mid B]\\longrightarrow[I\\mid X].\n$$"
+    ],
+    [
+     "math",
+     "$$\nX=A^{-1}B.\n$$"
+    ],
+    [
+     "text",
+     "这说明任何解都必须等于 $A^{-1}B$。"
     ]
    ],
    "section": "可逆系数矩阵的情形",
@@ -4548,6 +4709,14 @@
     [
      "text",
      "1. 所有非零行都位于零行上方； 2. 每个非零行的首个非零元素，严格位于上一非零行首个非零元素的右侧。"
+    ],
+    [
+     "math",
+     "$$\nU=\n\\begin{pmatrix}\n1&2&1&2\\\\\n0&0&1&1\\\\\n0&0&0&0\n\\end{pmatrix}\n$$"
+    ],
+    [
+     "text",
+     "就是行阶梯形矩阵。"
     ]
    ],
    "section": "行阶梯形",
@@ -4602,6 +4771,14 @@
     [
      "text",
      "1. 每个主元均为 $1$； 2. 每个主元所在列的其他元素均为零。"
+    ],
+    [
+     "math",
+     "$$\nU\\xrightarrow{R_1\\gets R_1-R_2}\nR=\n\\begin{pmatrix}\n1&2&0&1\\\\\n0&0&1&1\\\\\n0&0&0&0\n\\end{pmatrix}.\n$$"
+    ],
+    [
+     "text",
+     "此时 $R$ 已经是行最简形。"
     ]
    ],
    "section": "行最简形",
@@ -4661,6 +4838,14 @@
     [
      "math",
      "$$\nAx=0\\iff Bx=0.\n$$"
+    ],
+    [
+     "math",
+     "$$\nBx=SAx,\n$$"
+    ],
+    [
+     "text",
+     "若 $Ax=0$，显然有 $Bx=0$。"
     ]
    ],
    "section": "初等行变换保留全部列关系",
@@ -4922,6 +5107,14 @@
     [
      "text",
      "它的特点是每行、每列恰好有一个元素为 $1$，其余元素均为零。"
+    ],
+    [
+     "math",
+     "$$\nP=\n\\begin{pmatrix}\n0&1&0\\\\\n0&0&1\\\\\n1&0&0\n\\end{pmatrix}.\n$$"
+    ],
+    [
+     "text",
+     "对于三行矩阵 $A$，"
     ]
    ],
    "section": "6. 置换矩阵：交换行与交换列为什么不同？",
@@ -4981,6 +5174,14 @@
     [
      "math",
      "$$\n\\boxed{\nAx=b\\text{ 有解}\n\\iff r(A)=r([A\\mid b]).\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\nC([A\\mid b])=C(A)+\\operatorname{span}\\{b\\}.\n$$"
+    ],
+    [
+     "text",
+     "如果 $b\\in C(A)$，新增列不提供新的独立方向，因此两个列空间相同，秩也相同。"
     ]
    ],
    "section": "2. 秩判据：什么时候能够解出方程？",
@@ -5052,6 +5253,10 @@
     [
      "text",
      "或者写成解集的形式："
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\n\\{x:Ax=b\\}=x_p+N(A).\n}\n$$"
     ]
    ],
    "section": "4.3 完整解定理",
@@ -5278,7 +5483,16 @@
    "math": [
     "$$\nBA=I_n,\\qquad AC=I_n.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nBA=I_n,\\qquad AC=I_n.\n$$"
+    ],
+    [
+     "text",
+     "利用矩阵乘法结合律，"
+    ]
+   ],
    "section": "逆矩阵为什么唯一？",
    "section_index": null,
    "books": [
@@ -6391,6 +6605,14 @@
     [
      "text",
      "则称 $S$ 为对称矩阵。用元素语言表述，就是对任意 $i,j$，"
+    ],
+    [
+     "math",
+     "$$\ns_{ij}=s_{ji}.\n$$"
+    ],
+    [
+     "text",
+     "例如，"
     ]
    ],
    "section": "4. 对称矩阵：当转置不再改变矩阵",
@@ -6772,6 +6994,10 @@
     [
      "math",
      "$$\n\\boxed{\nC(A)=C(B)\n\\iff r(A)=r(B)=r([A\\ B]).\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\nA=\\begin{pmatrix}\n1&0&2\\\\\n0&1&-1\\\\\n1&2&0\n\\end{pmatrix},\n\\qquad\nB=\\begin{pmatrix}\n1&1\\\\\n1&-1\\\\\n3&-1\n\\end{pmatrix}.\n$$"
     ]
    ],
    "section": "6. 不必求出全部向量，也可以比较两个列空间",
@@ -6823,6 +7049,14 @@
     [
      "text",
      "将行向量统一转置为列向量后，可以写成 Strang 常用的形式："
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\nC(A^{\\mathsf T})\n=\\{A^{\\mathsf T}y:y\\in\\mathbb R^m\\}\n\\subseteq\\mathbb R^n.\n}\n$$"
+    ],
+    [
+     "text",
+     "本篇将行空间与 $C(A^{\\mathsf T})$ 视为通过转置自然对应的同一个空间，不再区分向量的横写与竖写形式。"
     ]
    ],
    "section": "1. 行空间：矩阵的行究竟提供了多少信息？",
@@ -6969,6 +7203,14 @@
     [
      "math",
      "$$\n\\boxed{\n\\operatorname{Row}(A)=\\operatorname{Row}(R).\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\operatorname{Row}(R)\n\\subseteq\\operatorname{Row}(A).\n$$"
+    ],
+    [
+     "text",
+     "另一方面，初等行变换是可逆的，可以通过逆变换将 $R$ 恢复为 $A$。同理，"
     ]
    ],
    "section": "3. 消元为什么保持行空间？",
@@ -7035,6 +7277,14 @@
     [
      "text",
      "设 $R$ 是矩阵 $A$ 经过初等行变换得到的行阶梯形矩阵，则 $R$ 的全部非零行构成 $\\operatorname{Row}(A)$ 的一组基。"
+    ],
+    [
+     "math",
+     "$$\n\\operatorname{Row}(A)=\\operatorname{Row}(R).\n$$"
+    ],
+    [
+     "text",
+     "删除零行不影响张成空间，因此 $R$ 的非零行能够生成原矩阵的行空间。"
     ]
    ],
    "section": "5.1 阶梯形的非零行构成行空间的基",
@@ -7101,6 +7351,14 @@
     [
      "text",
      "右侧矩阵 $E_0$ 的各行转置后，构成左零空间 $N(A^{\\mathsf T})$ 的一组基。"
+    ],
+    [
+     "math",
+     "$$\nE_0A=0.\n$$"
+    ],
+    [
+     "text",
+     "因此，$E_0$ 的每一行 $y^{\\mathsf T}$ 都满足"
     ]
    ],
    "section": "5.3 左零空间的第二种求基方法：记录消元产生的零行",
@@ -7213,7 +7471,7 @@
    "level": "必记",
    "name": "一般实线性空间",
    "auto_name": false,
-   "statement": "非空集合 $V$ 配备加法与实数数乘，两种运算对 $V$ 封闭，并对任意 $u,v,w\\in V$、$\\alpha,\\beta\\in\\mathbb R$ 满足以下八条运算律： 加法交换律：$u+v=v+u$。；加法结合律：$(u+v)+w=u+(v+w)$。；存在零元素：存在 $0_V\\in V$，使 $u+0_V=u$。；存在加法逆元：对每个 $u$，存在 $-u\\in V$，使 $u+(-u)=0_V$。；数乘结合律：$\\alpha(\\beta u)=(\\alpha\\beta)u$。；单位数乘：$1u=u$。",
+   "statement": "非空集合 $V$ 配备加法与实数数乘，两种运算对 $V$ 封闭，并对任意 $u,v,w\\in V$、$\\alpha,\\beta\\in\\mathbb R$ 满足以下八条运算律： 加法交换律：$u+v=v+u$；加法结合律：$(u+v)+w=u+(v+w)$；存在零元素：存在 $0_V\\in V$，使 $u+0_V=u$；存在加法逆元：对每个 $u$，存在 $-u\\in V$，使 $u+(-u)=0_V$；数乘结合律：$\\alpha(\\beta u)=(\\alpha\\beta)u$；单位数乘：$1u=u$。",
    "math": [
     "7. 数乘对向量加法的分配律：$\\alpha(u+v)=\\alpha u+\\alpha v$。"
    ],
@@ -7221,6 +7479,10 @@
     [
      "text",
      "非空集合 $V$ 配备加法与实数数乘，两种运算对 $V$ 封闭，并对任意 $u,v,w\\in V$、$\\alpha,\\beta\\in\\mathbb R$ 满足以下八条运算律："
+    ],
+    [
+     "text",
+     "加法交换律：$u+v=v+u$；加法结合律：$(u+v)+w=u+(v+w)$；存在零元素：存在 $0_V\\in V$，使 $u+0_V=u$；存在加法逆元：对每个 $u$，存在 $-u\\in V$，使 $u+(-u)=0_V$；数乘结合律：$\\alpha(\\beta u)=(\\alpha\\beta)u$；单位数乘：$1u=u$。"
     ]
    ],
    "section": "2. 为什么同济只要求封闭性，而一般线性空间还有八条运算律？",
@@ -7309,7 +7571,16 @@
    "math": [
     "$$\n\\alpha u+\\beta v\\in U,\n\\qquad\n\\alpha u+\\beta v\\in W.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\n\\alpha u+\\beta v\\in U,\n\\qquad\n\\alpha u+\\beta v\\in W.\n$$"
+    ],
+    [
+     "text",
+     "因此 $\\alpha u+\\beta v\\in U\\cap W$。"
+    ]
+   ],
    "section": "4.1 交：同时满足两组限制",
    "section_index": null,
    "books": [
@@ -7396,7 +7667,16 @@
    "math": [
     "$$\na=u_1+w_1,\\qquad b=u_2+w_2.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\na=u_1+w_1,\\qquad b=u_2+w_2.\n$$"
+    ],
+    [
+     "text",
+     "于是"
+    ]
+   ],
    "section": "4.3 和：允许两个空间中的向量发生组合",
    "section_index": null,
    "books": [
@@ -7446,6 +7726,10 @@
     [
      "math",
      "$$\n\\boxed{U+W=\\operatorname{span}(U\\cup W).}\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\operatorname{span}(U\\cup W)\\subseteq U+W.\n$$"
     ]
    ],
    "section": "5. 张成与向量组等价：本篇的理论接口",
@@ -7492,6 +7776,14 @@
     [
      "text",
      "设 $A=[a_1\\ \\cdots\\ a_n]$ 为 $m\\times n$ 矩阵，将其仅通过初等行变换化为行阶梯形矩阵 $U$。"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\n(a_{j_1},a_{j_2},\\ldots,a_{j_r})\n\\text{ 是 }C(A)\\text{ 的一组基}.\n}\n$$"
+    ],
+    [
+     "text",
+     "用同济的语言，它们是原列向量组的一个最大无关组。"
     ]
    ],
    "section": "2. 为什么消元能够识别原矩阵的独立列？",
@@ -7530,6 +7822,14 @@
     [
      "text",
      "设 $r(A)=r>0$。如果 $A$ 的某个 $r$ 阶子式非零，那么该子式所在的 $r$ 列构成原列向量组的一个最大无关组。"
+    ],
+    [
+     "math",
+     "$$\n\\begin{vmatrix}\n0&2\\\\\n2&3\n\\end{vmatrix}\n=-4\\ne0.\n$$"
+    ],
+    [
+     "text",
+     "由于已知 $r(A)=2$，可以立即断定 $(a_2,a_4)$ 是另一个最大无关组。"
     ]
    ],
    "section": "6. 另一种选择方法：最高阶非零子式",
@@ -7568,6 +7868,10 @@
     [
      "text",
      "设 $\\xi_1,\\ldots,\\xi_k$ 是齐次线性方程组 $Ax=0$ 的一组解。如果满足："
+    ],
+    [
+     "text",
+     "$\\xi_1,\\ldots,\\xi_k$ 线性无关；方程组的任意一个解均可由 $\\xi_1,\\ldots,\\xi_k$ 线性表示；"
     ]
    ],
    "section": "2. 基础解系不是任意一组齐次解",
@@ -7602,7 +7906,16 @@
    "math": [
     "$$\nRK=\n\\begin{pmatrix}I_r&F\\end{pmatrix}\n\\begin{pmatrix}-F\\\\I_{n-r}\\end{pmatrix}\n=-F+F=0.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nRK=\n\\begin{pmatrix}I_r&F\\end{pmatrix}\n\\begin{pmatrix}-F\\\\I_{n-r}\\end{pmatrix}\n=-F+F=0.\n$$"
+    ],
+    [
+     "text",
+     "由于 $R$ 与 $A$ 具有相同的零空间，$K$ 的每一列都是原方程组的解。"
+    ]
+   ],
    "section": "构造的正确性",
    "section_index": null,
    "books": [
@@ -7639,6 +7952,14 @@
     [
      "text",
      "设 $A$ 为 $m\\times n$ 矩阵，$r(A)=r$，则齐次线性方程组 $Ax=0$ 的解集的秩为 $n-r$。"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\\dim N(A)=n-r(A).}\n$$"
+    ],
+    [
+     "text",
+     "这里 $\\dim N(A)$ 也称为矩阵 $A$ 的零度（nullity）。因此上述公式可以改写为"
     ]
    ],
    "section": "4. 基础解系为什么恰好包含 $n-r$ 个向量？",
@@ -7930,6 +8251,10 @@
     [
      "text",
      "等价地，"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{r(A)+\\dim N(A)=n.}\n$$"
     ]
    ],
    "section": "6. 秩描述保留了多少方向，零度描述消失了多少方向",
@@ -8030,6 +8355,10 @@
     [
      "text",
      "设 $\\mathcal A$ 是 $\\mathbb R^m$ 中的向量组。如果可以从中选出 $r$ 个向量组成部分组 $\\mathcal A_0$，满足："
+    ],
+    [
+     "text",
+     "$\\mathcal A_0$ 线性无关；$\\mathcal A$ 中任意 $r+1$ 个向量都线性相关（如果存在这样的部分组）；"
     ]
    ],
    "section": "4. 最大无关组：保留所有信息，去掉所有冗余",
@@ -8136,6 +8465,14 @@
     [
      "text",
      "最大无关组所含向量的个数，称为原向量组的秩。"
+    ],
+    [
+     "math",
+     "$$\n\\mathcal A=\\{(t,t)^{\\mathsf T}:t\\in\\mathbb R\\}\n$$"
+    ],
+    [
+     "text",
+     "虽然含有无限多个向量，但任何一个非零向量都足以代表整个向量组，因此它的秩只有 $1$。"
     ]
    ],
    "section": "4. 最大无关组：保留所有信息，去掉所有冗余",
@@ -8256,6 +8593,10 @@
     [
      "text",
      "对于任意实矩阵 $A\\in\\mathbb R^{m\\times n}$ 与向量 $b\\in\\mathbb R^m$，下面两个命题恰有一个成立："
+    ],
+    [
+     "text",
+     "存在 $x\\in\\mathbb R^n$，使 $Ax=b$；存在 $y\\in\\mathbb R^m$，使 $A^{\\mathsf T}y=0$，但 $y^{\\mathsf T}b\\ne0$。"
     ]
    ],
    "section": "3. Fredholm 二择一：无解也可以具有一份明确的证明",
@@ -8504,7 +8845,12 @@
    "math": [
     "则称 $\\mathcal B$ 为 $V$ 的一组基。"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "text",
+     "$v_1,\\ldots,v_n$ 属于 $V$，且线性无关；$\\operatorname{span}(v_1,\\ldots,v_n)=V$；"
+    ]
+   ],
    "section": "1. 基同时解决两个问题：能否表示，能否唯一表示？",
    "section_index": 1,
    "books": [
@@ -8618,6 +8964,14 @@
     [
      "text",
      "设 $(u_1,\\ldots,u_p)$ 与 $(v_1,\\ldots,v_q)$ 都是同一空间 $V$ 的基。"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{p=q.}\n$$"
+    ],
+    [
+     "text",
+     "现在才可以正式定义维数。"
     ]
    ],
    "section": "2. 为什么任意两组基的向量个数相同？",
@@ -9596,6 +9950,10 @@
     [
      "text",
      "设 $A=[a_1\\ \\cdots\\ a_n]$，则"
+    ],
+    [
+     "math",
+     "$$\n(A^{\\mathsf T}A)_{jj}\n=a_j^{\\mathsf T}a_j\n=\\sum_{i=1}^{m}a_{ij}^2.\n$$"
     ]
    ],
    "section": "7.1 为什么 $A^{\\mathsf T}A=0$ 能推出 $A=0$？",
@@ -9783,7 +10141,16 @@
    "math": [
     "$$\n\\det B\\ne0.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\n\\det B\\ne0.\n$$"
+    ],
+    [
+     "text",
+     "沿 $B$ 的第一行展开："
+    ]
+   ],
    "section": "为什么所有 $r+1$ 阶子式为零就足够？",
    "section_index": null,
    "books": [
@@ -10070,6 +10437,14 @@
     [
      "math",
      "$$\n\\boxed{\nd(U)=r\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\nj_1<j_2<\\cdots<j_r.\n$$"
+    ],
+    [
+     "text",
+     "首先证明存在非零的 $r$ 阶子式。"
     ]
    ],
    "section": "行阶梯形中一定能找到多大的非零子式？",
@@ -10129,6 +10504,10 @@
     [
      "text",
      "则以下三个条件等价："
+    ],
+    [
+     "text",
+     "$r(A)\\ge k$；$A$ 中存在至少一个非零的 $k$ 阶子式；$A$ 中存在一个 $k\\times k$ 可逆子矩阵。"
     ]
    ],
    "section": "三种等价的数学表述",
@@ -10192,6 +10571,10 @@
     [
      "text",
      "那么："
+    ],
+    [
+     "text",
+     "$A$ 中至少存在一个 $r$ 阶可逆子矩阵；$A$ 中不存在任何更高阶的可逆子矩阵；对于所有 $1\\le k\\le r$，$A$ 中都存在某个 $k$ 阶可逆子矩阵。"
     ]
    ],
    "section": "从「秩至少为 $k$」到「秩等于 $k$」",
@@ -10608,6 +10991,14 @@
     [
      "math",
      "$$\n\\boxed{\nP=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}.\n}\n$$"
+    ],
+    [
+     "math",
+     "$$\np=Pb,\\qquad e=(I-P)b.\n$$"
+    ],
+    [
+     "text",
+     "对于 $m\\times n$ 的满列秩矩阵 $A$，必须区分四个对象："
     ]
    ],
    "section": "4. 投影矩阵：将寻找最近点变成一次矩阵乘法",
@@ -10757,6 +11148,14 @@
     [
      "math",
      "$$\n\\boxed{r(P)=\\operatorname{tr}(P)=r.}\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\n\\operatorname{tr}(P)\n&=\\operatorname{tr}\n\\left(A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}\\right)\\\\\n&=\\operatorname{tr}\n\\left((A^{\\mathsf T}A)^{-1}A^{\\mathsf T}A\\right)\\\\\n&=\\operatorname{tr}(I_r)=r.\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "循环性质可以直接由"
     ]
    ],
    "section": "7. 为什么投影矩阵的迹等于秩？",
@@ -11027,6 +11426,14 @@
     [
      "text",
      "依次构造"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\nb_1&=a_1,\\\\\nb_k&=a_k-\n\\sum_{j=1}^{k-1}\n\\frac{b_j^{\\mathsf T}a_k}{b_j^{\\mathsf T}b_j}b_j,\n\\qquad k=2,\\ldots,n.\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "所得 $b_1,\\ldots,b_n$ 是一组非零、两两正交的向量。再令"
     ]
    ],
    "section": "4. 一般构造：每一步只处理一个新的方向",
@@ -11066,6 +11473,10 @@
     [
      "text",
      "设 $a_1,\\ldots,a_n$ 线性无关，按照 Gram–Schmidt 公式构造 $b_1,\\ldots,b_n$。则："
+    ],
+    [
+     "text",
+     "所有 $b_k$ 均非零，且彼此正交；对任意 $1\\le k\\le n$，都有"
     ]
    ],
    "section": "5. 为什么正交化一定正确？",
@@ -11146,7 +11557,16 @@
    "math": [
     "$$\nc_1q_1+\\cdots+c_kq_k=0.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nc_1q_1+\\cdots+c_kq_k=0.\n$$"
+    ],
+    [
+     "text",
+     "两边分别与 $q_i$ 求内积，利用标准正交条件，得到"
+    ]
+   ],
    "section": "2. 从标准正交组到矩阵 Q",
    "section_index": 2,
    "books": [
@@ -11234,6 +11654,14 @@
     [
      "math",
      "$$\n\\boxed{(Qx)^{\\mathsf T}(Qy)=x^{\\mathsf T}y.}\n$$"
+    ],
+    [
+     "math",
+     "$$\n(Qx)^{\\mathsf T}(Qy)\n=x^{\\mathsf T}Q^{\\mathsf T}Qy\n=x^{\\mathsf T}y.\n$$"
+    ],
+    [
+     "text",
+     "内积保持不变，立即带来三个几何结论。"
     ]
    ],
    "section": "4. 正交矩阵为什么保持几何形状？",
@@ -12056,7 +12484,16 @@
    "math": [
     "$$\nk\\equiv\\tau(\\sigma)\\pmod 2.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nk\\equiv\\tau(\\sigma)\\pmod 2.\n$$"
+    ],
+    [
+     "text",
+     "这解决了一个关键问题：即使存在不同的交换方案，它们也会给出相同的最终符号。"
+    ]
+   ],
    "section": "3. 排列为什么能够决定符号？",
    "section_index": 3,
    "books": [
@@ -12184,6 +12621,14 @@
     [
      "text",
      "也就是"
+    ],
+    [
+     "math",
+     "$$\n\\det A=\n\\sum_{j=1}^n(-1)^{i+j}a_{ij}M_{ij}.\n$$"
+    ],
+    [
+     "text",
+     "公式不要求矩阵可逆，也不要求所选行具有零元素。"
     ]
    ],
    "section": "2. 按行展开：多线性如何产生递推公式？",
@@ -12222,6 +12667,10 @@
     [
      "text",
      "删除第 $i$ 行与第 $j$ 列，其余元素保持原来的相对顺序，得到一个 $n-1$ 阶方阵。这个方阵的行列式称为元素 $a_{ij}$ 的余子式，记为 $M_{ij}$。"
+    ],
+    [
+     "math",
+     "$$\nM_{ij}=\\det A_{\\widehat i,\\widehat j}.\n$$"
     ]
    ],
    "section": "2. 余子式与代数余子式",
@@ -12311,6 +12760,14 @@
     [
      "text",
      "则"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\\det A=a_{ij}A_{ij}\n=(-1)^{i+j}a_{ij}M_{ij}.}\n$$"
+    ],
+    [
+     "text",
+     "注意，甚至不必要求 $a_{ij}$ 非零。若它也是零，公式两侧均为零。"
     ]
    ],
    "section": "4. 单非零元展开引理",
@@ -12349,6 +12806,14 @@
     [
      "text",
      "若 $r_i=r_j$，其中 $i\\ne j$，则 $\\det A=0$。"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\n0&=D(\\ldots,u+v,\\ldots,u+v,\\ldots)\\\\\n&=D(\\ldots,u,\\ldots,u,\\ldots)\\\\\n&\\quad+D(\\ldots,u,\\ldots,v,\\ldots)\\\\\n&\\quad+D(\\ldots,v,\\ldots,u,\\ldots)\\\\\n&\\quad+D(\\ldots,v,\\ldots,v,\\ldots).\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "第一项与第四项为零，因此中间两项互为相反数。"
     ]
    ],
    "section": "1.1 交替性：重复的方向不产生贡献",
@@ -12403,6 +12868,14 @@
     [
      "text",
      "将第 $i$ 行的 $\\lambda$ 倍加到第 $j$ 行，其中 $i\\ne j$，行列式不变。"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\n&D(\\ldots,r_i,\\ldots,r_j+\\lambda r_i,\\ldots)\\\\\n&=D(\\ldots,r_i,\\ldots,r_j,\\ldots)\\\\\n&\\quad+\\lambda D(\\ldots,r_i,\\ldots,r_i,\\ldots).\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "第二项具有两个相同行，因此为零，故"
     ]
    ],
    "section": "2.2 倍加变换为什么保持行列式？",
@@ -13115,6 +13588,14 @@
     [
      "text",
      "相应的矩阵多项式为"
+    ],
+    [
+     "math",
+     "$$\np(A)=c_0I+c_1A+\\cdots+c_kA^k.\n$$"
+    ],
+    [
+     "text",
+     "若 $Ax=\\lambda x$ 且 $x\\ne0$，则"
     ]
    ],
    "section": "1. 一个特征向量，怎样贯穿多次矩阵运算？",
@@ -13157,6 +13638,14 @@
     [
      "text",
      "若 $u,v$ 分别对应于同一矩阵的两个不同特征值，且 $\\alpha\\beta\\ne0$，则 $\\alpha u+\\beta v$ 不是该矩阵的特征向量。"
+    ],
+    [
+     "math",
+     "$$\nA(\\alpha u+\\beta v)\n=\\theta(\\alpha u+\\beta v).\n$$"
+    ],
+    [
+     "text",
+     "整理得到"
     ]
    ],
    "section": "3. 特征向量之间能否进行加法？",
@@ -13208,6 +13697,14 @@
     [
      "text",
      "则 $A$ 的所有特征值都属于这些圆盘的并集："
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\n\\sigma(A)\\subseteq\\bigcup_{i=1}^nD_i.\n}\n$$"
+    ],
+    [
+     "text",
+     "其中 $\\sigma(A)$ 表示矩阵的特征值集合。"
     ]
    ],
    "section": "8. 不求特征多项式，也能限制特征值的位置",
@@ -13342,6 +13839,14 @@
     [
      "text",
      "$AB$ 与 $BA$ 具有相同的非零特征值。"
+    ],
+    [
+     "math",
+     "$$\nABv=\\lambda v,\\qquad v\\ne0,\\quad\\lambda\\ne0.\n$$"
+    ],
+    [
+     "text",
+     "首先，$Bv\\ne0$。否则 $ABv=0$，与 $\\lambda v\\ne0$ 矛盾。"
     ]
    ],
    "section": "5. 改变乘法顺序：为什么 $AB$ 与 $BA$ 共享非零特征值？",
@@ -13435,6 +13940,14 @@
     [
      "text",
      "则"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\np_A(A)=A^n+c_{n-1}A^{n-1}\n+\\cdots+c_0I=0.\n}\n$$"
+    ],
+    [
+     "text",
+     "这意味着每个方阵都满足自身的特征多项式。"
     ]
    ],
    "section": "7. Cayley–Hamilton 定理：不依赖对角化也能化简矩阵幂",
@@ -13465,7 +13978,7 @@
    "level": "必记",
    "name": "正定、负定与半正定",
    "auto_name": false,
-   "statement": "设 $A\\in\\mathbb R^{n\\times n}$ 为实对称矩阵，记 $q_A(x)=x^{\\mathsf T}Ax$。 若对所有 $x\\ne0$，都有 $q_A(x)>0$，则称 $A$ 为正定矩阵，记作 $A\\succ0$。；若对所有 $x\\ne0$，都有 $q_A(x)<0$，则称 $A$ 为负定矩阵，记作 $A\\prec0$。；若对所有 $x$，都有 $q_A(x)\\ge0$，则称 $A$ 为半正定矩阵，记作 $A\\succeq0$。；若对所有 $x$，都有 $q_A(x)\\le0$，则称 $A$ 为半负定矩阵，记作 $A\\preceq0$。",
+   "statement": "设 $A\\in\\mathbb R^{n\\times n}$ 为实对称矩阵，记 $q_A(x)=x^{\\mathsf T}Ax$。 若对所有 $x\\ne0$，都有 $q_A(x)>0$，则称 $A$ 为正定矩阵，记作 $A\\succ0$；若对所有 $x\\ne0$，都有 $q_A(x)<0$，则称 $A$ 为负定矩阵，记作 $A\\prec0$；若对所有 $x$，都有 $q_A(x)\\ge0$，则称 $A$ 为半正定矩阵，记作 $A\\succeq0$；若对所有 $x$，都有 $q_A(x)\\le0$，则称 $A$ 为半负定矩阵，记作 $A\\preceq0$。",
    "math": [
     "如果二次型既能取正值，又能取负值，则称其为不定的。"
    ],
@@ -13473,6 +13986,10 @@
     [
      "text",
      "设 $A\\in\\mathbb R^{n\\times n}$ 为实对称矩阵，记 $q_A(x)=x^{\\mathsf T}Ax$。"
+    ],
+    [
+     "text",
+     "若对所有 $x\\ne0$，都有 $q_A(x)>0$，则称 $A$ 为正定矩阵，记作 $A\\succ0$；若对所有 $x\\ne0$，都有 $q_A(x)<0$，则称 $A$ 为负定矩阵，记作 $A\\prec0$；若对所有 $x$，都有 $q_A(x)\\ge0$，则称 $A$ 为半正定矩阵，记作 $A\\succeq0$；若对所有 $x$，都有 $q_A(x)\\le0$，则称 $A$ 为半负定矩阵，记作 $A\\preceq0$。"
     ]
    ],
    "section": "1. 从一个数的正负，到所有方向上的正负",
@@ -13519,7 +14036,7 @@
    "level": "必记",
    "name": "实对称矩阵正定的五种等价判据",
    "auto_name": false,
-   "statement": "对于实对称矩阵 $A$，以下条件等价： 对任意 $x\\ne0$，有 $x^{\\mathsf T}Ax>0$。；$A$ 的全部特征值严格大于零。；不交换行的标准消元能够得到 $n$ 个严格为正的主元。；$A$ 的全部顺序主子式（同济定理 9 写作「各阶主子式」，指左上角的顺序主子式，不是全部主子式）严格大于零。；存在可逆实方阵 $R$，使 $A=R^{\\mathsf T}R$。",
+   "statement": "对于实对称矩阵 $A$，以下条件等价： 对任意 $x\\ne0$，有 $x^{\\mathsf T}Ax>0$；$A$ 的全部特征值严格大于零；不交换行的标准消元能够得到 $n$ 个严格为正的主元；$A$ 的全部顺序主子式（同济定理 9 写作「各阶主子式」，指左上角的顺序主子式，不是全部主子式）严格大于零；存在可逆实方阵 $R$，使 $A=R^{\\mathsf T}R$。",
    "math": [
     "这些条件并不是五种独立的正定性，而是从不同结构中识别同一种性质。"
    ],
@@ -13527,6 +14044,10 @@
     [
      "text",
      "对于实对称矩阵 $A$，以下条件等价："
+    ],
+    [
+     "text",
+     "对任意 $x\\ne0$，有 $x^{\\mathsf T}Ax>0$；$A$ 的全部特征值严格大于零；不交换行的标准消元能够得到 $n$ 个严格为正的主元；$A$ 的全部顺序主子式（同济定理 9 写作「各阶主子式」，指左上角的顺序主子式，不是全部主子式）严格大于零；存在可逆实方阵 $R$，使 $A=R^{\\mathsf T}R$。"
     ]
    ],
    "section": "2. 五种判据为什么在描述同一件事？",
@@ -13696,6 +14217,10 @@
     [
      "math",
      "$$\n\\boxed{A=LL^{\\mathsf T},}\n$$"
+    ],
+    [
+     "math",
+     "$$\nA=R^{\\mathsf T}R,\n\\qquad R=L^{\\mathsf T}.\n$$"
     ]
    ],
    "section": "2. Cholesky 分解：将正定性转化为三角结构",
@@ -13821,6 +14346,14 @@
     [
      "text",
      "右侧矩阵对称，并且对于任意非零向量 $x$，"
+    ],
+    [
+     "math",
+     "$$\nx^{\\mathsf T}A^{1/2}BA^{1/2}x\n=(A^{1/2}x)^{\\mathsf T}B(A^{1/2}x)>0.\n$$"
+    ],
+    [
+     "text",
+     "因此右侧矩阵正定。"
     ]
    ],
    "section": "4.2 两个正定矩阵的乘积：正特征值不等于正定",
@@ -13976,6 +14509,14 @@
     [
      "text",
      "若同阶矩阵 $A,B$ 之间存在上述关系，其中 $C$ 可逆，则称 $A$ 与 $B$ 合同。"
+    ],
+    [
+     "math",
+     "$$\nB^{\\mathsf T}\n=C^{\\mathsf T}A^{\\mathsf T}C\n=C^{\\mathsf T}AC=B.\n$$"
+    ],
+    [
+     "text",
+     "由于 $C,C^{\\mathsf T}$ 均可逆，还有"
     ]
    ],
    "section": "3. 变量替换为什么对应合同，而不是相似？",
@@ -14138,6 +14679,14 @@
     [
      "text",
      "任意实二次型经过可逆实线性变换化为标准形时，正系数、负系数、零系数的个数分别保持不变。"
+    ],
+    [
+     "math",
+     "$$\np,\\qquad q,\\qquad z=n-p-q,\n$$"
+    ],
+    [
+     "text",
+     "其中 $p,q$ 分别称为正惯性指数与负惯性指数。由对角矩阵的秩可知"
     ]
    ],
    "section": "6. 标准形可以不同，但正负方向的数量不能改变",
@@ -14411,6 +14960,14 @@
     [
      "math",
      "$$\n\\boxed{f(Qy)=\\sum_{i=1}^n\\lambda_i y_i^2.}\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\|x\\|^2=\\|Qy\\|^2=\\|y\\|^2,\n$$"
+    ],
+    [
+     "text",
+     "因此变换保持长度与角度。我们是在不改变欧氏几何结构的前提下，为二次型找到最合适的坐标方向。"
     ]
    ],
    "section": "将正交对角化用于二次型",
@@ -14602,6 +15159,10 @@
     [
      "text",
      "则"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{A\\overline v=\\overline\\lambda\\,\\overline v.}\n$$"
     ]
    ],
    "section": "3. 为什么实矩阵的非实特征值总是成对出现？",
@@ -14685,6 +15246,14 @@
     [
      "text",
      "与实内积不同，复内积一般不是实数，交换两个向量时也不再保持原值，而是变为原来的共轭："
+    ],
+    [
+     "math",
+     "$$\n\\langle y,x\\rangle\n=\\overline{\\langle x,y\\rangle}.\n$$"
+    ],
+    [
+     "text",
+     "本篇采用第一变量共轭线性、第二变量线性的约定，因此"
     ]
    ],
    "section": "4. 复内积：为什么不能继续使用 $x^{\\mathsf T}y$？",
@@ -15006,6 +15575,14 @@
     [
      "text",
      "则全部 $n$ 次单位根为"
+    ],
+    [
+     "math",
+     "$$\n1,\\omega,\\omega^2,\\ldots,\\omega^{n-1}.\n$$"
+    ],
+    [
+     "text",
+     "它们均位于复平面的单位圆上，并将圆周等分为 $n$ 份。例如，四次单位根为 $1,i,-1,-i$。"
     ]
    ],
    "section": "1. 从循环移位寻找特征向量",
@@ -15165,6 +15742,14 @@
     [
      "text",
      "写成矩阵形式就是"
+    ],
+    [
+     "math",
+     "$$\n\\widehat x=F^*x.\n$$"
+    ],
+    [
+     "text",
+     "由于 $FF^*=nI$，逆变换为"
     ]
    ],
    "section": "4. DFT：将普通坐标转换为傅里叶坐标",
@@ -15208,6 +15793,14 @@
     [
      "math",
      "$$\n(P^rx)_j=x_{(j-r)\\bmod n}.\n$$"
+    ],
+    [
+     "math",
+     "$$\nc*x=\\sum_{r=0}^{n-1}c_rP^rx=C(c)x.\n$$"
+    ],
+    [
+     "text",
+     "也就是说，循环卷积就是一个特殊的矩阵乘向量运算，其矩阵恰好是循环矩阵。"
     ]
    ],
    "section": "6. 循环卷积：为什么频域中的矩阵乘法能够变成逐项乘法？",
@@ -15718,6 +16311,14 @@
     [
      "math",
      "$$\n|\\lambda|\\lVert v\\rVert_2=\\lVert Av\\rVert_2\n\\le\\sigma_1\\|v\\|_2.\n$$"
+    ],
+    [
+     "math",
+     "$$\nA=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}.\n$$"
+    ],
+    [
+     "text",
+     "它具有谱半径 $\\rho(A)=1$，但"
     ]
    ],
    "section": "4. 谱半径为什么不等于谱范数？",
@@ -16157,7 +16758,16 @@
    "math": [
     "$$\nz=z+z'=z'.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nz=z+z'=z'.\n$$"
+    ],
+    [
+     "text",
+     "因此零元素唯一。"
+    ]
+   ],
    "section": "3.1 零元素与负元素为什么唯一？",
    "section_index": null,
    "books": [
@@ -16286,7 +16896,16 @@
    "math": [
     "$$\nu=\\sum_i a_iv_i,\\qquad\nw=\\sum_i b_iv_i,\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nu=\\sum_i a_iv_i,\\qquad\nw=\\sum_i b_iv_i,\n$$"
+    ],
+    [
+     "text",
+     "则"
+    ]
+   ],
    "section": "5. 坐标映射：将抽象对象转换成普通向量",
    "section_index": 5,
    "books": [
@@ -16373,7 +16992,12 @@
    "math": [
     "$$\n\\Phi_V:V\\longrightarrow\\mathbb R^n,\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\n\\Phi_V:V\\longrightarrow\\mathbb R^n,\n$$"
+    ]
+   ],
    "section": "有限维线性空间的同构判据",
    "section_index": null,
    "books": [
@@ -16514,6 +17138,14 @@
     [
      "text",
      "线性相关向量组经过线性映射后仍然线性相关。"
+    ],
+    [
+     "math",
+     "$$\n(D(1),D(t),D(t^2))=(0,1,2t),\n$$"
+    ],
+    [
+     "text",
+     "这是一个线性相关组。原来的三个独立方向中，常数函数方向被消去了。"
     ]
    ],
    "section": "3. 线性映射保留什么，又可能破坏什么？",
@@ -16775,6 +17407,14 @@
     [
      "text",
      "由原像的唯一性，"
+    ],
+    [
+     "math",
+     "$$\nT^{-1}(\\alpha y_1+\\beta y_2)\n=\\alpha T^{-1}(y_1)+\\beta T^{-1}(y_2).\n$$"
+    ],
+    [
+     "text",
+     "所以逆映射也是线性的。"
     ]
    ],
    "section": "6. 复合与逆映射：线性作用怎样连接起来？",
@@ -16879,6 +17519,14 @@
     [
      "text",
      "设 $V,W$ 是有限维实向量空间，$(v_1,\\ldots,v_n)$ 是 $V$ 的一组基。"
+    ],
+    [
+     "math",
+     "$$\nT:V\\longrightarrow W\n$$"
+    ],
+    [
+     "text",
+     "满足"
     ]
    ],
    "section": "2. 为什么只需要知道基向量的像？",
@@ -17020,7 +17668,16 @@
    "math": [
     "$$\nc_1v_1+\\cdots+c_sv_s=0.\n$$"
    ],
-   "parts": [],
+   "parts": [
+    [
+     "math",
+     "$$\nc_1v_1+\\cdots+c_sv_s=0.\n$$"
+    ],
+    [
+     "text",
+     "令 $c_j$ 是下标最大的非零系数。对等式两边作用 $N^{j-1}$，所有下标小于 $j$ 的向量均被送到零，而"
+    ]
+   ],
    "section": "广义特征向量链",
    "section_index": null,
    "books": [
@@ -17101,6 +17758,14 @@
     [
      "text",
      "若方阵 $N$ 满足 $N^s=0$，则称其为幂零矩阵。使该等式成立的最小正整数 $s$，称为幂零指数。"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\n\\text{幂零指数}=\\max_i s_i.\n}\n$$"
+    ],
+    [
+     "text",
+     "例如，上一节的矩阵 $A$ 的幂零指数为 $3$，而 $B$ 的幂零指数为 $2$。"
     ]
    ],
    "section": "6. 幂零指数与平方为零矩阵的秩界",
@@ -17520,6 +18185,10 @@
     [
      "text",
      "对任意 $x,y\\in V$ 及 $\\alpha\\in\\mathbb R$ 满足："
+    ],
+    [
+     "text",
+     "正定性（positive definiteness）：；绝对齐次性（absolute homogeneity）：；三角不等式（triangle inequality）："
     ]
    ],
    "section": "2. 范数的三个基本公理",
@@ -17602,6 +18271,14 @@
     [
      "text",
      "设 $x,y\\in B$，则 $\\|x\\|\\le1$、$\\|y\\|\\le1$。"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\n\\|\\theta x+(1-\\theta)y\\|\n&\\le\\theta\\|x\\|+(1-\\theta)\\|y\\|\\\\\n&\\le\\theta+(1-\\theta)=1.\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "因此 $\\theta x+(1-\\theta)y\\in B$，单位球是凸集。"
     ]
    ],
    "section": "为什么范数的单位球一定是凸集？",
@@ -18122,6 +18799,14 @@
     [
      "math",
      "$$\n\\operatorname{softmax}(z+c\\mathbf 1)\n=\n\\operatorname{softmax}(z)\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\begin{aligned}\np_i'\n&=\\frac{e^{z_i+c}}{\\sum_j e^{z_j+c}}\\\\\n&=\\frac{e^ce^{z_i}}{e^c\\sum_j e^{z_j}}\\\\\n&=\\frac{e^{z_i}}{\\sum_j e^{z_j}}\\\\\n&=p_i\n\\end{aligned}\n$$"
+    ],
+    [
+     "text",
+     "因此，Softmax 只关心各个分数之间的相对差异，而不关心它们整体处于什么数值水平。"
     ]
    ],
    "section": "5.3 Softmax 的重要性质",
@@ -18333,6 +19018,14 @@
     [
      "math",
      "$$\n\\Sigma=\n\\begin{pmatrix}\n\\operatorname{Var}(X_1)&\\cdots&\n\\operatorname{Cov}(X_1,X_d)\\\\\n\\vdots&\\ddots&\\vdots\\\\\n\\operatorname{Cov}(X_d,X_1)&\\cdots&\n\\operatorname{Var}(X_d)\n\\end{pmatrix}.\n$$"
+    ],
+    [
+     "math",
+     "$$\n\\Sigma^{\\mathsf T}=\\Sigma.\n$$"
+    ],
+    [
+     "text",
+     "展开定义还可以得到"
     ]
    ],
    "section": "4. 将多个变量的共同波动组织成矩阵",
@@ -18379,6 +19072,10 @@
     [
      "text",
      "即对于任意 $w\\in\\mathbb R^d$，"
+    ],
+    [
+     "math",
+     "$$\nw^{\\mathsf T}\\Sigma w\\ge0.\n$$"
     ]
    ],
    "section": "6. 为什么协方差矩阵必然半正定？",
@@ -18466,6 +19163,14 @@
     [
      "text",
      "从内积角度看，这就是中心化随机变量之间的夹角余弦："
+    ],
+    [
+     "math",
+     "$$\n\\rho_{XY}\n=\\frac{\\langle\\widetilde X,\\widetilde Y\\rangle}\n{\\|\\widetilde X\\|\\|\\widetilde Y\\|}.\n$$"
+    ],
+    [
+     "text",
+     "根据 Cauchy–Schwarz 不等式，"
     ]
    ],
    "section": "8. 相关系数：消除测量尺度的影响",
@@ -18594,6 +19299,14 @@
     [
      "text",
      "则"
+    ],
+    [
+     "math",
+     "$$\n\\boxed{\n\\frac{\\sqrt N(\\bar X-\\mu)}{\\sigma}\n\\xrightarrow{d}\\mathcal N(0,1).\n}\n$$"
+    ],
+    [
+     "text",
+     "其中 $\\xrightarrow{d}$ 表示依分布收敛。"
     ]
    ],
    "section": "7. 中心极限定理：为什么均值的波动接近正态分布？",

@@ -110,10 +110,10 @@ test("回执只匹配当前 event_id 与 revision 时为已入储备", () => {
   assert.equal(s.state, "acknowledged");
   const stale = taskSelectionState(task, merged, [{ ...ack, revision: task.revision - 1 }]);
   assert.equal(stale.state, "selected_pending");
-  assert.match(stale.label, /待新修订回执/);
+  assert.match(stale.label, /回执过期/);
 });
 
-test("回执缺失不等于未导入：选择仍显示待同步，不伪造已入储备", () => {
+test("回执缺失不等于未导入：选择仍显示待批准，不伪造已导出", () => {
   const { model } = setup();
   const task = model.content.tasks[0];
   const merged = mergeEvents([selectEvent(task, "e1")]);
