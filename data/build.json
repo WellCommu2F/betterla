@@ -1,8 +1,8 @@
 {
   "format": "betterla-build",
   "schema_version": 1,
-  "build_id": "r36-20261202040557",
-  "built_at": "2026-12-02T04:05:57.980Z",
+  "build_id": "r36-20261202050631",
+  "built_at": "2026-12-02T05:06:31.986Z",
   "package_id": "la.web.build.036",
   "release": 36,
   "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
