@@ -1602,7 +1602,8 @@ function conclusionArticle(c, model, ctx) {
     const rendered = new Set();
     for (const part of parts) {
       const chunk = h("div", { class: part[0] === "math" ? "cidx-math" : "cidx-text" });
-      renderRichText(chunk, part[1]);
+      if (part[0] === "math") renderRichText(chunk, part[1]);
+      else renderCidxStatement(chunk, part[1]);
       textBlock.append(chunk);
       if (part[0] === "math") rendered.add(part[1].trim());
     }
@@ -1613,7 +1614,7 @@ function conclusionArticle(c, model, ctx) {
       textBlock.append(chunk);
     }
   } else if (c.statement) {
-    renderRichText(textBlock, c.statement);
+    renderCidxStatement(textBlock, c.statement);
     for (const m of c.math || []) renderRichText(textBlock, m);
   }
 
@@ -1693,6 +1694,21 @@ function cidxNormalize(s) {
   return out
     .replace(/[\u2010-\u2015\-–—\s]+/g, "")
     .replace(/[（）()\[\]{}「」『』,，.。;；:：]/g, "");
+}
+
+/** 多条件陈述（≥3 个分号）按行列出，避免挤成一段。 */
+function renderCidxStatement(box, text) {
+  const s = String(text || "");
+  if (s.split("；").length >= 4) {
+    const ul = h("ul", { class: "cidx-cond-list" });
+    for (const piece of s.split("；")) {
+      const one = piece.trim();
+      if (one) ul.append(h("li", {}, ...inlineNodes(piece)));
+    }
+    box.append(ul);
+    return;
+  }
+  renderRichText(box, s);
 }
 
 export function renderMemory(model, ctx) {

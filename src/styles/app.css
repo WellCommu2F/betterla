@@ -1054,3 +1054,5 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
 .cidx-context-label { font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
 
 .cidx-filter-hint { font-size: 11.5px; color: var(--faint, #9ca3af); }
+.cidx-cond-list { margin: 6px 0 0 18px; padding: 0; }
+.cidx-cond-list li { margin: 2px 0; line-height: 1.7; }
