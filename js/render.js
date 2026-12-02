@@ -192,7 +192,7 @@ export function renderSidebar(model, route, ui, ctx) {
     h(
       "div",
       { class: "side-footer" },
-      navLink("#/memory", "list", "复习提纲", route.name === "memory"),
+      navLink("#/memory", "list", "结论索引", route.name === "memory"),
       navLink("#/topics", "grid", "主题索引", route.name === "topics"),
       navLink("#/tools", "tool", "同济定理工具", route.name === "tools"),
       navLink("#/selection", "check", "选择与同步", route.name === "selection"),
@@ -1479,195 +1479,261 @@ function renderSyncPanel(ctx, model) {
   return wrap;
 }
 
-/* ------------------------------- 复习提纲 ------------------------------- */
+/* ------------------------------- 结论索引 ------------------------------- */
 
-/** 一组记忆包按教材分组：包带 unit_id，教材归属从该单元的 navigation 取。 */
-function bookOfUnit(unit) {
-  const books = (unit?.navigation || []).map((n) => n.book).filter(Boolean);
-  return books[0] || "其他";
+const KIND_ORDER = ["定义", "定理", "命题", "推论", "性质", "引理", "公式", "不等式", "算法", "结论"];
+
+function unitLocatorFor(unit, book) {
+  const nav = unit?.navigation || [];
+  const hit = nav.find((n) => n.book === book);
+  return hit?.locator || "";
+}
+
+/** 结论的教材来源：列出每本书的对应章节，并链接到对应单元。 */
+function conclusionSources(c, model) {
+  const unit = model.unitMap.get(c.unit_id);
+  const nav = unit?.navigation || [];
+  if (!nav.length) {
+    return [h("span", { class: "cidx-src-item" }, "来源：作者正文")];
+  }
+  return nav.map((n) =>
+    h(
+      "span",
+      { class: "cidx-src-item" },
+      h("span", { class: "cidx-src-book" }, n.book),
+      n.locator ? h("span", { class: "cidx-src-loc" }, sectionLabel(n.locator)) : null
+    )
+  );
+}
+
+function levelChip(level) {
+  return h("span", { class: `cidx-level lv-${level}` }, level);
+}
+
+function kindChip(kind) {
+  return h("span", { class: "cidx-kind" }, kind === "结论" ? "条目" : kind);
+}
+
+/**
+ * 结论卡片（参考手册式，不是卡片流）：
+ *   类型 · 掌握等级 | 结论名 | 教材标签
+ *   正文（含公式）
+ *   折叠：来源与证明 / 使用例
+ */
+function conclusionArticle(c, model, ctx) {
+  // 按原文顺序渲染（文字与公式交替），避免公式被挤到句尾
+  const textBlock = h("div", { class: "cidx-statement" });
+  const parts = Array.isArray(c.parts) ? c.parts : [];
+  if (parts.length) {
+    for (const part of parts) {
+      const chunk = h("div", { class: part[0] === "math" ? "cidx-math" : "cidx-text" });
+      renderRichText(chunk, part[1]);
+      textBlock.append(chunk);
+    }
+  } else if (c.statement) {
+    renderRichText(textBlock, c.statement);
+    for (const m of c.math || []) renderRichText(textBlock, m);
+  }
+  const mathBlock = h("div", { class: "cidx-math" });
+
+  const srcRows = [
+    h("div", { class: "cidx-src-row" }, ...conclusionSources(c, model)),
+    h(
+      "div",
+      { class: "cidx-src-row" },
+      h(
+        "a",
+        { class: "cidx-link", href: `#/unit/${encodeURIComponent(c.unit_id)}` },
+        `打开对应文章${c.section ? ` · ${c.section}` : ""}`
+      )
+    )
+  ];
+
+  const details = h(
+    "details",
+    { class: "cidx-more" },
+    h("summary", {}, "来源与推导"),
+    ...srcRows
+  );
+
+  const examples = (c.examples || []).filter(Boolean);
+  const exampleBox = examples.length
+    ? h(
+        "details",
+        { class: "cidx-more" },
+        h("summary", {}, "使用例与易错点"),
+        h("ul", { class: "cidx-examples" }, ...examples.map((x) => h("li", {}, x)))
+      )
+    : null;
+
+  return h(
+    "article",
+    { class: "cidx-item", id: c.id },
+    h(
+      "div",
+      { class: "cidx-head" },
+      kindChip(c.kind),
+      levelChip(c.level),
+      h("h3", { class: "cidx-name" }, c.name),
+      h(
+        "span",
+        { class: "cidx-tags" },
+        ...(c.book_tags || []).map((b) => h("span", { class: `cidx-tag tag-${b === "Strang" ? "st" : "tj"}` }, b)),
+        c.needs_review ? h("span", { class: "cidx-tag tag-review", title: "由小节标题自动提取，尚未逐条校对" }, "待核查") : null
+      )
+    ),
+    textBlock,
+    mathBlock,
+    details,
+    exampleBox
+  );
 }
 
 export function renderMemory(model, ctx) {
-  setTitle("复习提纲");
-  const bundles = (model.content.bundles || []).filter((b) => b && b.items && b.items.length);
-  const qs = new URLSearchParams((location.hash.split("?")[1] || ""));
+  setTitle("结论索引");
+  const data = model.content.conclusions;
+  const all = (data?.conclusions || []).filter((c) => c && c.name);
+  const topics = data?.topics || [];
+  const topicMap = new Map(topics.map((t) => [t.topic_id, t]));
+
+  const qs = new URLSearchParams(location.hash.split("?")[1] || "");
   const bookFilter = qs.get("book") || "all";
   const levelFilter = qs.get("level") || "all";
+  const kindFilter = qs.get("kind") || "all";
   const levels = ["必记", "会用", "查阅"];
+  const kinds = KIND_ORDER.filter((k) => all.some((c) => c.kind === k));
 
-  const enriched = bundles.map((b) => {
-    const unit = model.unitMap.get(b.unit_id);
-    const books = (unit?.navigation || []).map((n) => n.book).filter(Boolean);
-    const book = books[0] || "其他";
-    const loc = (unit?.navigation || []).find((n) => n.book === book)?.locator || "";
-    return { ...b, unit, book, loc, chapter: chapterOf(loc) };
-  });
-
-  const shown = enriched.filter(
-    (b) => (bookFilter === "all" || b.book === bookFilter) && (levelFilter === "all" || b.level === levelFilter)
+  const shown = all.filter(
+    (c) =>
+      (bookFilter === "all" || (c.book_tags || []).includes(bookFilter)) &&
+      (levelFilter === "all" || c.level === levelFilter) &&
+      (kindFilter === "all" || c.kind === kindFilter)
   );
 
   const counts = {};
-  for (const lv of levels) counts[lv] = enriched.filter((b) => b.level === lv).length;
+  for (const lv of levels) counts[lv] = all.filter((c) => c.level === lv).length;
 
-  // 按 教材 → 章 → unit_id 排序，并分组
+  const go = (next) => {
+    const q = new URLSearchParams({
+      book: next.book ?? bookFilter,
+      level: next.level ?? levelFilter,
+      kind: next.kind ?? kindFilter
+    });
+    ctx.navigate(`/memory?${q.toString()}`);
+  };
+
+  const chips = h(
+    "div",
+    { class: "cidx-filters" },
+    h("span", { class: "cidx-filter-label" }, "教材"),
+    ...["all", "Strang", "同济"].map((k) =>
+      h(
+        "button",
+        { class: `chip${bookFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ book: k }) },
+        k === "all" ? "全部" : k
+      )
+    ),
+    h("span", { class: "cidx-filter-label" }, "掌握"),
+    h(
+      "button",
+      { class: `chip${levelFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: "all" }) },
+      `全部 ${all.length}`
+    ),
+    ...levels.map((lv) =>
+      h(
+        "button",
+        { class: `chip${levelFilter === lv ? " chip-active" : ""}`, type: "button", onclick: () => go({ level: lv }) },
+        `${lv} ${counts[lv] || 0}`
+      )
+    ),
+    h("span", { class: "cidx-filter-label" }, "类型"),
+    h(
+      "button",
+      { class: `chip${kindFilter === "all" ? " chip-active" : ""}`, type: "button", onclick: () => go({ kind: "all" }) },
+      "全部"
+    ),
+    ...kinds.map((k) =>
+      h(
+        "button",
+        { class: `chip${kindFilter === k ? " chip-active" : ""}`, type: "button", onclick: () => go({ kind: k }) },
+        k === "结论" ? "条目" : k
+      )
+    )
+  );
+
+  // 按「教材 · 章」→ 主题分组
+  const groups = new Map();
+  for (const c of shown) {
+    const t = topicMap.get(c.unit_id) || { topic_id: c.unit_id, title: c.name, chapter: "", book: "其他" };
+    const unit = model.unitMap.get(c.unit_id);
+    const book = bookFilter === "all" ? t.book || "其他" : bookFilter;
+    const loc = bookFilter === "all" ? t.locator : unitLocatorFor(unit, bookFilter);
+    const chapter = chapterOf(loc || t.locator || "");
+    const key = `${book}|${chapter}`;
+    if (!groups.has(key)) groups.set(key, { book, chapter, topics: new Map() });
+    const g = groups.get(key);
+    if (!g.topics.has(t.topic_id)) g.topics.set(t.topic_id, { topic: t, items: [] });
+    g.topics.get(t.topic_id).items.push(c);
+  }
+
   const chapterSort = (a, b) => {
     const na = /^\d+$/.test(a) ? Number(a) : 999;
     const nb = /^\d+$/.test(b) ? Number(b) : 999;
     return na - nb || String(a).localeCompare(String(b));
   };
-  const groups = new Map();
-  for (const b of shown.sort((x, y) => String(x.book).localeCompare(String(y.book)) || chapterSort(x.chapter, y.chapter) || String(x.unit_id).localeCompare(String(y.unit_id)))) {
-    const key = `${b.book}|${b.chapter}`;
-    if (!groups.has(key)) groups.set(key, { book: b.book, chapter: b.chapter, items: [] });
-    groups.get(key).items.push(b);
-  }
-
-  const chips = h(
-    "div",
-    { class: "memory-filters" },
-    h("span", { class: "memory-filter-label" }, "教材"),
-    ...["all", "Strang", "同济"].map((k) =>
-      h(
-        "button",
-        {
-          class: `chip${bookFilter === k ? " chip-active" : ""}`,
-          type: "button",
-          onclick: () => ctx.navigate(`/memory?book=${encodeURIComponent(k)}&level=${encodeURIComponent(levelFilter)}`),
-        },
-        k === "all" ? "全部" : k
-      )
-    ),
-    h("span", { class: "memory-filter-label" }, "级别"),
-    h(
-      "button",
-      {
-        class: `chip${levelFilter === "all" ? " chip-active" : ""}`,
-        type: "button",
-        onclick: () => ctx.navigate(`/memory?book=${encodeURIComponent(bookFilter)}&level=all`),
-      },
-      `全部 ${enriched.length}`
-    ),
-    ...levels.map((lv) =>
-      h(
-        "button",
-        {
-          class: `chip${levelFilter === lv ? " chip-active" : ""}`,
-          type: "button",
-          onclick: () => ctx.navigate(`/memory?book=${encodeURIComponent(bookFilter)}&level=${encodeURIComponent(lv)}`),
-        },
-        `${lv} ${counts[lv] || 0}`
-      )
-    )
+  const groupList = [...groups.values()].sort(
+    (x, y) => String(x.book).localeCompare(String(y.book)) || chapterSort(x.chapter, y.chapter)
   );
 
-  const empty = h(
-    "p",
-    { class: "page-sub" },
-    bundles.length
-      ? "当前筛选下没有记忆包。"
-      : "记忆包尚未生成。生成后这里会按教材与级别列出，每条都能点回原文。"
+  const body = groupList.map((g) =>
+    h(
+      "section",
+      { class: "cidx-chapter" },
+      h(
+        "h2",
+        { class: "cidx-chapter-title" },
+        `${g.book === "其他" ? "" : g.book + " · "}${chapterLabel(g.chapter)}`,
+        h("span", { class: "cidx-chapter-count" }, `${[...g.topics.values()].reduce((n, x) => n + x.items.length, 0)} 条结论`)
+      ),
+      ...[...g.topics.values()].map(({ topic, items }) =>
+        h(
+          "div",
+          { class: "cidx-topic" },
+          h(
+            "h3",
+            { class: "cidx-topic-title" },
+            h("a", { href: `#/unit/${encodeURIComponent(topic.topic_id)}` }, topic.title),
+            h("span", { class: "cidx-topic-count" }, `${items.length} 条`)
+          ),
+          ...items.map((c) => conclusionArticle(c, model, ctx))
+        )
+      )
+    )
   );
 
   return pageWrap(
     h(
       "header",
       { class: "page-head" },
-      breadcrumb([{ label: "阅读", href: "#/" }, { label: "复习提纲" }]),
-      h("p", { class: "eyebrow" }, "按主题打包"),
-      h("h1", { class: "page-title" }, "复习提纲"),
+      breadcrumb([{ label: "阅读", href: "#/" }, { label: "结论索引" }]),
+      h("p", { class: "eyebrow" }, "重要结论 · 定义 · 定理 · 公式"),
+      h("h1", { class: "page-title" }, "线性代数结论索引"),
       h(
         "p",
         { class: "page-sub" },
-        "每个包围绕一次主动回忆组织：几个相关结论放一起记，整包一个级别。点包名进入原文。"
+        "按知识主题列出两本教材与扩展内容中的重要结论。每条都能展开看来源与推导、跳回原文；掌握程度是学习提示，不影响查阅。"
       ),
-      (() => {
-        const covered = new Set(enriched.map((b) => b.unit_id)).size;
-        if (covered >= model.content.units.length) return null;
-        return h(
-          "p",
-          { class: "memory-coverage" },
-          `已整理 ${covered} / ${model.content.units.length} 篇；其余篇目的记忆包还在整理。`
-        );
-      })(),
+      h(
+        "p",
+        { class: "cidx-summary" },
+        `共 ${all.length} 条结论 · ${topics.length} 个主题 · 必记 ${counts["必记"] || 0} · 会用 ${counts["会用"] || 0} · 查阅 ${counts["查阅"] || 0}`
+      ),
       chips
     ),
-    bundles.length
-      ? h(
-          "div",
-          { class: "memory-groups" },
-          ...[...groups.values()].map((g) =>
-            h(
-              "section",
-              { class: "memory-group" },
-              h(
-                "h2",
-                { class: "memory-group-title" },
-                `${g.book === "其他" ? "" : g.book + " · "}${chapterLabel(g.chapter)}`,
-                h("span", { class: "memory-group-count" }, `${g.items.length} 个包`)
-              ),
-              h(
-                "div",
-                { class: "memory-list" },
-                ...g.items.map((b) =>
-                  h(
-                    "article",
-                    { class: "memory-item" },
-                    h(
-                      "div",
-                      { class: "memory-head" },
-                      h("span", { class: `memory-level lv-${b.level || "会用"}` }, b.level || "会用"),
-                      h(
-                        "a",
-                        { class: "memory-pkg", href: `#/unit/${encodeURIComponent(b.unit_id)}` },
-                        b.name
-                      ),
-                      b.unit ? h("span", { class: "memory-unit-name" }, b.unit.title) : null
-                    ),
-                    h("ul", { class: "memory-items" }, ...(b.items || []).map((it) => h("li", {}, ...inlineNodesForMemory(it)))),
-                    b.when ? h("p", { class: "memory-note" }, h("strong", {}, "用："), b.when) : null,
-                    b.pitfall ? h("p", { class: "memory-note" }, h("strong", {}, "坑："), b.pitfall) : null
-                  )
-                )
-              )
-            )
-          )
-        )
-      : empty
+    shown.length
+      ? h("div", { class: "cidx-body" }, ...body)
+      : h("p", { class: "page-sub" }, "当前筛选下没有结论。")
   );
-}
-
-/** 包内条目里也可能出现 unit_id，复用正文的行内渲染。 */
-function inlineNodesForMemory(text) {
-  const nodes = [];
-  pushUnitLinksFromText(nodes, String(text ?? ""));
-  return nodes.length ? nodes : [document.createTextNode(String(text ?? ""))];
-}
-
-function pushUnitLinksFromText(out, text) {
-  const re = /la\.unit\.[a-z0-9-]+/g;
-  let last = 0;
-  let m;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push(document.createTextNode(text.slice(last, m.index)));
-    const uid = m[0];
-    const t = memoryUnitTitle(uid);
-    if (t) {
-      out.push(h("a", { href: `#/unit/${encodeURIComponent(uid)}`, class: "inline-unit-link", title: uid }, `《${t}》`));
-    } else {
-      out.push(document.createTextNode(uid));
-    }
-    last = re.lastIndex;
-  }
-  if (last < text.length) out.push(document.createTextNode(text.slice(last)));
-}
-
-let memoryTitles = new Map();
-export function setMemoryUnitTitles(map) {
-  memoryTitles = map instanceof Map ? map : new Map();
-}
-function memoryUnitTitle(uid) {
-  return memoryTitles.get(uid)?.title;
 }
 
 /* ------------------------------- 主题索引 ------------------------------- */
