@@ -1557,7 +1557,7 @@
    "level": "会用",
    "name": "向量的形式化定义",
    "auto_name": true,
-   "statement": "由 $n$ 个数按照一定次序组成的数组，称为一个 $n$ 维向量，记为：",
+   "statement": "",
    "math": [
     "$$\nv=(v_1,v_2,\\ldots,v_n).\n$$"
    ],
@@ -5904,7 +5904,7 @@
    "level": "必记",
    "name": "可逆的行列式判据",
    "auto_name": false,
-   "statement": "由已经建立的行列式乘法公式。",
+   "statement": "",
    "math": [
     "$$\n\\boxed{\nA\\text{ 可逆}\\iff\\det A\\ne0.\n}\n$$",
     "$$\nAA^{-1}=I_n.\n$$"
@@ -7906,7 +7906,7 @@
    "level": "必记",
    "name": "同一向量空间中两个子空间的交仍是子空间。",
    "auto_name": false,
-   "statement": "因此 $\\alpha u+\\beta v\\in U\\cap W$。",
+   "statement": "",
    "math": [
     "$$\n\\alpha u+\\beta v\\in U,\n\\qquad\n\\alpha u+\\beta v\\in W.\n$$"
    ],
@@ -8255,7 +8255,7 @@
    "level": "必记",
    "name": "构造的正确性",
    "auto_name": true,
-   "statement": "由于 $R$ 与 $A$ 具有相同的零空间，$K$ 的每一列都是原方程组的解。",
+   "statement": "",
    "math": [
     "$$\nRK=\n\\begin{pmatrix}I_r&F\\end{pmatrix}\n\\begin{pmatrix}-F\\\\I_{n-r}\\end{pmatrix}\n=-F+F=0.\n$$"
    ],
@@ -14133,7 +14133,7 @@
    "level": "必记",
    "name": "对角化的充要条件",
    "auto_name": true,
-   "statement": "则 $AS=S\\Lambda$。比较两侧第 $i$ 列，得到。",
+   "statement": "",
    "math": [
     "$$\n\\boxed{\nA\\text{ 可对角化}\n\\iff\nA\\text{ 具有 }n\\text{ 个线性无关的特征向量}.\n}\n$$",
     "$$\nS^{-1}AS=\\Lambda,\n$$"
@@ -14190,7 +14190,7 @@
    "level": "必记",
    "name": "可交换矩阵何时能够同时对角化？",
    "auto_name": true,
-   "statement": "若 $A,B$ 在同一数域上均可对角化，则它们能够同时对角化当且仅当 $AB=BA$。 充分性的关键在于特征空间的不变性。若 $v\\in E_\\lambda(A)$，则 所以 即 $B$ 不会将 $A$ 的某个特征空间中的向量送到该空间之外。",
+   "statement": "若 $A,B$ 在同一数域上均可对角化，则它们能够同时对角化当且仅当 $AB=BA$。",
    "math": [
     "$$\nA(Bv)=B(Av)=\\lambda Bv.\n$$",
     "$$\nBv\\in E_\\lambda(A).\n$$"
@@ -17674,7 +17674,7 @@
    "level": "会用",
    "name": "线性空间中的零元素唯一，每个向量的负元素也唯一。",
    "auto_name": false,
-   "statement": "因此零元素唯一。",
+   "statement": "",
    "math": [
     "$$\nz=z+z'=z'.\n$$"
    ],
