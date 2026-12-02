@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 680 310"
+     role="img" aria-labelledby="title desc">
+  <title id="title">均匀分布与正态分布的概率密度</title>
+  <desc id="desc">
+    在统一坐标尺度上比较区间负2到2上的均匀分布
+    与标准正态分布。均匀密度为0.25，正态密度在零点
+    附近达到最大值约0.399。阴影表示标准正态变量
+    落在负1到1之间的概率。
+  </desc>
+  <style>
+    text {
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      fill: #334155;
+    }
+    .heading {font-size: 16px; font-weight: 650;}
+    .note {fill: #64748b;}
+  </style>
+
+  <rect width="680" height="310" rx="8" fill="#ffffff"/>
+  <text x="340" y="24" text-anchor="middle" class="heading">
+    概率由密度曲线下的面积决定
+  </text>
+
+  <!-- x = 280 + 50z; y = 235 - 450f(z) -->
+  <rect x="80" y="42" width="400" height="193"
+        fill="#f8fafc"/>
+  <path d="M80 55 H480 M80 100 H480
+           M80 145 H480 M80 190 H480"
+        stroke="#e2e8f0" fill="none"/>
+
+  <path d="M80 42 V235 H480"
+        stroke="#94a3b8" stroke-width="1.4" fill="none"/>
+
+  <!-- Uniform distribution U(-2,2) -->
+  <path d="M80 235 H180 V122.5 H380 V235 H480"
+        stroke="#059669" stroke-width="2.6" fill="none"/>
+
+  <!-- Normal probability between -1 and 1 -->
+  <path d="M230 235 L230 126.113
+           L242.5 99.489 L255 76.571
+           L267.5 61.000 L280 55.476
+           L292.5 61.000 L305 76.571
+           L317.5 99.489 L330 126.113
+           L330 235 Z"
+        fill="#bfdbfe" fill-opacity=".75"/>
+
+  <!-- Standard normal density sampled at increments of 0.25 -->
+  <polyline
+    points="80,234.940 92.5,234.841 105,234.607
+    117.5,234.087 130,233.006 142.5,230.908
+    155,227.112 167.5,220.717 180,210.704
+    192.5,196.175 205,176.717 217.5,152.806
+    230,126.113 242.5,99.489 255,76.571
+    267.5,61.000 280,55.476 292.5,61.000
+    305,76.571 317.5,99.489 330,126.113
+    342.5,152.806 355,176.717 367.5,196.175
+    380,210.704 392.5,220.717 405,227.112
+    417.5,230.908 430,233.006 442.5,234.087
+    455,234.607 467.5,234.841 480,234.940"
+    stroke="#2563eb" stroke-width="2.6"
+    stroke-linejoin="round" fill="none"/>
+
+  <g text-anchor="end">
+    <text x="70" y="239">0</text>
+    <text x="70" y="194">0.1</text>
+    <text x="70" y="149">0.2</text>
+    <text x="70" y="104">0.3</text>
+    <text x="70" y="59">0.4</text>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="80" y="252">−4</text>
+    <text x="130" y="252">−3</text>
+    <text x="180" y="252">−2</text>
+    <text x="230" y="252">−1</text>
+    <text x="280" y="252">0</text>
+    <text x="330" y="252">1</text>
+    <text x="380" y="252">2</text>
+    <text x="430" y="252">3</text>
+    <text x="480" y="252">4</text>
+  </g>
+
+  <text x="490" y="239">x</text>
+  <text x="80" y="37">f(x)</text>
+
+  <line x1="510" y1="71" x2="535" y2="71"
+        stroke="#2563eb" stroke-width="3"/>
+  <text x="545" y="75">标准正态分布</text>
+  <text x="510" y="96" class="note">均值0，方差1</text>
+
+  <line x1="510" y1="128" x2="535" y2="128"
+        stroke="#059669" stroke-width="3"/>
+  <text x="545" y="132">均匀分布</text>
+  <text x="510" y="153" class="note">区间[−2,2]</text>
+
+  <rect x="510" y="177" width="24" height="14"
+        fill="#bfdbfe"/>
+  <text x="545" y="189">区间概率</text>
+  <text x="510" y="212" class="note">P(−1≤Z≤1)</text>
+
+  <text x="340" y="278" text-anchor="middle">
+    两种分布的总面积均为1，但概率在空间中的分配方式不同。
+  </text>
+  <text x="340" y="297" text-anchor="middle" class="note">
+    正态分布在图示区间以外仍有非零密度。
+  </text>
+</svg>

@@ -9,6 +9,36 @@
  */
 import { h, copyText, toast } from "./util.js";
 
+/** 由 render.js 注入：unit_id → 标题，用于把机器 ID 显示成人话。 */
+let unitTitles = new Map();
+export function setUnitTitles(map) {
+  unitTitles = map instanceof Map ? map : new Map();
+}
+
+function pushUnitLinks(out, text) {
+  const re = /la\.unit\.[a-z0-9-]+/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(document.createTextNode(text.slice(last, m.index)));
+    const uid = m[0];
+    const unit = unitTitles.get(uid);
+    if (unit) {
+      out.push(
+        h(
+          "a",
+          { href: `#/unit/${encodeURIComponent(uid)}`, class: "inline-unit-link", title: uid },
+          `《${unit.title}》`
+        )
+      );
+    } else {
+      out.push(document.createTextNode(uid));
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(document.createTextNode(text.slice(last)));
+}
+
 /** 行内公式、加粗、行内代码 —— 内容包里实际用到的三种行内语法。 */
 function inlineNodes(text) {
   const src = String(text ?? "");
@@ -20,6 +50,7 @@ function inlineNodes(text) {
     if (!part) continue;
     if (/^\*\*[^*\n]+\*\*$/.test(part)) nodes.push(h("strong", {}, part.slice(2, -2)));
     else if (/^`[^`\n]+`$/.test(part)) nodes.push(h("code", { class: "code-inline" }, part.slice(1, -1)));
+    else if (/la\.unit\.[a-z0-9-]/.test(part)) pushUnitLinks(nodes, part);
     else nodes.push(document.createTextNode(part));
   }
   return nodes;

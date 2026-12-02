@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="460"
+     viewBox="0 0 900 460"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">广义逆在四个基本子空间之间的作用</title>
+  <desc id="desc">
+    输入空间分解为行空间和零空间。
+    输出空间分解为列空间和左零空间。
+    矩阵A在行空间与列空间之间建立可逆对应，
+    并将零空间送到输出空间的零向量。
+    广义逆反向恢复行空间分量，
+    并将左零空间送到输入空间的零向量。
+  </desc>
+
+  <defs>
+    <marker id="blueArrow"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="greenArrow"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#047857"/>
+    </marker>
+
+    <marker id="grayArrow"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: "Noto Sans SC","Microsoft YaHei",sans-serif;
+        font-size: 15px;
+        fill: #334155;
+      }
+      .title {
+        font-size: 21px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .heading {
+        font-size: 18px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .space {
+        font-size: 21px;
+        text-anchor: middle;
+      }
+      .caption {
+        font-size: 13px;
+        fill: #64748b;
+        text-anchor: middle;
+      }
+      .blue { fill: #1d4ed8; }
+      .green { fill: #047857; }
+      .muted { fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="900" height="460" rx="10" fill="#ffffff"/>
+
+  <text x="450" y="31" class="title">
+    广义逆只逆转能够恢复的部分
+  </text>
+
+  <text x="200" y="72" class="heading">
+    输入空间 ℝⁿ
+  </text>
+  <text x="700" y="72" class="heading">
+    输出空间 ℝᵐ
+  </text>
+
+  <!-- Input-space decomposition -->
+
+  <rect x="45" y="92" width="310" height="255" rx="10"
+        fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <rect x="56" y="103" width="288" height="108" rx="7"
+        fill="#dbeafe" stroke="#93c5fd"/>
+
+  <text x="200" y="137" class="space blue">C(Aᵀ)</text>
+  <text x="200" y="160" text-anchor="middle">行空间 · r 维</text>
+  <text x="200" y="184" class="caption">可以恢复的输入分量</text>
+
+  <rect x="56" y="227" width="288" height="109" rx="7"
+        fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <text x="200" y="260" class="space">N(A)</text>
+  <text x="200" y="282" text-anchor="middle">零空间 · n − r 维</text>
+  <text x="200" y="305" class="caption">被 A 消去的输入分量</text>
+
+  <circle cx="200" cy="321" r="3.5" fill="#64748b"/>
+  <text x="212" y="325" class="muted">0ₙ</text>
+
+  <!-- Output-space decomposition -->
+
+  <rect x="545" y="92" width="310" height="255" rx="10"
+        fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <rect x="556" y="103" width="288" height="108" rx="7"
+        fill="#d1fae5" stroke="#6ee7b7"/>
+
+  <text x="700" y="137" class="space green">C(A)</text>
+  <text x="700" y="160" text-anchor="middle">列空间 · r 维</text>
+  <text x="700" y="184" class="caption">能够由 A 产生的输出</text>
+
+  <rect x="556" y="227" width="288" height="109" rx="7"
+        fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <text x="700" y="260" class="space">N(Aᵀ)</text>
+  <text x="700" y="282" text-anchor="middle">左零空间 · m − r 维</text>
+  <text x="700" y="305" class="caption">与可实现输出正交的部分</text>
+
+  <circle cx="700" cy="321" r="3.5" fill="#64748b"/>
+  <text x="712" y="325" class="muted">0ₘ</text>
+
+  <!-- Invertible restriction and its inverse -->
+
+  <line x1="344" y1="132" x2="556" y2="132"
+        stroke="#2563eb" stroke-width="2.5"
+        marker-end="url(#blueArrow)"/>
+
+  <text x="450" y="118" text-anchor="middle" class="blue">
+    A
+  </text>
+
+  <line x1="556" y1="185" x2="344" y2="185"
+        stroke="#047857" stroke-width="2.5"
+        marker-end="url(#greenArrow)"/>
+
+  <text x="450" y="173" text-anchor="middle" class="green">
+    A⁺
+  </text>
+
+  <text x="450" y="157" class="caption">
+    双向可逆对应
+  </text>
+
+  <!-- Annihilation of null-space components -->
+
+  <path d="M344 252 H380 V319 H690"
+        fill="none" stroke="#94a3b8" stroke-width="1.8"
+        stroke-dasharray="5 4"
+        marker-end="url(#grayArrow)"/>
+
+  <text x="450" y="309" class="caption">A：送到零</text>
+
+  <path d="M556 252 H520 V338 H200 V326"
+        fill="none" stroke="#94a3b8" stroke-width="1.8"
+        stroke-dasharray="5 4"
+        marker-end="url(#grayArrow)"/>
+
+  <text x="450" y="359" class="caption">A⁺：送到零</text>
+
+  <!-- Projection consequences -->
+
+  <line x1="40" y1="374" x2="860" y2="374"
+        stroke="#e2e8f0"/>
+
+  <text x="220" y="402" text-anchor="middle"
+        font-weight="600" class="blue">
+    A⁺A：保留行空间分量
+  </text>
+
+  <text x="220" y="426" class="caption">
+    Iₙ − A⁺A：投影到零空间
+  </text>
+
+  <text x="680" y="402" text-anchor="middle"
+        font-weight="600" class="green">
+    AA⁺：保留列空间分量
+  </text>
+
+  <text x="680" y="426" class="caption">
+    Iₘ − AA⁺：投影到左零空间
+  </text>
+</svg>

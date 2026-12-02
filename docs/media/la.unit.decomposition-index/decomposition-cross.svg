@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 740 410"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">利用独立行列重建矩阵</title>
+  <desc id="desc">
+    秩为2的3乘4矩阵A，选取前两列组成C，
+    选取前两行组成W，交叉部分组成B。
+    B可逆，整个矩阵可以通过CB逆W重建。
+    蓝色表示选中的列，绿色表示选中的行，
+    紫色表示二者的交叉部分。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: system-ui, "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        font-size: 14px;
+      }
+      .heading {
+        font-size: 18px;
+        font-weight: 650;
+      }
+      .matrix {
+        font-size: 17px;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .small {
+        font-size: 12px;
+        fill: #64748b;
+      }
+      .bracket {
+        stroke: #334155;
+        stroke-width: 1.6;
+        fill: none;
+      }
+      .blue {
+        fill: #dbeafe;
+        stroke: #93c5fd;
+      }
+      .green {
+        fill: #d1fae5;
+        stroke: #6ee7b7;
+      }
+      .purple {
+        fill: #ede9fe;
+        stroke: #a78bfa;
+      }
+    </style>
+
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="740" height="410" rx="10" fill="#ffffff"/>
+
+  <text x="370" y="27" text-anchor="middle" class="heading">
+    独立行与独立列决定整个秩 r 矩阵
+  </text>
+
+  <!-- Original matrix -->
+  <text x="215" y="119" font-size="20">A =</text>
+
+  <rect x="267" y="55" width="92" height="126"
+        rx="3" class="blue"/>
+  <rect x="267" y="55" width="184" height="84"
+        rx="3" class="green"/>
+  <rect x="267" y="55" width="92" height="84"
+        rx="3" class="purple"/>
+
+  <g class="matrix">
+    <text x="290" y="76">1</text>
+    <text x="336" y="76">2</text>
+    <text x="382" y="76">3</text>
+    <text x="428" y="76">1</text>
+
+    <text x="290" y="118">2</text>
+    <text x="336" y="118">1</text>
+    <text x="382" y="118">3</text>
+    <text x="428" y="118">5</text>
+
+    <text x="290" y="160">3</text>
+    <text x="336" y="160">3</text>
+    <text x="382" y="160">6</text>
+    <text x="428" y="160">6</text>
+  </g>
+
+  <path d="M261 51 H254 V185 H261
+           M457 51 H464 V185 H457"
+        class="bracket"/>
+
+  <!-- Legend -->
+  <rect x="500" y="72" width="15" height="15" class="blue"/>
+  <text x="524" y="84">独立列 C</text>
+
+  <rect x="500" y="104" width="15" height="15" class="green"/>
+  <text x="524" y="116">独立行 W</text>
+
+  <rect x="500" y="136" width="15" height="15" class="purple"/>
+  <text x="524" y="148">交叉部分 B</text>
+
+  <text x="370" y="207" text-anchor="middle" class="small">
+    r(A)=2，选中的两行与两列分别线性无关
+  </text>
+
+  <path d="M370 217 V239"
+        stroke="#64748b" stroke-width="1.5"
+        marker-end="url(#arrow)"/>
+
+  <!-- C -->
+  <rect x="50" y="251" width="112" height="105"
+        rx="5" class="blue"/>
+  <text x="106" y="241" text-anchor="middle">C：3 × 2</text>
+  <g class="matrix">
+    <text x="78" y="268">1</text>
+    <text x="134" y="268">2</text>
+    <text x="78" y="303">2</text>
+    <text x="134" y="303">1</text>
+    <text x="78" y="338">3</text>
+    <text x="134" y="338">3</text>
+  </g>
+  <path d="M44 247 H38 V360 H44
+           M168 247 H174 V360 H168"
+        class="bracket"/>
+
+  <text x="205" y="307" font-size="22">×</text>
+
+  <!-- Inverse B -->
+  <text x="316" y="241" text-anchor="middle">B⁻¹：2 × 2</text>
+  <rect x="265" y="270" width="102" height="70"
+        rx="5" class="purple"/>
+
+  <text x="237" y="308" font-size="16">⅓</text>
+  <g class="matrix">
+    <text x="290" y="287">−1</text>
+    <text x="341" y="287">2</text>
+    <text x="290" y="322">2</text>
+    <text x="341" y="322">−1</text>
+  </g>
+  <path d="M260 266 H254 V344 H260
+           M373 266 H379 V344 H373"
+        class="bracket"/>
+
+  <text x="407" y="307" font-size="22">×</text>
+
+  <!-- W -->
+  <text x="554" y="241" text-anchor="middle">W：2 × 4</text>
+  <rect x="454" y="270" width="200" height="70"
+        rx="5" class="green"/>
+
+  <g class="matrix">
+    <text x="479" y="287">1</text>
+    <text x="529" y="287">2</text>
+    <text x="579" y="287">3</text>
+    <text x="629" y="287">1</text>
+
+    <text x="479" y="322">2</text>
+    <text x="529" y="322">1</text>
+    <text x="579" y="322">3</text>
+    <text x="629" y="322">5</text>
+  </g>
+
+  <path d="M448 266 H442 V344 H448
+           M660 266 H666 V344 H660"
+        class="bracket"/>
+
+  <text x="370" y="382" text-anchor="middle"
+        font-size="18" font-weight="650">
+    A = C B⁻¹ W
+  </text>
+
+  <text x="370" y="400" text-anchor="middle" class="small">
+    B⁻¹W 恢复全部列的表示系数，C 据此恢复原矩阵。
+  </text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 720 340"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">Gershgorin圆盘定理</title>
+  <desc id="desc">
+    复平面上的三个闭圆盘，圆心分别为3、5、8，
+    半径分别为1、2、1。
+    三个圆盘均位于实部大于零的区域。
+    矩阵的所有特征值都必须落在圆盘并集中，
+    但不是圆盘中的每个点都是特征值。
+  </desc>
+
+  <defs>
+    <marker id="axis" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text {
+        font-family: system-ui, "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        fill: #334155;
+      }
+      .heading { font-size: 17px; font-weight: 650; }
+      .small { font-size: 12px; fill: #64748b; }
+      .tick { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="720" height="340" rx="10" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" class="heading">
+    不计算特征多项式，先确定特征值的可能范围
+  </text>
+
+  <rect x="20" y="42" width="680" height="236"
+        rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <!-- Origin (105,160), scale 58 -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M105 102 H680 M105 218 H680"/>
+    <path d="M163 48 V272 M221 48 V272
+             M279 48 V272 M337 48 V272
+             M395 48 V272 M453 48 V272
+             M511 48 V272 M569 48 V272
+             M627 48 V272"/>
+  </g>
+
+  <!-- Disks: center 3 radius 1; center 5 radius 2;
+       center 8 radius 1 -->
+  <circle cx="279" cy="160" r="58"
+          fill="#60a5fa" fill-opacity="0.23"
+          stroke="#2563eb" stroke-width="2"/>
+  <circle cx="395" cy="160" r="116"
+          fill="#34d399" fill-opacity="0.23"
+          stroke="#059669" stroke-width="2"/>
+  <circle cx="569" cy="160" r="58"
+          fill="#fbbf24" fill-opacity="0.25"
+          stroke="#d97706" stroke-width="2"/>
+
+  <!-- Axes -->
+  <g stroke="#64748b" stroke-width="1.5" fill="none">
+    <path d="M40 160 H684" marker-end="url(#axis)"/>
+    <path d="M105 271 V47" marker-end="url(#axis)"/>
+  </g>
+
+  <text x="667" y="148">Re</text>
+  <text x="115" y="61">Im</text>
+  <text x="92" y="178" class="tick">0</text>
+
+  <g class="tick" text-anchor="middle">
+    <text x="163" y="177">1</text>
+    <text x="221" y="177">2</text>
+    <text x="279" y="177">3</text>
+    <text x="337" y="177">4</text>
+    <text x="395" y="177">5</text>
+    <text x="453" y="177">6</text>
+    <text x="511" y="177">7</text>
+    <text x="569" y="177">8</text>
+    <text x="627" y="177">9</text>
+  </g>
+
+  <circle cx="279" cy="160" r="4" fill="#2563eb"/>
+  <circle cx="395" cy="160" r="4" fill="#059669"/>
+  <circle cx="569" cy="160" r="4" fill="#d97706"/>
+
+  <g font-size="13" text-anchor="middle">
+    <text x="257" y="94" fill="#2563eb">D₁：半径 1</text>
+    <text x="395" y="70" fill="#047857">D₂：半径 2</text>
+    <text x="569" y="94" fill="#b45309">D₃：半径 1</text>
+  </g>
+
+  <circle cx="105" cy="160" r="4" fill="#334155"/>
+  <text x="105" y="207" text-anchor="middle" class="small">
+    原点不在并集中
+  </text>
+
+  <text x="360" y="303" text-anchor="middle">
+    全部特征值 ∈ D₁ ∪ D₂ ∪ D₃
+  </text>
+  <text x="360" y="324" text-anchor="middle" class="small">
+    色块表示可能范围，而非实际特征值；
+    圆盘中心也不一定是特征值。
+  </text>
+</svg>

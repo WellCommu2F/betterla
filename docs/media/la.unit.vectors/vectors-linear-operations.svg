@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="880" height="340"
+     viewBox="0 0 880 340"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">向量加法与标量乘法</title>
+  <desc id="desc">
+    左图展示u=(2,1)与v=(-1,2)的平行四边形加法，
+    结果为u+v=(1,3)。
+    右图展示u=(2,1)与-2u=(-4,-2)，
+    两个向量方向相反，后者长度是前者的两倍。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        text-anchor: middle;
+        fill: #334155;
+      }
+      .title { font-size: 21px; font-weight: 700; }
+      .heading { font-size: 17px; font-weight: 600; }
+      .math { font-size: 16px; }
+      .note { font-size: 13px; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; }
+      .blue {
+        stroke: #2563eb; stroke-width: 3;
+        fill: none; marker-end: url(#blue);
+      }
+      .green {
+        stroke: #059669; stroke-width: 3;
+        fill: none; marker-end: url(#green);
+      }
+      .orange {
+        stroke: #b45309; stroke-width: 3;
+        fill: none; marker-end: url(#orange);
+      }
+      .translated {
+        stroke-width: 1.8;
+        stroke-dasharray: 5 4;
+        fill: none;
+      }
+      .blue-text { fill: #1d4ed8; }
+      .green-text { fill: #047857; }
+      .orange-text { fill: #92400e; }
+    </style>
+
+    <marker id="blue" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="green" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#059669"/>
+    </marker>
+
+    <marker id="orange" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="440" y="28">
+    两种基本线性运算：合并方向与调整贡献
+  </text>
+
+  <!-- Addition: origin (190,230), scale 44 -->
+  <g transform="translate(10 0)">
+    <rect class="panel" x="0" y="44"
+          width="420" height="283" rx="10"/>
+
+    <text class="heading" x="210" y="69">向量加法</text>
+
+    <path class="grid"
+          d="M102 98 V252 M146 98 V252
+             M234 98 V252 M278 98 V252
+             M80 98 H322 M80 142 H322
+             M80 186 H322"/>
+
+    <path class="axis"
+          d="M80 230 H340 M190 260 V84"/>
+
+    <text class="note" x="350" y="235">x</text>
+    <text class="note" x="190" y="80">y</text>
+
+    <!-- u=(2,1), v=(-1,2), sum=(1,3) -->
+    <polygon points="190,230 278,186 234,98 146,142"
+             fill="#dbeafe" fill-opacity="0.45"/>
+
+    <line class="translated" stroke="#059669"
+          x1="278" y1="186" x2="234" y2="98"/>
+
+    <line class="translated" stroke="#2563eb"
+          x1="146" y1="142" x2="234" y2="98"/>
+
+    <line class="blue"
+          x1="190" y1="230" x2="278" y2="186"/>
+
+    <line class="green"
+          x1="190" y1="230" x2="146" y2="142"/>
+
+    <line class="orange"
+          x1="190" y1="230" x2="234" y2="98"/>
+
+    <circle cx="190" cy="230" r="3" fill="#334155"/>
+
+    <text class="note" x="178" y="246">O</text>
+
+    <text class="math blue-text" x="310" y="180">
+      u=(2,1)
+    </text>
+
+    <text class="math green-text" x="105" y="131">
+      v=(−1,2)
+    </text>
+
+    <text class="math orange-text" x="292" y="94">
+      u+v
+    </text>
+
+    <text class="math" x="210" y="285">
+      (2,1)+(−1,2)=(1,3)
+    </text>
+
+    <text class="note" x="210" y="308">
+      平行四边形的对角线给出合成向量
+    </text>
+  </g>
+
+  <!-- Scalar multiplication: origin (230,164), scale 36 -->
+  <g transform="translate(450 0)">
+    <rect class="panel" x="0" y="44"
+          width="420" height="283" rx="10"/>
+
+    <text class="heading" x="210" y="69">标量乘法</text>
+
+    <path class="grid"
+          d="M86 92 V256 M122 92 V256
+             M158 92 V256 M194 92 V256
+             M266 92 V256 M302 92 V256
+             M60 92 H370 M60 128 H370
+             M60 200 H370 M60 236 H370"/>
+
+    <path class="axis"
+          d="M60 164 H374 M230 260 V84"/>
+
+    <text class="note" x="386" y="169">x</text>
+    <text class="note" x="230" y="80">y</text>
+
+    <line x1="50" y1="254" x2="374" y2="92"
+          stroke="#cbd5e1" stroke-width="1.4"
+          stroke-dasharray="5 4"/>
+
+    <line class="blue"
+          x1="230" y1="164" x2="302" y2="128"/>
+
+    <line class="orange"
+          x1="230" y1="164" x2="86" y2="236"/>
+
+    <circle cx="230" cy="164" r="3" fill="#334155"/>
+
+    <text class="note" x="242" y="181">O</text>
+
+    <text class="math blue-text" x="328" y="116">
+      u=(2,1)
+    </text>
+
+    <text class="math orange-text" x="112" y="256">
+      −2u=(−4,−2)
+    </text>
+
+    <text class="math" x="210" y="285">
+      −2(2,1)=(−4,−2)
+    </text>
+
+    <text class="note" x="210" y="308">
+      方向反转，长度扩大为原来的两倍
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 660 270"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Jordan链与Jordan块</title>
+  <desc id="desc">
+    对长度为3的Jordan链，N=A−λI依次将v3变成v2，
+    将v2变成v1，将v1变成零向量。
+    普通特征向量只有链首v1；链内其余向量补足基。
+    在有序基(v1,v2,v3)下得到一个三阶Jordan块。
+  </desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#475569"/>
+    </marker>
+    <style>
+      text {
+        font-family: system-ui, "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        font-size: 14px;
+        text-anchor: middle;
+      }
+      .heading { font-size: 17px; font-weight: 650; }
+      .note { font-size: 12px; fill: #64748b; }
+      .entry { font-size: 18px; }
+      .arrow {
+        stroke: #475569;
+        stroke-width: 1.6;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="660" height="270" rx="10" fill="#ffffff"/>
+  <text x="330" y="25" class="heading">
+    一条向量链对应一个 Jordan 块
+  </text>
+
+  <rect x="18" y="39" width="624" height="103"
+        rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <g>
+    <rect x="53" y="70" width="70" height="40"
+          rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+    <rect x="213" y="70" width="70" height="40"
+          rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+    <rect x="373" y="70" width="70" height="40"
+          rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+    <rect x="533" y="70" width="70" height="40"
+          rx="6" fill="#e2e8f0"/>
+
+    <text x="88" y="95" class="entry">v₃</text>
+    <text x="248" y="95" class="entry">v₂</text>
+    <text x="408" y="95" class="entry">v₁</text>
+    <text x="568" y="95" class="entry">0</text>
+
+    <path d="M123 90 H206" class="arrow"/>
+    <path d="M283 90 H366" class="arrow"/>
+    <path d="M443 90 H526" class="arrow"/>
+
+    <text x="165" y="78">N</text>
+    <text x="325" y="78">N</text>
+    <text x="485" y="78">N</text>
+
+    <text x="168" y="129" class="note">
+      广义特征向量
+    </text>
+    <text x="408" y="129" class="note">
+      普通特征向量
+    </text>
+  </g>
+
+  <text x="170" y="170" font-weight="600">
+    N = A − λI
+  </text>
+  <text x="170" y="197">N³v₃ = 0</text>
+  <text x="170" y="222">N²v₃ = v₁ ≠ 0</text>
+  <text x="170" y="245" class="note">
+    链的长度为3
+  </text>
+
+  <!-- Matrix in the ordered basis (v1,v2,v3) -->
+  <text x="356" y="207" font-weight="600">J₃(λ) =</text>
+  <rect x="426" y="167" width="35" height="25"
+        rx="3" fill="#d1fae5"/>
+  <rect x="466" y="167" width="35" height="25"
+        rx="3" fill="#dbeafe"/>
+  <rect x="466" y="195" width="35" height="25"
+        rx="3" fill="#d1fae5"/>
+  <rect x="506" y="195" width="35" height="25"
+        rx="3" fill="#dbeafe"/>
+  <rect x="506" y="223" width="35" height="25"
+        rx="3" fill="#d1fae5"/>
+
+  <path d="M420 162 H414 V253 H420
+           M547 162 H553 V253 H547"
+        fill="none" stroke="#334155" stroke-width="1.6"/>
+
+  <g class="entry">
+    <text x="443" y="186">λ</text>
+    <text x="483" y="186">1</text>
+    <text x="523" y="186">0</text>
+
+    <text x="443" y="214">0</text>
+    <text x="483" y="214">λ</text>
+    <text x="523" y="214">1</text>
+
+    <text x="443" y="242">0</text>
+    <text x="483" y="242">0</text>
+    <text x="523" y="242">λ</text>
+  </g>
+
+  <text x="603" y="180" class="note">对角线：</text>
+  <text x="603" y="195" class="note">特征值</text>
+  <text x="603" y="222" class="note">上副对角线：</text>
+  <text x="603" y="237" class="note">链内耦合</text>
+</svg>

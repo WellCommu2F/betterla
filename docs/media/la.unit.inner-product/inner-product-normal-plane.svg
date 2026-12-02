@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="780" height="380" viewBox="0 0 780 380"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">法向量与过原点的平面</title>
+  <desc id="desc">
+    左侧展示由两个独立方向张成的平面。
+    法向量a从平面原点伸出，表示它垂直于整个平面。
+    右侧展示任意平面内向量x与法向量a所在的二维截面，
+    二者的夹角为90度。
+    左侧空间示意不用于度量屏幕上的角度。
+  </desc>
+
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="orange" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#c2410c"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: "Noto Sans SC","Microsoft YaHei",sans-serif;
+        font-size: 15px;
+        fill: #334155;
+      }
+      .heading {
+        font-size: 20px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .subheading {
+        font-size: 16px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .math {
+        font-family: "Cambria Math","Times New Roman",serif;
+        font-size: 18px;
+        text-anchor: middle;
+      }
+      .small {
+        font-size: 13px;
+        fill: #64748b;
+        text-anchor: middle;
+      }
+    </style>
+  </defs>
+
+  <rect width="780" height="380" rx="10" fill="#ffffff"/>
+
+  <text x="390" y="28" class="heading">
+    一个法向量可以描述整个平面
+  </text>
+
+  <!-- Spatial schematic -->
+
+  <text x="190" y="65" class="subheading">
+    平面及其生成方向
+  </text>
+
+  <polygon points="35,180 245,180 345,265 135,265"
+           fill="#dbeafe" fill-opacity="0.8"
+           stroke="#93c5fd" stroke-width="1.5"/>
+
+  <line x1="190" y1="222.5" x2="285" y2="222.5"
+        stroke="#2563eb" stroke-width="3"
+        marker-end="url(#blue)"/>
+
+  <line x1="190" y1="222.5" x2="231" y2="257.35"
+        stroke="#2563eb" stroke-width="3"
+        marker-end="url(#blue)"/>
+
+  <line x1="190" y1="222.5" x2="190" y2="90"
+        stroke="#c2410c" stroke-width="3"
+        marker-end="url(#orange)"/>
+
+  <circle cx="190" cy="222.5" r="4" fill="#334155"/>
+
+  <text x="173" y="216">O</text>
+
+  <text x="288" y="215" fill="#2563eb">u</text>
+  <text x="239" y="260" fill="#2563eb">v</text>
+  <text x="201" y="102" fill="#c2410c">法向量 a</text>
+
+  <text x="77" y="202" fill="#2563eb">H</text>
+
+  <text x="190" y="291" class="math">
+    H = span(u, v)
+  </text>
+
+  <text x="190" y="315" class="small">
+    u = (1,0,−1)ᵀ，v = (0,1,2)ᵀ
+  </text>
+
+  <!-- Divider -->
+
+  <line x1="390" y1="58" x2="390" y2="325"
+        stroke="#e2e8f0"/>
+
+  <!-- Exact orthogonal section -->
+
+  <text x="585" y="65" class="subheading">
+    法向量与任意平面内方向
+  </text>
+
+  <line x1="438" y1="235" x2="732" y2="235"
+        stroke="#93c5fd" stroke-width="2"/>
+
+  <line x1="585" y1="235" x2="585" y2="105"
+        stroke="#c2410c" stroke-width="3"
+        marker-end="url(#orange)"/>
+
+  <line x1="585" y1="235" x2="704" y2="235"
+        stroke="#2563eb" stroke-width="3"
+        marker-end="url(#blue)"/>
+
+  <path d="M585 215 H605 V235"
+        stroke="#64748b" stroke-width="1.5"
+        fill="none"/>
+
+  <circle cx="585" cy="235" r="4" fill="#334155"/>
+
+  <text x="568" y="253">O</text>
+  <text x="596" y="111" fill="#c2410c">a</text>
+  <text x="710" y="225" fill="#2563eb">x ∈ H</text>
+
+  <text x="613" y="210">90°</text>
+
+  <text x="585" y="291" class="math">
+    aᵀx = 0
+  </text>
+
+  <text x="585" y="315" class="small">
+    a = (1,−2,1)ᵀ
+  </text>
+
+  <!-- Conclusion -->
+
+  <line x1="32" y1="334" x2="748" y2="334"
+        stroke="#e2e8f0"/>
+
+  <text x="390" y="358" class="math">
+    H = {x : aᵀx = 0}
+  </text>
+
+  <text x="390" y="376" class="small">
+    左侧为空间结构示意，右侧为真实正交关系的二维截面。
+  </text>
+
+</svg>

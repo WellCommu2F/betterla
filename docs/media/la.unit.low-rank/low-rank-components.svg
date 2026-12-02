@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="860" height="350" viewBox="0 0 860 350"
+     role="img" aria-labelledby="title desc">
+  <title id="title">秩一图像的叠加</title>
+  <desc id="desc">
+    两个四阶秩一矩阵分别由两个向量的外积构成。
+    将它们相加得到秩为二的图像矩阵。
+    三幅图使用统一的像素亮度尺度。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+        fill:#334155;
+        font-size:14px;
+      }
+      .title {
+        font-size:21px;
+        font-weight:700;
+        text-anchor:middle;
+      }
+      .heading {
+        font-size:17px;
+        font-weight:600;
+        text-anchor:middle;
+      }
+      .formula {
+        font-family:"Cambria Math",serif;
+        font-size:15px;
+        text-anchor:middle;
+      }
+      .small {
+        font-size:13px;
+        text-anchor:middle;
+      }
+      .operator {
+        font-size:30px;
+        text-anchor:middle;
+      }
+      .cell {
+        stroke:#ffffff;
+        stroke-width:1;
+      }
+      .v0 {fill:#000000;}
+      .v1 {fill:#202020;}
+      .v2 {fill:#404040;}
+      .v3 {fill:#606060;}
+      .v4 {fill:#808080;}
+      .v5 {fill:#9f9f9f;}
+      .v6 {fill:#bfbfbf;}
+      .v7 {fill:#dfdfdf;}
+      .v8 {fill:#ffffff;}
+    </style>
+
+    <linearGradient id="gray">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="860" height="350" rx="10" fill="#ffffff"/>
+
+  <text x="430" y="30" class="title">
+    多个秩一结构可以组成更复杂的图像
+  </text>
+
+  <!-- First component:
+       1 1 2 2
+       2 2 4 4
+       3 3 6 6
+       4 4 8 8
+  -->
+
+  <g transform="translate(50 98)">
+    <text x="80" y="-35" class="heading">秩一分量 A₁</text>
+
+    <rect x="-1" y="-1" width="162" height="162"
+          fill="none" stroke="#94a3b8"/>
+
+    <rect x="0" y="0" width="40" height="40" class="cell v1"/>
+    <rect x="40" y="0" width="40" height="40" class="cell v1"/>
+    <rect x="80" y="0" width="40" height="40" class="cell v2"/>
+    <rect x="120" y="0" width="40" height="40" class="cell v2"/>
+
+    <rect x="0" y="40" width="40" height="40" class="cell v2"/>
+    <rect x="40" y="40" width="40" height="40" class="cell v2"/>
+    <rect x="80" y="40" width="40" height="40" class="cell v4"/>
+    <rect x="120" y="40" width="40" height="40" class="cell v4"/>
+
+    <rect x="0" y="80" width="40" height="40" class="cell v3"/>
+    <rect x="40" y="80" width="40" height="40" class="cell v3"/>
+    <rect x="80" y="80" width="40" height="40" class="cell v6"/>
+    <rect x="120" y="80" width="40" height="40" class="cell v6"/>
+
+    <rect x="0" y="120" width="40" height="40" class="cell v4"/>
+    <rect x="40" y="120" width="40" height="40" class="cell v4"/>
+    <rect x="80" y="120" width="40" height="40" class="cell v8"/>
+    <rect x="120" y="120" width="40" height="40" class="cell v8"/>
+
+    <text x="80" y="184" class="formula">
+      (1,2,3,4)ᵀ (1,1,2,2)
+    </text>
+    <text x="80" y="207" class="small">
+      rank(A₁) = 1
+    </text>
+  </g>
+
+  <text x="280" y="188" class="operator">+</text>
+
+  <!-- Second component:
+       0 4 0 4
+       0 4 0 4
+       0 0 0 0
+       0 0 0 0
+  -->
+
+  <g transform="translate(350 98)">
+    <text x="80" y="-35" class="heading">秩一分量 A₂</text>
+
+    <rect x="-1" y="-1" width="162" height="162"
+          fill="none" stroke="#94a3b8"/>
+
+    <rect x="0" y="0" width="40" height="40" class="cell v0"/>
+    <rect x="40" y="0" width="40" height="40" class="cell v4"/>
+    <rect x="80" y="0" width="40" height="40" class="cell v0"/>
+    <rect x="120" y="0" width="40" height="40" class="cell v4"/>
+
+    <rect x="0" y="40" width="40" height="40" class="cell v0"/>
+    <rect x="40" y="40" width="40" height="40" class="cell v4"/>
+    <rect x="80" y="40" width="40" height="40" class="cell v0"/>
+    <rect x="120" y="40" width="40" height="40" class="cell v4"/>
+
+    <rect x="0" y="80" width="40" height="40" class="cell v0"/>
+    <rect x="40" y="80" width="40" height="40" class="cell v0"/>
+    <rect x="80" y="80" width="40" height="40" class="cell v0"/>
+    <rect x="120" y="80" width="40" height="40" class="cell v0"/>
+
+    <rect x="0" y="120" width="40" height="40" class="cell v0"/>
+    <rect x="40" y="120" width="40" height="40" class="cell v0"/>
+    <rect x="80" y="120" width="40" height="40" class="cell v0"/>
+    <rect x="120" y="120" width="40" height="40" class="cell v0"/>
+
+    <text x="80" y="184" class="formula">
+      (2,2,0,0)ᵀ (0,2,0,2)
+    </text>
+    <text x="80" y="207" class="small">
+      rank(A₂) = 1
+    </text>
+  </g>
+
+  <text x="580" y="188" class="operator">=</text>
+
+  <!-- Sum:
+       1 5 2 6
+       2 6 4 8
+       3 3 6 6
+       4 4 8 8
+  -->
+
+  <g transform="translate(650 98)">
+    <text x="80" y="-35" class="heading">叠加图像 A</text>
+
+    <rect x="-1" y="-1" width="162" height="162"
+          fill="none" stroke="#94a3b8"/>
+
+    <rect x="0" y="0" width="40" height="40" class="cell v1"/>
+    <rect x="40" y="0" width="40" height="40" class="cell v5"/>
+    <rect x="80" y="0" width="40" height="40" class="cell v2"/>
+    <rect x="120" y="0" width="40" height="40" class="cell v6"/>
+
+    <rect x="0" y="40" width="40" height="40" class="cell v2"/>
+    <rect x="40" y="40" width="40" height="40" class="cell v6"/>
+    <rect x="80" y="40" width="40" height="40" class="cell v4"/>
+    <rect x="120" y="40" width="40" height="40" class="cell v8"/>
+
+    <rect x="0" y="80" width="40" height="40" class="cell v3"/>
+    <rect x="40" y="80" width="40" height="40" class="cell v3"/>
+    <rect x="80" y="80" width="40" height="40" class="cell v6"/>
+    <rect x="120" y="80" width="40" height="40" class="cell v6"/>
+
+    <rect x="0" y="120" width="40" height="40" class="cell v4"/>
+    <rect x="40" y="120" width="40" height="40" class="cell v4"/>
+    <rect x="80" y="120" width="40" height="40" class="cell v8"/>
+    <rect x="120" y="120" width="40" height="40" class="cell v8"/>
+
+    <text x="80" y="184" class="formula">A = A₁ + A₂</text>
+    <text x="80" y="207" class="small">rank(A) = 2</text>
+  </g>
+
+  <text x="290" y="332" class="small">统一亮度尺度：0</text>
+  <rect x="365" y="318" width="150" height="16"
+        fill="url(#gray)" stroke="#94a3b8"/>
+  <text x="529" y="332" class="small">8</text>
+</svg>

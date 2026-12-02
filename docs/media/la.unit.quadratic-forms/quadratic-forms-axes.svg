@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="840" height="390"
+     viewBox="0 0 840 390"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">二次型的正交化简与椭圆主轴</title>
+  <desc id="desc">
+    左侧为5x1平方减6x1x2加5x2平方等于8的椭圆。
+    长半轴为2，方向为第一单位特征向量，
+    短半轴为1，方向为第二单位特征向量。
+    右侧在正交特征坐标下展示同一个椭圆，
+    方程为y1平方除以4加y2平方等于1。
+    正交变换不改变椭圆的半轴长度。
+  </desc>
+
+  <defs>
+    <marker id="axis" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/>
+    </marker>
+
+    <marker id="green" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#059669"/>
+    </marker>
+
+    <marker id="orange" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#ea580c"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: "Noto Sans SC","Microsoft YaHei",
+                     sans-serif;
+        font-size: 15px;
+        fill: #334155;
+      }
+      .title {
+        font-size: 21px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .heading {
+        font-size: 17px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .math {
+        font-family: "Cambria Math","Times New Roman",serif;
+        font-size: 17px;
+      }
+      .small {
+        font-size: 13px;
+        fill: #64748b;
+      }
+      .green { fill: #047857; }
+      .orange { fill: #c2410c; }
+      .axis {
+        stroke: #94a3b8;
+        stroke-width: 1.4;
+        marker-end: url(#axis);
+      }
+      .ellipse {
+        fill: #dbeafe;
+        fill-opacity: 0.65;
+        stroke: #2563eb;
+        stroke-width: 2;
+      }
+    </style>
+  </defs>
+
+  <rect width="840" height="390" rx="10" fill="#ffffff"/>
+
+  <text x="420" y="30" class="title">
+    正交变换：寻找椭圆自身的主轴方向
+  </text>
+
+  <!-- Original coordinates.
+       Scale: 60 pixels per coordinate unit.
+       Center: (205,190).
+       Semiaxes: 120 pixels and 60 pixels.
+       Rotation: -45 degrees in SVG coordinates. -->
+
+  <g>
+    <text x="205" y="65" class="heading">
+      原坐标系：存在交叉项
+    </text>
+
+    <ellipse cx="205" cy="190" rx="120" ry="60"
+             transform="rotate(-45 205 190)"
+             class="ellipse"/>
+
+    <line x1="65" y1="190" x2="350" y2="190"
+          class="axis"/>
+    <line x1="205" y1="310" x2="205" y2="75"
+          class="axis"/>
+
+    <text x="354" y="207" class="small">x₁</text>
+    <text x="214" y="82" class="small">x₂</text>
+
+    <!-- Long principal axis: q1=(1,1)/sqrt(2). -->
+
+    <line x1="120.15" y1="274.85"
+          x2="289.85" y2="105.15"
+          stroke="#059669" stroke-width="2"/>
+
+    <line x1="205" y1="190"
+          x2="289.85" y2="105.15"
+          stroke="#059669" stroke-width="2.5"
+          marker-end="url(#green)"/>
+
+    <text x="286" y="94" class="green">
+      q₁，λ₁=2
+    </text>
+
+    <!-- Short principal axis: q2=(-1,1)/sqrt(2). -->
+
+    <line x1="247.43" y1="232.43"
+          x2="162.57" y2="147.57"
+          stroke="#ea580c" stroke-width="2"/>
+
+    <line x1="205" y1="190"
+          x2="162.57" y2="147.57"
+          stroke="#ea580c" stroke-width="2.5"
+          marker-end="url(#orange)"/>
+
+    <text x="75" y="134" class="orange">
+      q₂，λ₂=8
+    </text>
+
+    <circle cx="205" cy="190" r="3" fill="#334155"/>
+
+    <text x="205" y="332" text-anchor="middle" class="math">
+      5x₁² − 6x₁x₂ + 5x₂² = 8
+    </text>
+  </g>
+
+  <!-- Change of orthonormal coordinates. -->
+
+  <line x1="367" y1="190" x2="468" y2="190"
+        stroke="#64748b" stroke-width="1.8"
+        marker-end="url(#axis)"/>
+
+  <text x="418" y="160" text-anchor="middle">
+    更换坐标轴
+  </text>
+
+  <text x="418" y="181" text-anchor="middle" class="math">
+    y = Qᵀx
+  </text>
+
+  <text x="418" y="214" text-anchor="middle" class="small">
+    不改变长度
+  </text>
+
+  <!-- Principal coordinates, same scale. -->
+
+  <g>
+    <text x="635" y="65" class="heading">
+      特征坐标系：只含平方项
+    </text>
+
+    <ellipse cx="635" cy="190" rx="120" ry="60"
+             class="ellipse"/>
+
+    <line x1="485" y1="190" x2="790" y2="190"
+          class="axis"/>
+
+    <line x1="635" y1="285" x2="635" y2="90"
+          class="axis"/>
+
+    <text x="790" y="207" class="small">y₁</text>
+    <text x="644" y="97" class="small">y₂</text>
+
+    <!-- Long semiaxis. -->
+
+    <line x1="635" y1="190" x2="755" y2="190"
+          stroke="#059669" stroke-width="2.7"
+          marker-end="url(#green)"/>
+
+    <text x="695" y="177" text-anchor="middle"
+          class="green math">
+      2
+    </text>
+
+    <!-- Short semiaxis. -->
+
+    <line x1="635" y1="190" x2="635" y2="130"
+          stroke="#ea580c" stroke-width="2.7"
+          marker-end="url(#orange)"/>
+
+    <text x="646" y="155" class="orange math">1</text>
+
+    <circle cx="635" cy="190" r="3" fill="#334155"/>
+
+    <text x="635" y="310" text-anchor="middle"
+          class="math">
+      2y₁² + 8y₂² = 8
+    </text>
+
+    <text x="635" y="332" text-anchor="middle"
+          class="math">
+      y₁² / 4 + y₂² = 1
+    </text>
+  </g>
+
+  <!-- Common conclusion. -->
+
+  <line x1="30" y1="347" x2="810" y2="347"
+        stroke="#e2e8f0"/>
+
+  <text x="420" y="374" text-anchor="middle"
+        font-size="16" font-weight="600">
+    主轴方向由特征向量决定，半轴长度由 √(c / λᵢ) 决定。
+  </text>
+
+</svg>
