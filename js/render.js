@@ -13,7 +13,7 @@ import {
   taskSelectionState,
 } from "./export.js";
 import { stateFor } from "./merge.js";
-import { hasBlocks, renderBlocks } from "./render-blocks.js";
+import { hasBlocks, renderBlocks, setUnitTitles } from "./render-blocks.js";
 import { plainText } from "./search-core.js";
 import {
   copyText,
@@ -379,30 +379,23 @@ export function renderUnit(model, unit, route, ctx) {
     h("p", { class: "eyebrow" }, `${book} · ${locators.map(sectionLabel).join(" / ") || "索引"}`),
     h("h1", { class: "page-title" }, unit.title),
     h(
-      "div",
-      { class: "meta-row" },
-      docStateBadge(unit),
-      metaChip(`修订 r${unit.revision}`),
-      badge(`作者优先级 ${unit.priority}`, "badge-priority", "作者元数据，不是启用开关"),
-      ...(unit.primary_knowledge_ids || []).slice(0, 3).map((kid) =>
-        link(`#/k/${encodeURIComponent(kid)}`, kid, "badge badge-meta")
+      "details",
+      { class: "maint-box" },
+      h(
+        "summary",
+        {},
+        `${(unit.primary_knowledge_ids || []).length} 个关联知识点 · 修订 r${unit.revision} · 维护信息`
       ),
-      ...((unit.primary_knowledge_ids || []).length > 3
-        ? [
-            h(
-              "details",
-              { class: "badge-more" },
-              h("summary", { class: "badge badge-meta" }, `+${unit.primary_knowledge_ids.length - 3}`),
-              h(
-                "span",
-                { style: { display: "inline-flex", flexWrap: "wrap", gap: "6px", marginLeft: "6px" } },
-                ...(unit.primary_knowledge_ids || []).slice(3).map((kid) =>
-                  link(`#/k/${encodeURIComponent(kid)}`, kid, "badge badge-meta")
-                )
-              )
-            ),
-          ]
-        : [])
+      h(
+        "div",
+        { class: "meta-row", style: { marginTop: "10px" } },
+        docStateBadge(unit),
+        metaChip(`修订 r${unit.revision}`),
+        badge(`作者优先级 ${unit.priority}`, "badge-priority", "作者元数据，不是启用开关"),
+        ...(unit.primary_knowledge_ids || []).map((kid) =>
+          link(`#/k/${encodeURIComponent(kid)}`, kid, "badge badge-meta")
+        )
+      )
     )
   );
 
@@ -764,7 +757,7 @@ export function renderHome(model, ctx) {
   const hero = h(
     "section",
     { class: "hero" },
-    h("p", { class: "eyebrow" }, "BetterLA · V1 全书草稿快照"),
+    h("p", { class: "eyebrow" }, "BetterLA · 双教材统合知识库"),
     h("h1", { class: "hero-title" }, ["两本教材，", h("em", {}, "一条"), "阅读路径。"]),
     h(
       "p",
@@ -1252,12 +1245,8 @@ export function renderSelection(model, route, ctx) {
       type: "button",
       disabled: blockers.length > 0 || selectedIds.length === 0,
       onclick: () => ctx.exportSelection(false),
-    }, "导出正式选择 JSON"),
-    h("button", {
-      class: "btn",
-      type: "button",
-      onclick: () => ctx.exportSelection(true),
-    }, "导出 QA 隔离文件"),
+    }, "导出 Anki 导入包（JSON）"),
+
     link("#/search", "继续查找任务", "btn btn-ghost"),
     h("span", { class: "spacer" }),
     h("button", { class: "btn btn-danger btn-small", type: "button", onclick: () => ctx.clearAll() }, "清空全部选择")
@@ -1695,3 +1684,6 @@ export function renderNotFound(ctx, message) {
     )
   );
 }
+
+
+export { setUnitTitles };

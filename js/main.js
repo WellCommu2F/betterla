@@ -1,4 +1,5 @@
 import { buildModel, resolveId, unitBook } from "./model.js";
+import { setUnitTitles } from "./render.js";
 import { mergeEvents, baseEventIdFor, makeEvent, makeMergeEvent, stateFor } from "./merge.js";
 import { mergeAgreedIntents } from "./sync.js";
 import { GitHubContentsStore, validateRepo } from "./sync.js";
@@ -123,6 +124,7 @@ async function boot() {
   state.content = content;
   state.build = build;
   state.model = buildModel(content);
+  setUnitTitles(state.model.unitMap);
   state.merged = recompute();
   state.acks = getAcks();
 
