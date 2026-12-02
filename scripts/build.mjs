@@ -112,6 +112,16 @@ for (const asset of pkg.manifest.assets || []) {
 fs.mkdirSync(path.join(stage, "data"), { recursive: true });
 
 // 记忆包（可选）：存在 content/bundles.json 时一起打包给前端
+let conclusions = null;
+const conclusionsPath = path.join(contentDir, "conclusions.json");
+if (fs.existsSync(conclusionsPath)) {
+  try {
+    conclusions = JSON.parse(fs.readFileSync(conclusionsPath, "utf8"));
+  } catch (e) {
+    console.warn("conclusions.json 解析失败，忽略：", e.message);
+  }
+}
+
 let bundles = [];
 const bundlesPath = path.join(contentDir, "bundles.json");
 if (fs.existsSync(bundlesPath)) {
@@ -137,6 +147,7 @@ fs.writeFileSync(
     retirements: content.retirements,
     known_knowledge_ids: content.known_knowledge_ids,
     bundles,
+    conclusions,
     build: buildMeta,
   }),
   "utf8"
