@@ -904,6 +904,25 @@ function stat(value, label) {
 
 /* ------------------------------- 书目页 ------------------------------- */
 
+/** 某一节定位下的正文：主读（equivalent / exact）排前，其余算交叉参考。 */
+function splitSectionUnits(units, book, locator) {
+  const rel = (u) => {
+    const hit = (u.navigation || []).find((n) => n.book === book && String(n.locator) === String(locator));
+    return hit?.relation || "";
+  };
+  const primary = units.filter((u) => ["equivalent", "exact"].includes(rel(u)));
+  const secondary = units.filter((u) => !["equivalent", "exact"].includes(rel(u)));
+  return { primary, secondary };
+}
+
+/** 节的主题名：取主读单元标题，截断到 24 字。 */
+function sectionTopicName(units, book, locator) {
+  const { primary, secondary } = splitSectionUnits(units, book, locator);
+  const top = primary[0] || secondary[0];
+  const name = top ? top.title : "";
+  return name.length > 26 ? `${name.slice(0, 26)}…` : name;
+}
+
 export function renderBook(model, route, ctx) {
   const book = route.book || ctx.ui.book || "Strang";
   const bookData = model.books[book];
@@ -969,7 +988,7 @@ export function renderBook(model, route, ctx) {
             link(
               `#/book/${encodeURIComponent(book)}/${encodeURIComponent(s.locator)}`,
               [
-                h("span", { class: "ttl" }, `${sectionLabel(s.locator)}`),
+                h("span", { class: "ttl" }, `${sectionLabel(s.locator)} · ${sectionTopicName(s.units, book, s.locator) || "尚未撰写"}`),
                 h("span", { class: "meta" }, s.units.length ? `${s.units.length} 篇` : "尚未撰写"),
               ],
               "unit-row"
@@ -978,7 +997,19 @@ export function renderBook(model, route, ctx) {
         )
       );
     } else {
-      body.append(h("div", { class: "unit-list" }, ...units.map((u) => unitRow(u, book, ctx))));
+      const { primary, secondary } = splitSectionUnits(units, book, route.locator);
+      if (primary.length) {
+        body.append(
+          h("div", { class: "section-heading" }, h("h2", {}, "主读")),
+          h("div", { class: "unit-list" }, ...primary.map((u) => unitRow(u, book, ctx)))
+        );
+      }
+      if (secondary.length) {
+        body.append(
+          h("div", { class: "section-heading" }, h("h2", {}, "交叉参考")),
+          h("div", { class: "unit-list" }, ...secondary.map((u) => unitRow(u, book, ctx)))
+        );
+      }
     }
     return pageWrap(head, body);
   }
@@ -1499,6 +1530,19 @@ function unitLocatorFor(unit, book) {
   return hit?.locator || "";
 }
 
+/** 「必记 / 会用 / 查阅」落到一句可执行的要求。 */
+const LEVEL_REQUIREMENT = {
+  必记: "能陈述条件与结论，并独立算出典型题",
+  会用: "能识别条件并正确调用（不必逐字背）",
+  查阅: "知道它存在与用途，用时能查到"
+};
+
+function levelRequirement(c) {
+  if (c.kind === "引理" || c.kind === "推论") return "能复现证明要点";
+  if (c.kind === "公式" || c.kind === "算法") return "能默写公式并独立算一题";
+  return LEVEL_REQUIREMENT[c.level] || "";
+}
+
 /** 结论的教材来源：每本书的对应章节 + 精确到小节的原文链接。 */
 function conclusionSources(c, model) {
   const unit = model.unitMap.get(c.unit_id);
@@ -1600,6 +1644,7 @@ function conclusionArticle(c, model, ctx) {
         c.needs_review ? h("span", { class: "cidx-tag tag-review", title: "由小节标题回退生成，尚未逐条校对" }, "待核查") : null
       )
     ),
+    h("p", { class: "cidx-req" }, `要求：${levelRequirement(c)}`),
     noteLine,
     textBlock,
     details,
@@ -1801,6 +1846,12 @@ export function renderMemory(model, ctx) {
         "p",
         { class: "page-sub" },
         "按知识主题列出两本教材与扩展内容中的重要结论。每条都能展开看来源与推导、跳回原文；掌握程度是学习提示，不影响查阅。"
+      ),
+      h(
+        "p",
+        { class: "cidx-legend" },
+        h("strong", {}, "掌握等级："),
+        "必记＝能陈述条件与结论并独立算一题；会用＝能识别条件并调用；查阅＝知道存在与用途、用时能查。"
       ),
       h(
         "p",
