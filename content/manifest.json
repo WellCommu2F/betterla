@@ -1,8 +1,8 @@
 {
   "format": "betterla-web-content",
   "schema_version": 1,
-  "package_id": "la.web.build.035",
-  "release_version": 35,
+  "package_id": "la.web.build.036",
+  "release_version": 36,
   "mode": "snapshot",
   "default_selection": "unselected",
   "content_file": "knowledge.json",
@@ -348,11 +348,11 @@
       "sha256": "4e45d8e80d24557e37507cdd6a6c8c57b561d77d39058a74664df6fee90731c3"
     }
   ],
-  "content_sha256": "4ba3224872b0374fa899c45ba125b157b7d69ed7fd7d578166a19d9ffa0d4d9b",
+  "content_sha256": "38d5437c04e83a4aeb1ee1324031e827e6dded5163f2b2befd7a6da7ce817fcb",
   "review_policy": "Bundle import: replaced units are marked math_checked (author verification record, not a release approval). Formal export still requires approval bound to task content hash and revision.",
   "counts": {
     "units": 94,
-    "tasks": 649,
+    "tasks": 650,
     "objectives": 439
   }
 }
