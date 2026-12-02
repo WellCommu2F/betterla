@@ -1,5 +1,5 @@
 import { buildModel, resolveId, unitBook } from "./model.js";
-import { setUnitTitles } from "./render.js";
+import { setUnitTitles } from "./render.js?v=20261203";
 import { mergeEvents, baseEventIdFor, makeEvent, makeMergeEvent, stateFor } from "./merge.js";
 import { mergeAgreedIntents } from "./sync.js";
 import { GitHubContentsStore, validateRepo } from "./sync.js";
@@ -45,7 +45,7 @@ import {
   renderMemory,
   renderUnit,
   updateTaskCard,
-} from "./render.js";
+} from "./render.js?v=20261203";
 
 const state = {
   content: null,
