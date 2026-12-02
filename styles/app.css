@@ -822,7 +822,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   .main { padding: 34px 34px 90px; }
 }
 .table-wrap { overflow-x: auto; }
-@media (max-width: 1100px) {
+@media (max-width: 1439px) {
   .layout { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
   .rail { display: none; }
 }
@@ -903,4 +903,15 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
 ::highlight(betterla-find) {
   background: #f3d98a;
   color: #1b1915;
+}
+
+
+/* 宽屏时右栏已有完整本页目录，正文顶部的折叠目录不再重复 */
+@media (min-width: 1440px) {
+  .page-toc { display: none; }
+}
+
+/* 中屏（右栏已隐藏）正文顶部的目录就是唯一入口，给一点强调 */
+@media (max-width: 1439px) {
+  .page-toc { margin: 18px 0 6px; }
 }

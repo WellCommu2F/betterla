@@ -102,6 +102,13 @@ export function renderSidebar(model, route, ui, ctx) {
     );
   }
   sidebar.append(tabs);
+  sidebar.append(
+    h(
+      "p",
+      { class: "side-note", style: { margin: "6px 2px 0", lineHeight: "1.5" } },
+      "切换只改变目录的排列顺序；同一知识点在两本书里共用同一个 unit_id。"
+    )
+  );
 
   const sectionWrap = h("div", { class: "side-section" });
   sectionWrap.append(h("p", { class: "side-section-title" }, "阅读顺序"));
@@ -377,9 +384,25 @@ export function renderUnit(model, unit, route, ctx) {
       docStateBadge(unit),
       metaChip(`修订 r${unit.revision}`),
       badge(`作者优先级 ${unit.priority}`, "badge-priority", "作者元数据，不是启用开关"),
-      ...(unit.primary_knowledge_ids || []).slice(0, 4).map((kid) =>
+      ...(unit.primary_knowledge_ids || []).slice(0, 3).map((kid) =>
         link(`#/k/${encodeURIComponent(kid)}`, kid, "badge badge-meta")
-      )
+      ),
+      ...((unit.primary_knowledge_ids || []).length > 3
+        ? [
+            h(
+              "details",
+              { class: "badge-more" },
+              h("summary", { class: "badge badge-meta" }, `+${unit.primary_knowledge_ids.length - 3}`),
+              h(
+                "span",
+                { style: { display: "inline-flex", flexWrap: "wrap", gap: "6px", marginLeft: "6px" } },
+                ...(unit.primary_knowledge_ids || []).slice(3).map((kid) =>
+                  link(`#/k/${encodeURIComponent(kid)}`, kid, "badge badge-meta")
+                )
+              )
+            ),
+          ]
+        : [])
     )
   );
 
