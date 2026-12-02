@@ -1454,7 +1454,7 @@
    "level": "会用",
    "name": "3. 三种解的情况，在两种图像中分别是什么？",
    "auto_name": false,
-   "statement": "考虑一族方程组： 通过改变参数，可以观察两种图像怎样同时反映唯一解、无解和无穷多解。",
+   "statement": "",
    "math": [
     "$$\n\\begin{cases}\nx+y=1,\\\\\n2x+(2+s)y=t.\n\\end{cases}\n$$"
    ],
@@ -2248,7 +2248,7 @@
    "level": "必记",
    "name": "矩阵，matrix",
    "auto_name": false,
-   "statement": "由 $m\\times n$ 个数按照 $m$ 行、$n$ 列排列构成的矩形数表，称为一个 $m\\times n$ 矩阵，记作 简记为：",
+   "statement": "",
    "math": [
     "$$\nA=\n\\begin{pmatrix}\na_{11}&a_{12}&\\cdots&a_{1n}\\\\\na_{21}&a_{22}&\\cdots&a_{2n}\\\\\n\\vdots&\\vdots&\\ddots&\\vdots\\\\\na_{m1}&a_{m2}&\\cdots&a_{mn}\n\\end{pmatrix}.\n$$",
     "$$\nA=(a_{ij})_{m\\times n}.\n$$",
@@ -5558,7 +5558,7 @@
    "level": "必记",
    "name": "矩阵方程的可解性",
    "auto_name": false,
-   "statement": "证明与向量方程完全相同：两个矩阵解之差满足齐次矩阵方程，特解加任意齐次矩阵解仍是解。",
+   "statement": "",
    "math": [
     "$$\n\\boxed{\nAX=B\\text{ 有解}\n\\iff r([A\\mid B])=r(A).\n}\n$$",
     "$$\n\\boxed{\nX=X_p+H,\\qquad AH=0.\n}\n$$"
@@ -7116,7 +7116,7 @@
    "level": "会用",
    "name": "行列式",
    "auto_name": true,
-   "statement": "由于消元过程中没有交换行，行列式等于全部主元的乘积： 也可以按照同济教材中的行列式展开方法，得到递推关系：",
+   "statement": "",
    "math": [
     "$$\n\\begin{aligned}\n\\det K_n\n&=\\prod_{i=1}^n p_i\\\\\n&=2\\cdot\\frac32\\cdot\\frac43\n\\cdots\\frac{n+1}{n}\\\\\n&=\\boxed{n+1}.\n\\end{aligned}\n$$"
    ],
@@ -13055,7 +13055,7 @@
    "level": "查阅",
    "name": "几何意义：单位球变成椭球",
    "auto_name": true,
-   "statement": "考虑所有满足 的向量，它们构成单位球面。",
+   "statement": "",
    "math": [
     "$$\n\\|x\\|_2=1\n$$"
    ],
@@ -13155,7 +13155,7 @@
    "level": "查阅",
    "name": "对称矩阵的特征值稳定性",
    "auto_name": true,
-   "statement": "首先考虑实对称矩阵： 根据谱定理，存在正交矩阵 $Q$，使得：",
+   "statement": "",
    "math": [
     "$$\nA=A^T.\n$$"
    ],
@@ -13861,7 +13861,7 @@
    "level": "会用",
    "name": "4. 范德蒙德行列式",
    "auto_name": false,
-   "statement": "考虑由若干数 $x_1,x_2,\\ldots,x_n$ 构成的矩阵： 它称为范德蒙德矩阵。",
+   "statement": "",
    "math": [
     "$$\nV=\n\\begin{pmatrix}\n1&1&\\cdots&1\\\\\nx_1&x_2&\\cdots&x_n\\\\\nx_1^2&x_2^2&\\cdots&x_n^2\\\\\n\\vdots&\\vdots&\\ddots&\\vdots\\\\\nx_1^{n-1}&x_2^{n-1}&\\cdots&x_n^{n-1}\n\\end{pmatrix}.\n$$"
    ],
@@ -15239,7 +15239,7 @@
    "level": "必记",
    "name": "二次型，quadratic form",
    "auto_name": false,
-   "statement": "由 $n$ 个实变量构成的二次齐次多项式称为实二次型。一般形式为 这里没有一次项与常数项，每一项的总次数均为二。",
+   "statement": "",
    "math": [
     "$$\nf(x)=\\sum_{i=1}^n a_{ii}x_i^2\n+2\\sum_{i<j}a_{ij}x_ix_j.\n$$"
    ],
@@ -16787,7 +16787,7 @@
    "level": "必记",
    "name": "循环卷积，circular convolution",
    "auto_name": false,
-   "statement": "根据循环移位的定义， 所以 也就是说，循环卷积就是一个特殊的矩阵乘向量运算，其矩阵恰好是循环矩阵。",
+   "statement": "",
    "math": [
     "$$\n\\boxed{\n(c*x)_j=\\sum_{r=0}^{n-1}\nc_rx_{(j-r)\\bmod n}.\n}\n$$",
     "$$\n(P^rx)_j=x_{(j-r)\\bmod n}.\n$$",
