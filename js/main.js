@@ -293,7 +293,10 @@ async function renderRoute() {
 
   let view;
   if (route.name === "home") view = renderHome(state.model, ctx);
-  else if (route.name === "unit") view = renderUnit(state.model, route.unit, route, ctx);
+  else if (route.name === "unit") {
+    view = renderUnit(state.model, route.unit, route, ctx);
+    rememberReading(route.unit.unit_id, route.sec ?? 0);
+  }
   else if (route.name === "book") {
     state.ui = setUI({ book: route.book });
     view = renderBook(state.model, route, ctx);
@@ -335,9 +338,27 @@ function scrollToTarget(route) {
     target.scrollIntoView({ block: "start", behavior: "auto" });
     target.classList.add("flash");
     setTimeout(() => target.classList.remove("flash"), 1600);
+    highlightSection(sec);
   } else {
     window.scrollTo({ top: 0 });
   }
+}
+
+function highlightSection(secIndex) {
+  if (secIndex == null) return;
+  const links = [...document.querySelectorAll(".rail-link[data-sec]")];
+  for (const l of links) {
+    const on = String(l.dataset.sec) === String(secIndex);
+    l.classList.toggle("active", on);
+  }
+}
+
+function rememberReading(unitId, secIndex) {
+  try {
+    const key = "betterla:last-reading";
+    const prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({ unit: unitId, sec: secIndex ?? prev.sec ?? 0 }));
+  } catch { /* 忽略隐私模式 */ }
 }
 
 function setupScrollSpy(route) {
@@ -358,6 +379,8 @@ function setupScrollSpy(route) {
     { rootMargin: "-90px 0px -70% 0px", threshold: 0.01 }
   );
   for (const el of document.querySelectorAll(".sec, .sec-fold")) state.observer.observe(el);
+  // 观察器在滚动后才更新，先用当前路由里的 sec 兜底一次
+  if (route.sec != null) highlightSection(route.sec);
 }
 
 async function copyLink() {

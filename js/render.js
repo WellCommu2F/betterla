@@ -798,7 +798,15 @@ export function renderHome(model, ctx) {
     h(
       "div",
       { class: "hero-actions" },
-      link(`#/unit/${encodeURIComponent(last?.unit_id || bookData.order[0]?.unit_id || "")}`, last ? `继续阅读：${last.title}` : "从第一篇开始", "btn btn-primary"),
+      (() => {
+        let lastSec = 0;
+        try {
+          const saved = JSON.parse(localStorage.getItem("betterla:last-reading") || "{}");
+          if (saved.unit === (last?.unit_id || "")) lastSec = saved.sec || 0;
+        } catch { /* 忽略 */ }
+        const href = `#/unit/${encodeURIComponent(last?.unit_id || bookData.order[0]?.unit_id || "")}${lastSec ? `?sec=${lastSec}` : ""}`;
+        return link(href, last ? `继续阅读：${last.title}${lastSec ? `（§${lastSec + 1}）` : ""}` : "从第一篇开始", "btn btn-primary");
+      })(),
       link("#/search", "搜索全书", "btn"),
       link("#/memory", "查公式与结论", "btn"),
       link("#/tools", "查同济定理", "btn"),
