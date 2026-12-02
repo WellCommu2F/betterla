@@ -1035,3 +1035,15 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
 .cidx-link { color: var(--accent-ink); text-decoration: none; }
 .cidx-link:hover { text-decoration: underline; }
 .cidx-examples { margin: 6px 0 0 18px; font-size: 13.5px; line-height: 1.75; }
+
+.cidx-searchrow { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; }
+.cidx-search {
+  flex: 1 1 auto; max-width: 420px; padding: 7px 11px; font-size: 13.5px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
+}
+.cidx-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cidx-hit { font-size: 12.5px; color: var(--muted); }
+.cidx-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; font-size: 12.5px; }
+.cidx-jump-link { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+.cidx-jump-link:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.cidx-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 6px 10px; border-left: 2px solid var(--line); background: var(--surface-2, #f9fafb); }

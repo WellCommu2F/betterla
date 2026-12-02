@@ -1,0 +1,24 @@
+{
+  "note": "人工补充的用例与适用条件。只补充原文已给出的公式的直接代入，不新增定理或改变条件。",
+  "overlay": [
+    {
+      "match": { "unit_id": "la.unit.projection", "name_contains": "正交投影矩阵，orthogonal" },
+      "add_note": "适用条件：A 的列向量线性无关（满列秩），此时 AᵀA 可逆；若列相关，需先取列空间的一组基再套公式。",
+      "examples": [
+        "二维代入：取 a=(1,1)ᵀ、b=(1,0)ᵀ。直线 W=span(a)，则 P=aaᵀ/(aᵀa)=½·[[1,1],[1,1]]，p=Pb=(½,½)ᵀ。",
+        "校验残差：e=b−p=(½,−½)ᵀ，与 a 的内积为 ½·1+(−½)·1=0，说明残差与 W 正交，符合投影的定义。",
+        "标准正交基的简化：若 Q 的列已标准正交（QᵀQ=I），同样的投影无需求逆，直接 P=QQᵀ。"
+      ]
+    },
+    {
+      "match": { "unit_id": "la.unit.projection", "name_contains": "正交投影矩阵的代数判据" },
+      "add_note": "判据：实方阵 P 是正交投影矩阵，当且仅当 Pᵀ=P 且 P²=P。"
+    },
+    {
+      "match": { "unit_id": "la.unit.inner-product", "name_contains": "Cauchy" },
+      "examples": [
+        "二维代入：x=(1,2)、y=(2,−1)，则 ⟨x,y⟩=1·2+2·(−1)=0，两边都为 0，等号成立且两向量正交。"
+      ]
+    }
+  ]
+}
