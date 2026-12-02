@@ -7329,7 +7329,7 @@
    "level": "必记",
    "name": "列空间的包含与相等判据",
    "auto_name": false,
-   "statement": "进一步。",
+   "statement": "",
    "math": [
     "$$\n\\boxed{\n\\begin{aligned}\nC(B)\\subseteq C(A)\n&\\iff \\exists X,\\ B=AX\\\\\n&\\iff r([A\\ B])=r(A).\n\\end{aligned}\n}\n$$",
     "$$\n\\boxed{\nC(A)=C(B)\n\\iff r(A)=r(B)=r([A\\ B]).\n}\n$$",
@@ -15630,7 +15630,7 @@
    "level": "必记",
    "name": "不同特征值对应的特征向量正交",
    "auto_name": false,
-   "statement": "若。",
+   "statement": "",
    "math": [
     "$$\nSu=\\lambda u,\\qquad Sv=\\mu v,\n$$"
    ],
@@ -19088,7 +19088,7 @@
    "level": "会用",
    "name": "Newton 法为什么能够克服曲率差异？",
    "auto_name": false,
-   "statement": "假设 则：",
+   "statement": "",
    "math": [
     "$$\nH_k=Q\\Lambda Q^T\\succ0,\n$$"
    ],
