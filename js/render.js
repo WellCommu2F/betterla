@@ -1581,11 +1581,15 @@ export function renderMemory(model, ctx) {
         { class: "page-sub" },
         "每个包围绕一次主动回忆组织：几个相关结论放一起记，整包一个级别。点包名进入原文。"
       ),
-      h(
-        "p",
-        { class: "memory-coverage" },
-        `已整理 ${enriched.length ? new Set(enriched.map((b) => b.unit_id)).size : 0} / ${model.content.units.length} 篇；其余篇目的记忆包还在整理。`
-      ),
+      (() => {
+        const covered = new Set(enriched.map((b) => b.unit_id)).size;
+        if (covered >= model.content.units.length) return null;
+        return h(
+          "p",
+          { class: "memory-coverage" },
+          `已整理 ${covered} / ${model.content.units.length} 篇；其余篇目的记忆包还在整理。`
+        );
+      })(),
       chips
     ),
     bundles.length
