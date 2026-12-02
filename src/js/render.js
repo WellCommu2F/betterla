@@ -1,5 +1,6 @@
 import {
   chapterLabel,
+  chapterOf,
   sectionLabel,
   statusLabel,
   unitBook,
@@ -1489,20 +1490,38 @@ function bookOfUnit(unit) {
 export function renderMemory(model, ctx) {
   setTitle("复习提纲");
   const bundles = (model.content.bundles || []).filter((b) => b && b.items && b.items.length);
-  const bookFilter = ctx.ui?.memoryBook || "all";
-  const levelFilter = ctx.ui?.memoryLevel || "all";
+  const qs = new URLSearchParams((location.hash.split("?")[1] || ""));
+  const bookFilter = qs.get("book") || "all";
+  const levelFilter = qs.get("level") || "all";
   const levels = ["必记", "会用", "查阅"];
 
   const enriched = bundles.map((b) => {
     const unit = model.unitMap.get(b.unit_id);
-    return { ...b, unit, book: bookOfUnit(unit) };
+    const books = (unit?.navigation || []).map((n) => n.book).filter(Boolean);
+    const book = books[0] || "其他";
+    const loc = (unit?.navigation || []).find((n) => n.book === book)?.locator || "";
+    return { ...b, unit, book, loc, chapter: chapterOf(loc) };
   });
+
   const shown = enriched.filter(
     (b) => (bookFilter === "all" || b.book === bookFilter) && (levelFilter === "all" || b.level === levelFilter)
   );
 
   const counts = {};
   for (const lv of levels) counts[lv] = enriched.filter((b) => b.level === lv).length;
+
+  // 按 教材 → 章 → unit_id 排序，并分组
+  const chapterSort = (a, b) => {
+    const na = /^\d+$/.test(a) ? Number(a) : 999;
+    const nb = /^\d+$/.test(b) ? Number(b) : 999;
+    return na - nb || String(a).localeCompare(String(b));
+  };
+  const groups = new Map();
+  for (const b of shown.sort((x, y) => String(x.book).localeCompare(String(y.book)) || chapterSort(x.chapter, y.chapter) || String(x.unit_id).localeCompare(String(y.unit_id)))) {
+    const key = `${b.book}|${b.chapter}`;
+    if (!groups.has(key)) groups.set(key, { book: b.book, chapter: b.chapter, items: [] });
+    groups.get(key).items.push(b);
+  }
 
   const chips = h(
     "div",
@@ -1514,10 +1533,7 @@ export function renderMemory(model, ctx) {
         {
           class: `chip${bookFilter === k ? " chip-active" : ""}`,
           type: "button",
-          onclick: () => {
-            setUI({ memoryBook: k });
-            renderRoute();
-          },
+          onclick: () => ctx.navigate(`/memory?book=${encodeURIComponent(k)}&level=${encodeURIComponent(levelFilter)}`),
         },
         k === "all" ? "全部" : k
       )
@@ -1528,10 +1544,7 @@ export function renderMemory(model, ctx) {
       {
         class: `chip${levelFilter === "all" ? " chip-active" : ""}`,
         type: "button",
-        onclick: () => {
-          setUI({ memoryLevel: "all" });
-          renderRoute();
-        },
+        onclick: () => ctx.navigate(`/memory?book=${encodeURIComponent(bookFilter)}&level=all`),
       },
       `全部 ${enriched.length}`
     ),
@@ -1541,10 +1554,7 @@ export function renderMemory(model, ctx) {
         {
           class: `chip${levelFilter === lv ? " chip-active" : ""}`,
           type: "button",
-          onclick: () => {
-            setUI({ memoryLevel: lv });
-            renderRoute();
-          },
+          onclick: () => ctx.navigate(`/memory?book=${encodeURIComponent(bookFilter)}&level=${encodeURIComponent(lv)}`),
         },
         `${lv} ${counts[lv] || 0}`
       )
@@ -1576,25 +1586,41 @@ export function renderMemory(model, ctx) {
     bundles.length
       ? h(
           "div",
-          { class: "memory-list" },
-          ...shown.map((b) =>
+          { class: "memory-groups" },
+          ...[...groups.values()].map((g) =>
             h(
-              "article",
-              { class: "memory-item" },
+              "section",
+              { class: "memory-group" },
+              h(
+                "h2",
+                { class: "memory-group-title" },
+                `${g.book === "其他" ? "" : g.book + " · "}${chapterLabel(g.chapter)}`,
+                h("span", { class: "memory-group-count" }, `${g.items.length} 个包`)
+              ),
               h(
                 "div",
-                { class: "memory-head" },
-                h("span", { class: `memory-level lv-${b.level || "会用"}` }, b.level || "会用"),
-                h(
-                  "a",
-                  { class: "memory-pkg", href: `#/unit/${encodeURIComponent(b.unit_id)}` },
-                  b.name
-                ),
-                b.unit ? h("span", { class: "memory-unit-name" }, b.unit.title) : null
-              ),
-              h("ul", { class: "memory-items" }, ...(b.items || []).map((it) => h("li", {}, ...inlineNodesForMemory(it)))),
-              b.when ? h("p", { class: "memory-note" }, h("strong", {}, "用："), b.when) : null,
-              b.pitfall ? h("p", { class: "memory-note" }, h("strong", {}, "坑："), b.pitfall) : null
+                { class: "memory-list" },
+                ...g.items.map((b) =>
+                  h(
+                    "article",
+                    { class: "memory-item" },
+                    h(
+                      "div",
+                      { class: "memory-head" },
+                      h("span", { class: `memory-level lv-${b.level || "会用"}` }, b.level || "会用"),
+                      h(
+                        "a",
+                        { class: "memory-pkg", href: `#/unit/${encodeURIComponent(b.unit_id)}` },
+                        b.name
+                      ),
+                      b.unit ? h("span", { class: "memory-unit-name" }, b.unit.title) : null
+                    ),
+                    h("ul", { class: "memory-items" }, ...(b.items || []).map((it) => h("li", {}, ...inlineNodesForMemory(it)))),
+                    b.when ? h("p", { class: "memory-note" }, h("strong", {}, "用："), b.when) : null,
+                    b.pitfall ? h("p", { class: "memory-note" }, h("strong", {}, "坑："), b.pitfall) : null
+                  )
+                )
+              )
             )
           )
         )
