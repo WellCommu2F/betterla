@@ -42,6 +42,7 @@ import {
   renderSidebar,
   renderTools,
   renderTopics,
+  renderMemory,
   renderUnit,
   updateTaskCard,
 } from "./render.js";
@@ -206,6 +207,11 @@ function parseRoute() {
   if (!segments.length) return route;
   const [head, a, b] = segments;
 
+  if (head === "memory") {
+    route.name = "memory";
+    return route;
+  }
+
   if (head === "unit" && a) {
     const resolved = resolveId(state.model, a);
     // 允许直接粘贴知识 ID / 任务 ID / 目标 ID：都落到其主归属单元。
@@ -293,6 +299,7 @@ async function renderRoute() {
     view = renderBook(state.model, route, ctx);
   } else if (route.name === "search") view = renderSearch(state.model, route, ctx);
   else if (route.name === "selection") view = renderSelection(state.model, route, ctx);
+  else if (route.name === "memory") view = renderMemory(state.model, ctx);
   else if (route.name === "topics") view = renderTopics(state.model, ctx);
   else if (route.name === "tools") view = renderTools(state.model, ctx);
   else if (route.name === "about") view = renderAbout(state.model, ctx);
