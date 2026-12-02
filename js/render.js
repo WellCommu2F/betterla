@@ -275,7 +275,7 @@ export function renderRail(model, route, merged, acks, ctx) {
         h("p", { class: "rail-title" }, "状态"),
         railStat("候选任务", tasks.length),
         railStat("已选", summary.selected + summary.acknowledged),
-        railStat("已入储备", summary.acknowledged),
+        railStat("已导出 · 待回执", summary.acknowledged),
         railStat("修订", `r${unit.revision}`)
       )
     );
@@ -1432,7 +1432,7 @@ function renderSyncPanel(ctx, model) {
       "div",
       { class: "task-toolbar" },
       h("button", { class: "btn btn-primary btn-small", type: "button", onclick: () => ctx.syncConnect(repoInput.value, branchInput.value, tokenInput.value) }, "连接并拉取"),
-      h("button", { class: "btn btn-small", type: "button", onclick: () => ctx.syncPush() }, "上传待同步事件"),
+      h("button", { class: "btn btn-small", type: "button", onclick: () => ctx.syncPush() }, "上传导出事件"),
       h("span", { class: "spacer" }),
       h("span", { class: "status-line" }, h("span", { class: "status-dot", id: "sync-dot" }), h("span", { id: "sync-text" }, "未连接"))
     ),
@@ -1647,6 +1647,8 @@ export function renderMemory(model, ctx) {
       level: next.level ?? levelFilter,
       kind: next.kind ?? kindFilter
     });
+    const keyword = (document.querySelector(".cidx-search")?.value || "").trim();
+    if (keyword) q.set("q", keyword);
     if ((next.math ?? mathOnly) ? true : false) q.set("math", "1");
     ctx.navigate(`/memory?${q.toString()}`);
   };
@@ -1707,8 +1709,15 @@ export function renderMemory(model, ctx) {
         h("span", { class: "cidx-filter-label" }, "跳到"),
         ...groupList.map((g) =>
           h(
-            "a",
-            { class: "cidx-jump-link", href: `#cidx-${encodeURIComponent(g.book + "-" + g.chapter)}` },
+            "button",
+            {
+              class: "cidx-jump-link",
+              type: "button",
+              onclick: () => {
+                const el = document.getElementById(`cidx-${encodeURIComponent(g.book + "-" + g.chapter)}`);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            },
             `${g.book === "其他" ? "" : g.book + " "}${chapterLabel(g.chapter)}`
           )
         )
@@ -1770,7 +1779,10 @@ export function renderMemory(model, ctx) {
     }
   });
 
-  return pageWrap(
+  const initialQuery = qs.get("q") || "";
+  const scrollKey = `cidx-scroll:${location.hash}`;
+
+  const view = pageWrap(
     h(
       "header",
       { class: "page-head" },
@@ -1793,6 +1805,21 @@ export function renderMemory(model, ctx) {
     ),
     shown.length ? h("div", { class: "cidx-body" }, ...body) : h("p", { class: "page-sub" }, "当前筛选下没有结论。")
   );
+
+  // 恢复：关键词回填 + 重新过滤 + 滚动位置
+  requestAnimationFrame(() => {
+    const box = view.querySelector(".cidx-search");
+    if (box && initialQuery) {
+      box.value = initialQuery;
+      box.dispatchEvent(new Event("input"));
+    }
+    const saved = sessionStorage.getItem(scrollKey);
+    if (saved) window.scrollTo({ top: Number(saved) || 0, behavior: "auto" });
+    const onScroll = () => sessionStorage.setItem(scrollKey, String(window.scrollY));
+    window.addEventListener("scroll", onScroll, { passive: true });
+  });
+
+  return view;
 }
 
 /* ------------------------------- 主题索引 ------------------------------- */
