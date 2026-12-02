@@ -1179,18 +1179,25 @@ export function renderSearch(model, route, ctx) {
 
   body.append(h("p", { class: "search-summary" }, `命中 ${results.units.length} 个知识单元（${results.totalDocs} 个文档片段）。`));
   const list = h("div", { class: "search-results" });
-  for (const item of results.units) {
+  // 结论条目排在前面：查定理/公式时先看到结论本身
+  const orderedResults = [...results.units].sort(
+    (a, b) => (b.best.k === "c" ? 1 : 0) - (a.best.k === "c" ? 1 : 0)
+  );
+  for (const item of orderedResults) {
     const unit = model.unitMap.get(item.unit_id);
     if (!unit) continue;
     const best = item.best;
-    const href = best.k === "t"
+    const secQuery = best.s != null ? "?sec=" + best.s : "";
+    const href = best.k === "c"
+      ? "#/unit/" + encodeURIComponent(unit.unit_id) + secQuery
+      : best.k === "t"
       ? `#/unit/${encodeURIComponent(unit.unit_id)}?task=${encodeURIComponent(best.id)}`
       : `#/unit/${encodeURIComponent(unit.unit_id)}${best.k === "s" ? `?sec=${best.s}` : ""}`;
     list.append(
       link(
         href,
         [
-          h("h2", { class: "result-title" }, unit.title),
+          h("h2", { class: "result-title" }, best.k === "c" && best.h ? best.h : unit.title),
           h(
             "p",
             { class: "result-snippet" },
@@ -1199,7 +1206,10 @@ export function renderSearch(model, route, ctx) {
           h(
             "div",
             { class: "result-meta" },
-            badge(best.k === "t" ? "任务" : best.k === "s" ? "正文" : "知识 ID", "badge-neutral"),
+            badge(
+              best.k === "c" ? "结论" : best.k === "t" ? "任务" : best.k === "s" ? "正文" : "知识 ID",
+              "badge-neutral"
+            ),
             docStateBadge(unit),
             ...(unit.navigation || []).slice(0, 3).map((n) => metaChip(`${n.book} ${n.locator}`)),
             item.docs.length > 1 ? h("span", {}, `另有 ${item.docs.length - 1} 处命中`) : null
