@@ -1703,7 +1703,11 @@ function renderCidxStatement(box, text) {
     const ul = h("ul", { class: "cidx-cond-list" });
     for (const piece of s.split("；")) {
       const one = piece.trim();
-      if (one) ul.append(h("li", {}, ...inlineNodes(piece)));
+      if (one) {
+        const li = h("li", {});
+        renderRichText(li, piece);
+        ul.append(li);
+      }
     }
     box.append(ul);
     return;
